@@ -15,6 +15,6 @@
 | `docs/constitution.md` | העקרונות שלא שוברים לעולם |
 | `docs/architecture.md` | משתמשים, מערכות חיצוניות, רכיבים ומה עובר ביניהם, ישויות מידע, טבלה שמראה איזה רכיב משתתף בכל מסע משתמש, מידע רגיש וטכנולוגיות |
 | `docs/courses.md` | הדרישות של שלושת הקורסים |
-| `docs/decisions/` | קובץ לכל החלטה. הרשימה נמצאת ב-README.md שבתוך התיקייה |
+| `docs/decisions/` | קובץ לכל החלטה. איך ומתי כותבים: `docs/decisions/README.md` |
 | `openspec/` | נוצר בהתקנת OpenSpec |
 | `.claude/` | נוצר בהתקנת OpenSpec |
