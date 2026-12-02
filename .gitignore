@@ -1,0 +1,22 @@
+# סודות
+.env
+
+# פייתון
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# מודלים: נשמרים ב-Hugging Face Hub
+*.pt
+*.pth
+*.safetensors
+*.gguf
+
+# קבצים שנבנים מראש: אפשר לבנות אותם מחדש
+build/
+
+# מחשב
+.DS_Store
+Thumbs.db
