@@ -1,6 +1,0 @@
-streamlit
-pydantic
-
-[dev]
-pytest
-ruff
