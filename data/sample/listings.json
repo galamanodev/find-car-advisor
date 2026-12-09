@@ -1,0 +1,12 @@
+[
+  {"id": "listing-01", "model_id": "toyota-corolla-2019", "price": 82000, "year": 2019, "mileage_km": 95000, "hand": 2, "text": "רכב שמור, טיפולים במוסך מורשה.", "images": []},
+  {"id": "listing-02", "model_id": "toyota-corolla-2019", "price": 76000, "year": 2019, "mileage_km": 130000, "hand": 3, "text": "נסיעות בין עירוניות, מחיר גמיש.", "images": []},
+  {"id": "listing-03", "model_id": "hyundai-i30-2018", "price": 62000, "year": 2018, "mileage_km": 110000, "hand": 2, "text": "רכב משפחתי, צמיגים חדשים.", "images": []},
+  {"id": "listing-04", "model_id": "hyundai-i30-2018", "price": 58000, "year": 2018, "mileage_km": 145000, "hand": 3, "text": "מכונאות תקינה, שריטה קטנה בפגוש.", "images": []},
+  {"id": "listing-05", "model_id": "kia-picanto-2020", "price": 52000, "year": 2020, "mileage_km": 45000, "hand": 1, "text": "יד ראשונה, חסכוני מאוד בעיר.", "images": []},
+  {"id": "listing-06", "model_id": "kia-picanto-2020", "price": 49000, "year": 2020, "mileage_km": 70000, "hand": 2, "text": "רכב עירוני קטן, חנייה קלה.", "images": []},
+  {"id": "listing-07", "model_id": "mazda-3-2019", "price": 85000, "year": 2019, "mileage_km": 80000, "hand": 1, "text": "יד ראשונה מליסינג, כל הטיפולים.", "images": []},
+  {"id": "listing-08", "model_id": "mazda-3-2019", "price": 79000, "year": 2019, "mileage_km": 120000, "hand": 2, "text": "נהג יחיד, ללא תאונות.", "images": []},
+  {"id": "listing-09", "model_id": "skoda-octavia-2018", "price": 68000, "year": 2018, "mileage_km": 140000, "hand": 2, "text": "תא מטען ענק, מתאים למשפחה.", "images": []},
+  {"id": "listing-10", "model_id": "skoda-octavia-2018", "price": 64000, "year": 2018, "mileage_km": 160000, "hand": 3, "text": "רכב אמין, נסע הרבה בכביש 6.", "images": []}
+]

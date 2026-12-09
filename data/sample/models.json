@@ -1,0 +1,7 @@
+[
+  {"id": "toyota-corolla-2019", "manufacturer": "טויוטה", "model": "קורולה", "year": 2019, "trim": "סאן", "specs": {"seats": 5, "fuel": "בנזין", "gearbox": "אוטומט"}},
+  {"id": "hyundai-i30-2018", "manufacturer": "יונדאי", "model": "i30", "year": 2018, "trim": "אינספייר", "specs": {"seats": 5, "fuel": "בנזין", "gearbox": "אוטומט"}},
+  {"id": "kia-picanto-2020", "manufacturer": "קיה", "model": "פיקנטו", "year": 2020, "trim": "LX", "specs": {"seats": 4, "fuel": "בנזין", "gearbox": "אוטומט"}},
+  {"id": "mazda-3-2019", "manufacturer": "מאזדה", "model": "3", "year": 2019, "trim": "ספיריט", "specs": {"seats": 5, "fuel": "בנזין", "gearbox": "אוטומט"}},
+  {"id": "skoda-octavia-2018", "manufacturer": "סקודה", "model": "אוקטביה", "year": 2018, "trim": "אמביישן", "specs": {"seats": 5, "fuel": "בנזין", "gearbox": "אוטומט"}}
+]
