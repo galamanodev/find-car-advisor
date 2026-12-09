@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: find-car-advisor
+Version: 0.1.0
+Summary: מערכת שמלווה קונה של רכב יד 2, מהתקציב ועד ההחלטה
+Requires-Python: >=3.13
+Requires-Dist: streamlit
+Requires-Dist: pydantic
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
