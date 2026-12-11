@@ -1,11 +1,11 @@
 {
-  "name": "haco29",
+  "name": "find-car-advisor",
   "owner": {
     "name": "Harel Coman",
     "url": "https://github.com/haco29"
   },
   "metadata": {
-    "description": "Harel Coman's Claude Code plugins."
+    "description": "Local copy of Harel Coman's agentic-sdlc kit for the find-car-advisor project."
   },
   "plugins": [
     {

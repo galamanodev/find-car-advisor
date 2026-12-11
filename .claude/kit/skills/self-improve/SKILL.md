@@ -1,6 +1,6 @@
 ---
 name: self-improve
-description: After review findings and simplify fixes land, asks what was missing that let each mistake happen, and proposes a lesson where it reaches everyone it applies to (this kit, the product repo, or the engineer's own setup), preferring a deterministic check over text. Use inside /sdlc:pr once the PR is open or pr.md is written, or on its own after any review or cleanup pass, such as a review agent's findings or a human's PR comments.
+description: After review findings and simplify fixes land, asks what was missing that let each mistake happen, and proposes a lesson where it reaches everyone it applies to (the product repo, including its copy of this kit, or the engineer's own setup), preferring a deterministic check over text. Use inside /sdlc:pr once the PR is open or pr.md is written, or on its own after any review or cleanup pass, such as a review agent's findings or a human's PR comments.
 ---
 
 # Self-improve after review
@@ -42,21 +42,17 @@ loaded". The lesson fixes that gap, not the symptom.
 
 Use the widest scope the lesson is true for:
 
-1. **This kit:** true for every repo that uses it. The target is in
-   `haco29/agentic-sdlc`: its CI (`.github/workflows/validate.yml`), or a command or skill
-   named by its repo path, such as `commands/review.md`. Read it from the kit's default
-   branch (`gh api -H "Accept: application/vnd.github.raw" repos/haco29/agentic-sdlc/contents/<path>`),
-   or the working tree when you are in that repo: the installed copy can be older. When
-   neither works, read the installed copy and say it may be stale. Include a version bump in
-   `.claude-plugin/plugin.json` and `marketplace.json`.
-2. **The repo:** true for everyone working in this repo. The target is a check the repo
-   runs (CI, a lint rule, a hook, a test), or a skill under `.claude/skills/`, a new one
-   when no existing skill fits.
-3. **The engineer:** true for one person's way of working. The target is their own setup:
+1. **The repo:** true for everyone working in this repo. The target is a check the repo
+   runs (CI, a lint rule, a hook, a test), a skill under `.claude/skills/` (a new one when
+   no existing skill fits), or this kit itself: the project keeps its own copy in
+   `.claude/kit/`, which does not follow the original repo. A lesson about the process
+   changes a command or skill there, such as `.claude/kit/commands/review.md`. No version
+   bump is needed.
+2. **The engineer:** true for one person's way of working. The target is their own setup:
    a check it runs, or their user-level `CLAUDE.md` (`~/.claude/CLAUDE.md`, or the one
    under `CLAUDE_CONFIG_DIR` when that is set).
 
-Always prefer a deterministic check over text, at any of the three targets: if the rule
+Always prefer a deterministic check over text, at either target: if the rule
 can be enforced by something that runs on its own and fails when the rule is broken,
 propose that, using a mechanism the target already has. The next agent can't skip it. Add
 text only for what no check can catch. Never propose a per-skill line in `AGENTS.md`.
@@ -76,7 +72,7 @@ each target, and the siblings that could already hold the rule, once:
 For each lesson:
 
 ```text
-LESSON <n> (<kit | repo | personal>)
+LESSON <n> (<repo | personal>)
 Where: <file path> · <section or anchor>
 Add:   <the exact text, rule or config to add>
 Why:   <the finding, in one line, and what was missing>
@@ -88,7 +84,7 @@ out of it; those belong in the Why line. With no lessons, report `Lessons: none`
 ## Rules
 
 - **Session only.** Print lessons in the session. Never put them in a PR body, `pr.md` or
-  any other artifact: personal lessons don't belong where reviewers read, and kit or repo
+  any other artifact: personal lessons don't belong where reviewers read, and repo
   lessons are follow-ups, not part of this PR's change.
 - **Propose, don't apply.** Apply a lesson only when the engineer says yes to it in this
   session. In the current repo, cut its own branch from the default branch in a separate

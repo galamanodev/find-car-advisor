@@ -23,8 +23,8 @@ Paths, the status line and the gates come from the `sdlc:sdlc-artifacts` skill.
    Every answer from the grilling lands in "Edge cases and decisions". Success criteria are
    numbered and testable.
 6. **Approve.** Show the spec and ask for approval. Only on an explicit yes, set
-   `Status: Approved (<today>)` and commit `spec.md` (plus any ADR) as
-   `docs(sdlc): spec for <feature>`. A decision with a real trade-off becomes an ADR
-   (`sdlc:documentation-and-adrs`).
+   `Status: Approved (<today>)` and commit `spec.md` (plus any decision file) as
+   `docs(sdlc): spec for <feature>`. For every choice between alternatives, follow the
+   project's `docs/decisions/README.md`: it decides whether the decision gets its own file.
 7. **Stop.** Don't plan or write code. The next step is `/sdlc:plan`, which records `/sdlc:spec` in the
    coverage checklist.

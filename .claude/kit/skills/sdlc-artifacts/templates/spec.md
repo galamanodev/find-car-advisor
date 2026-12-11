@@ -31,4 +31,4 @@ Out of scope:
 
 ## Decisions
 
-- <Link to docs/decisions/NNNN-title.md when a trade-off was recorded as an ADR>
+- <Link to docs/decisions/NNN-title.md when a decision got its own file, per docs/decisions/README.md>

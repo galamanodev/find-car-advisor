@@ -17,11 +17,6 @@ Refines raw ideas into sharp, actionable concepts worth building through structu
 
 This skill is primarily an interactive dialogue. Invoke it with an idea, and the agent will guide you through the process.
 
-```bash
-# Optional: Initialize the ideas directory
-bash skills/idea-refine/scripts/idea-refine.sh
-```
-
 **Trigger Phrases:**
 - "Help me refine this idea"
 - "Ideate on [concept]"
@@ -29,7 +24,7 @@ bash skills/idea-refine/scripts/idea-refine.sh
 
 ## Output
 
-The final output is a markdown one-pager saved to `docs/ideas/[idea-name].md` (after user confirmation), containing:
+The final output is a markdown one-pager in the conversation, containing:
 - Problem Statement
 - Recommended Direction
 - Key Assumptions
@@ -137,7 +132,7 @@ Produce a concrete artifact — a markdown one-pager that moves work forward:
 
 **The "Not Doing" list is arguably the most valuable part.** Focus is about saying no to good ideas. Make the trade-offs explicit.
 
-Ask the user if they'd like to save this to `docs/ideas/[idea-name].md` (or a location of their choosing). Only save if they confirm.
+Ask the user if they'd like to record it in `BACKLOG.md`, as one line in its "חדשים" section, following the rules at the top of `BACKLOG.md`. Only record it if they confirm. Never create a separate ideas file or folder.
 
 ### Anti-patterns to Avoid
 

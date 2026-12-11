@@ -35,8 +35,9 @@ DIR="sdlc/$BRANCH"
 | `review.md` | `/sdlc:review` | Findings and what happened to each: `fixed`, `won't fix: <reason>` or `rejected: <reason>` |
 | `pr.md` | `/sdlc:pr`, only when no PR can be opened | Title, base branch, body, gate results |
 
-A decision with a real trade-off goes in `docs/decisions/NNNN-<title>.md` as an ADR, linked
-from `spec.md` or `plan.md` (see `sdlc:documentation-and-adrs`).
+Whether a decision gets its own decision file, and how that file is named and written,
+follows the project's `docs/decisions/README.md`. A decision without its own file goes in
+`spec.md`.
 
 Templates for the three main files are in `templates/` next to this skill.
 

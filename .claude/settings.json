@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "find-car-advisor": {
+      "source": {
+        "source": "directory",
+        "path": "./.claude/kit"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "sdlc@find-car-advisor": true
+  }
+}

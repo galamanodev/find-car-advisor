@@ -26,6 +26,9 @@ ADRs capture the reasoning behind significant technical decisions. They're the h
 
 ### When to Write an ADR
 
+In this project, `docs/decisions/README.md` decides when a decision file is written, how it
+is numbered and what it contains. It overrides this section and the template below.
+
 - Choosing a framework, library, or major dependency
 - Designing a data model or database schema
 - Selecting an authentication strategy
