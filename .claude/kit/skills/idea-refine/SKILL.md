@@ -169,5 +169,5 @@ After completing an ideation session:
 - [ ] Multiple directions were explored, not just the first idea
 - [ ] Hidden assumptions are explicitly listed with validation strategies
 - [ ] A "Not Doing" list makes trade-offs explicit
-- [ ] The output is a concrete artifact (markdown one-pager), not just conversation
+- [ ] The output is a concrete one-pager in the conversation, and the user was offered one line in `BACKLOG.md`
 - [ ] The user confirmed the final direction before any implementation work

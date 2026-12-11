@@ -43,11 +43,11 @@ loaded". The lesson fixes that gap, not the symptom.
 Use the widest scope the lesson is true for:
 
 1. **The repo:** true for everyone working in this repo. The target is a check the repo
-   runs (CI, a lint rule, a hook, a test), a skill under `.claude/skills/` (a new one when
-   no existing skill fits), or this kit itself: the project keeps its own copy in
-   `.claude/kit/`, which does not follow the original repo. A lesson about the process
-   changes a command or skill there, such as `.claude/kit/commands/review.md`. No version
-   bump is needed.
+   runs (CI, a lint rule, a hook, a test), or this kit itself: the project keeps its own
+   copy in `.claude/kit/`, which does not follow the original repo. A lesson about the
+   process always goes there, and only there: it changes a command or skill in the kit,
+   such as `.claude/kit/commands/review.md`, or adds a new skill to it when no existing
+   one fits. No version bump is needed.
 2. **The engineer:** true for one person's way of working. The target is their own setup:
    a check it runs, or their user-level `CLAUDE.md` (`~/.claude/CLAUDE.md`, or the one
    under `CLAUDE_CONFIG_DIR` when that is set).

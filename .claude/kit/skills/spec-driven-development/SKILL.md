@@ -5,6 +5,11 @@ description: Creates specs before coding. Use when starting a new project, featu
 
 # Spec-Driven Development
 
+In this project, `/sdlc:spec` and the `sdlc:sdlc-artifacts` template decide the spec's
+format and location: always `sdlc/<branch>/spec.md`, never a `SPEC*.md` file at the repo
+root. Project structure, commands and testing live in `docs/architecture.md`. Don't repeat
+them in a spec.
+
 ## Overview
 
 Write a structured specification before writing any code. The spec is the shared source of truth between you and the human engineer — it defines what we're building, why, and how we'll know it's done. Code without a spec is guessing.

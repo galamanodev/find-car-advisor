@@ -24,10 +24,12 @@ Document decisions, not just code. The most valuable documentation captures the 
 
 ADRs capture the reasoning behind significant technical decisions. They're the highest-value documentation you can write.
 
-### When to Write an ADR
-
 In this project, `docs/decisions/README.md` decides when a decision file is written, how it
-is numbered and what it contains. It overrides this section and the template below.
+is numbered and named, what it contains and how an old decision is replaced. It overrides
+everything from here down to "Inline Documentation", and the ADR lines under "Red Flags"
+and "Verification" below.
+
+### When to Write an ADR
 
 - Choosing a framework, library, or major dependency
 - Designing a data model or database schema

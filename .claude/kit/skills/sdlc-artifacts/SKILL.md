@@ -22,8 +22,8 @@ DIR="sdlc/$BRANCH"
 
 - On the default branch (`$DEFAULT`, or `main`/`master` when there is no remote) or a
   detached HEAD: **stop**. Ask the user to create a feature branch first
-  (`git checkout -b feat/<name>`). Artifacts on a shared branch collide.
-- A branch name with `/` becomes nested folders (`sdlc/feat/percentages/`). That's expected.
+  (`git checkout -b feature/<name>`, as the project's `CLAUDE.md` says). Artifacts on a shared branch collide.
+- A branch name with `/` becomes nested folders (`sdlc/feature/percentages/`). That's expected.
 - Never write `SPEC.md`, `tasks/plan.md` or `tasks/todo.md` at the repo root. In this kit
   those are always `$DIR/spec.md`, `$DIR/plan.md` and `$DIR/todo.md`.
 
@@ -36,8 +36,8 @@ DIR="sdlc/$BRANCH"
 | `pr.md` | `/sdlc:pr`, only when no PR can be opened | Title, base branch, body, gate results |
 
 Whether a decision gets its own decision file, and how that file is named and written,
-follows the project's `docs/decisions/README.md`. A decision without its own file goes in
-`spec.md`.
+follows the project's `docs/decisions/README.md`. A decision without its own file goes
+where that file says.
 
 Templates for the three main files are in `templates/` next to this skill.
 
