@@ -1,0 +1,18 @@
+{
+  "name": "haco29",
+  "owner": {
+    "name": "Harel Coman",
+    "url": "https://github.com/haco29"
+  },
+  "metadata": {
+    "description": "Harel Coman's Claude Code plugins."
+  },
+  "plugins": [
+    {
+      "name": "sdlc",
+      "source": "./",
+      "description": "An agentic SDLC: /sdlc:spec → plan → build → test → review → code-simplify → pr, with artifacts per branch and gates before every PR.",
+      "version": "0.3.0"
+    }
+  ]
+}
