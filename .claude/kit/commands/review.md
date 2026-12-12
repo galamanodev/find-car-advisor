@@ -9,8 +9,8 @@ Invoke `sdlc:code-review-and-quality`. Paths come from `sdlc:sdlc-artifacts`.
 2. **Fresh eyes.** Run the review in the `code-reviewer` agent, so the reviewer doesn't
    inherit the author's reasoning. Give it the diff, the spec and the plan. Ask for five
    axes: correctness (including alignment with the spec), readability, architecture,
-   security and performance. Each finding needs a severity (Critical, Important or
-   Suggestion), a `file:line` and a concrete fix.
+   security and performance. Each finding needs a severity (Critical, Required,
+   Optional or Nit, as the `code-reviewer` agent defines them), a `file:line` and a concrete fix.
 3. **Record.** Write the findings to `$DIR/review.md` as a table with a Status column, all
    starting as `open`.
 4. **Confirm.** Check each finding against the code before presenting it. Set the ones the

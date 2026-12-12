@@ -1,5 +1,9 @@
 # agentic-sdlc
 
+> **In this project:** this folder is our own copy of the kit. It is loaded from
+> `.claude/kit/` by `.claude/settings.json`. Don't install the kit from the original repo.
+> This README describes the original kit. Our changes to it are in the git history.
+
 The software lifecycle we always agreed on, run by the agent instead of skipped.
 
 ```text
