@@ -30,7 +30,8 @@ checklist are defined in `sdlc:sdlc-artifacts`.
      **draft** that lists the failures. Never mark a PR ready with a failing gate.
 6. **Close the feature.** Only when every gate passed. On a re-run, skip what is already
    done.
-   - Tick this feature in `ROADMAP.md`.
+   - Tick this feature in `ROADMAP.md`, and delete this feature's tasks from its section
+     "משימות שמחכות לפיצ'ר".
    - Sort `BACKLOG.md` as its section "מתי ממיינים" says, using the questions at its top.
      Propose a decision for each item, and wait for the person working on the feature to
      decide.
