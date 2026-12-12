@@ -30,8 +30,8 @@ checklist are defined in `sdlc:sdlc-artifacts`.
      **draft** that lists the failures. Never mark a PR ready with a failing gate.
 6. **Close the feature.** Only when every gate passed. On a re-run, skip what is already
    done.
-   - Tick this feature in `ROADMAP.md`, and delete this feature's tasks from its section
-     "משימות שמחכות לפיצ'ר".
+   - Tick this feature in `ROADMAP.md` (the line named like the heading of `spec.md`),
+     and delete this feature's tasks from its section "משימות שמחכות לפיצ'ר".
    - Sort `BACKLOG.md` as its section "מתי ממיינים" says, using the questions at its top.
      Propose a decision for each item, and wait for the person working on the feature to
      decide.
@@ -41,7 +41,7 @@ checklist are defined in `sdlc:sdlc-artifacts`.
      `docs/architecture.md`, or in the project-structure table in `README.md`, update it.
    - Show the changes, then commit them as `docs: close <feature>`.
 7. **Write the title and body.**
-   - Title: conventional-commit style, from the spec's objective, at most 72 characters.
+   - Title: keep the draft PR's title, the feature's name from `ROADMAP.md`. Never rename it.
    - Body, in this order:
      - **Why**: the spec's objective, linking `spec.md`.
      - **What changed**: one line per task from `plan.md`.
@@ -64,7 +64,7 @@ checklist are defined in `sdlc:sdlc-artifacts`.
      If there is none, stop and tell the user to open it as the project's `CLAUDE.md` says,
      in its section "התחלת פיצ'ר". Never create one here. Then `git push -u origin HEAD`,
      write the body to a temporary file, and run
-     `gh pr edit <number> --repo <nameWithOwner> --title "<title>" --body-file <file>`.
+     `gh pr edit <number> --repo <nameWithOwner> --body-file <file>`.
      When every gate passed, `gh pr ready <number> --repo <nameWithOwner>`; when a gate
      failed, leave it a draft. Print the PR URL.
    - Otherwise (no GitHub, no `gh`, no network, or no write access to `origin`, as in a

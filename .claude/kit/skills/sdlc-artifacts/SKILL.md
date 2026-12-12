@@ -41,6 +41,10 @@ where that file says.
 
 Templates for the three main files are in `templates/` next to this skill.
 
+`<feature>` in their headings is the feature's name exactly as written in the project's
+`ROADMAP.md`, so `/sdlc:pr` can find its line there. In commit messages, `<feature>` is the
+branch's short name, in English.
+
 ## Committing artifacts
 
 Artifacts are committed, so the history shows the loop ran in order and the PR carries them:
