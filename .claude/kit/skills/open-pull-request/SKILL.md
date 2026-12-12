@@ -59,12 +59,11 @@ checklist are defined in `sdlc:sdlc-artifacts`.
 9. **Update it.**
    - When `gh auth status` succeeds, `origin` is on GitHub, and `viewerPermission` is
      `WRITE`, `MAINTAIN` or `ADMIN`: the branch already has a draft PR, opened after the
-     spec was approved (see the project's `CLAUDE.md`). `git push -u origin HEAD`, then find
-     it with
+     spec was approved (see the project's `CLAUDE.md`). First find it with
      `gh pr view "$BRANCH" --repo <nameWithOwner> --json number,url,isDraft,baseRefName`.
      If there is none, stop and tell the user to open it as the project's `CLAUDE.md` says,
-     in its section "התחלת פיצ'ר". Never create one here. Write the body to a temporary
-     file, then
+     in its section "התחלת פיצ'ר". Never create one here. Then `git push -u origin HEAD`,
+     write the body to a temporary file, and run
      `gh pr edit <number> --repo <nameWithOwner> --title "<title>" --body-file <file>`.
      When every gate passed, `gh pr ready <number> --repo <nameWithOwner>`; when a gate
      failed, leave it a draft. Print the PR URL.

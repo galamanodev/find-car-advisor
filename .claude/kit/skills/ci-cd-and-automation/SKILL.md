@@ -5,6 +5,11 @@ description: Automates CI/CD pipeline setup. Use when setting up or modifying bu
 
 # CI/CD and Automation
 
+In this project: CI runs `ruff` and `pytest` on every pull request, and nothing more
+unless the user asks. No required checks, no merge blocking and no auto-merge: the partner
+reviews and merges. Commit and push only as `docs/constitution.md` allows. Where this skill
+says otherwise below, this note wins.
+
 ## Overview
 
 Automate quality gates so that no change reaches production without passing tests, lint, type checking, and build. CI/CD is the enforcement mechanism for every other skill — it catches what humans and agents miss, and it does so consistently on every single change.

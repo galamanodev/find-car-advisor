@@ -109,7 +109,7 @@ A PR is ready only when every gate passes. `/sdlc:pr` checks them. Any command m
 | G2 Plan | `plan.md` has tasks with acceptance criteria, plus the coverage and evidence sections |
 | G3 Tasks | every box in `todo.md` is ticked, or marked `skipped: <reason>` |
 | G4 Evidence | the full test suite and linters pass **now**, after the last code change, and that run is in Test evidence |
-| G5 Alignment | every success criterion in `spec.md` maps to code and a test, and nothing outside the spec's scope changed |
+| G5 Alignment | every success criterion in `spec.md` maps to code and a test, and nothing outside the spec's scope changed. Project bookkeeping is never out of scope: `sdlc/<branch>/`, `docs/decisions/`, `BACKLOG.md`, `ROADMAP.md`, and the doc updates of `/sdlc:pr`'s closing step |
 | G6 Coverage | every coverage line is ticked or explicitly skipped |
 
 Report gates as a table: gate, pass or fail, and the evidence (a `file:line` or the command
