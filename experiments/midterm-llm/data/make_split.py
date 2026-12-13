@@ -3,7 +3,7 @@
 test  = the 53 real buyer requests (data/raw_real/real_original.jsonl), labeled by hand.
 train + val = 200 new Gemini requests (data/raw_new/gold_*.jsonl)
               + 150 requests drawn at random from the first 400 Gemini requests
-                (data/raw/old_400_reviewed.jsonl), mixed and split at random: 300 / 50.
+                (data/raw_old/old_400_reviewed.jsonl), mixed and split at random: 300 / 50.
 
 Run from experiments/midterm-llm:  python data/make_split.py
 """
@@ -30,7 +30,7 @@ def write(path, rows):
 
 def main():
     rng = random.Random(SEED)
-    old = read(DATA / "raw/old_400_reviewed.jsonl")
+    old = read(DATA / "raw_old/old_400_reviewed.jsonl")
     old = rng.sample(old, N_OLD)
     for r in old:
         r["source"] = "synthetic_old"
