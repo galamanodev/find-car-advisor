@@ -83,6 +83,15 @@
 | `notebooks/02_eda.ipynb` | ניתוח הנתונים: גרפים ופרשנות |
 | `data/stats.json` | המספרים המרכזיים של ניתוח הנתונים |
 | `figures/eda_*.png` | הגרפים של ניתוח הנתונים |
+| `midterm_lib.py` | קוד משותף לכל הגישות: טעינת הנתונים, ההוראות (`SYSTEM_PROMPT`), קבוצות הדוגמאות, קריאת התשובה והמדדים |
+| `rules_baseline.py` | גישה 1: כללים (regex). נכתבו ושופרו על train ועל val בלבד |
+| `open_models.py` | גישות 3 עד 6: DictaLM ו-Qwen3, בלי דוגמאות ועם דוגמאות |
+| `notebooks/03_baselines.ipynb` | מריץ את הכללים ואת Claude, ומחשב את המדדים לכל הגישות |
+| `notebooks/03b_open_models_colab.ipynb` | מריץ ב-Colab את המודלים הפתוחים |
+| `results/metrics.csv` | שורה לכל גישה: approach, json_valid, f1_macro, precision, recall, latency_s, cost_usd |
+| `results/per_field.csv` | approach, field, precision, recall, f1, ולכל שדה גם support, tp, fp, fn |
+| `results/predictions_<approach>.jsonl` | התשובה של כל גישה לכל בקשה ב-test: id, text, gold, pred, raw_output |
+| `figures/baseline_*.png` | הגרפים של ההשוואה בין הגישות |
 | `requirements.txt` | הספריות שהמחברות צריכות |
 
 ## איך משחזרים
@@ -99,6 +108,6 @@ python -m venv .venv
 - [x] שלב 1: 400 דוגמאות, בדיקה אוטומטית וחלוקה.
 - [x] בדיקה ידנית של `test`: גל ועומר ביחד. 99 מתוך 100 פתרונות של `Gemini` נכונים, ואחד תוקן. הפירוט: `data/generation.md`.
 - [x] שלב 2: `EDA`. המודלים הפתוחים: `DictaLM-3.0-1.7B-Instruct` ו-`Qwen3-1.7B`.
-- [ ] שלב 3: כללים ו-`Claude`.
+- [ ] שלב 3: כללים ✓ (על test: f1_macro 0.967), `Claude Sonnet 5.5` ממתין לאישור עלות.
 - [ ] שלב 3: המודל הפתוח ב-`Colab`.
 - [ ] שלב 4: ניתוח טעויות.
