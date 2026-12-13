@@ -1,0 +1,33 @@
+{
+  "description": "Buyer-to-model profile for the midterm LLM experiment. Every params key is always present; null means the buyer did not mention it. Lists are never empty: null instead. tags is always a list.",
+  "reference_year": 2026,
+  "params_order": ["budget_min", "budget_max", "year_min", "year_max", "seats_min", "fuel", "gearbox", "body_type", "brands", "drive_4x4"],
+  "int_ranges": {
+    "budget_min": [10000, 500000],
+    "budget_max": [10000, 500000],
+    "year_min": [2000, 2026],
+    "year_max": [2000, 2026],
+    "seats_min": [2, 9]
+  },
+  "list_enums": {
+    "fuel": ["petrol", "diesel", "hybrid", "plugin_hybrid", "electric"],
+    "body_type": ["suv", "sedan", "hatchback", "station", "mpv", "kombi", "coupe", "convertible"],
+    "brands": ["toyota", "hyundai", "kia", "mazda", "honda", "nissan", "mitsubishi", "subaru", "suzuki", "lexus", "skoda", "volkswagen", "seat", "cupra", "audi", "bmw", "mini", "mercedes", "porsche", "opel", "ford", "chevrolet", "jeep", "chrysler", "dodge", "cadillac", "tesla", "renault", "dacia", "peugeot", "citroen", "ds", "fiat", "alfa_romeo", "volvo", "polestar", "land_rover", "jaguar", "smart", "mg", "chery", "byd", "geely", "xpeng", "zeekr", "leapmotor", "lynk_co", "jaecoo", "omoda", "ssangyong"]
+  },
+  "single_enums": {
+    "gearbox": ["automatic", "manual"]
+  },
+  "true_or_null": ["drive_4x4"],
+  "tags": ["family", "spacious", "compact", "economical", "sporty", "offroad", "safe", "reliable", "luxury", "cheap"],
+  "data_gov_il_mapping": {
+    "source": "data.gov.il resource 142afde2-6228-49f9-8a29-9b6c3a0cbe40 (private cars, sug_degem = P)",
+    "year": "shnat_yitzur",
+    "seats_min": "mispar_moshavim",
+    "gearbox": "automatic_ind: 1 = automatic, 0 = manual",
+    "drive_4x4": "hanaa_nm = 4X4",
+    "fuel": "delek_nm and technologiat_hanaa_nm: בנזין = petrol, דיזל = diesel, היברידי רגיל = hybrid, PLUG IN = plugin_hybrid, רכב חשמלי = electric",
+    "body_type": "merkav: פנאי-שטח = suv, סדאן = sedan, הצ'בק = hatchback, סטיישן = station, MPV = mpv, קומבי = kombi, קופה = coupe, קבריולט = convertible",
+    "brands": "tozar, Hebrew manufacturer name",
+    "budget": "not in the model dataset; estimated from resource 39f455bf-6db0-4926-859d-017f34eacbcb (new-car price list) minus yearly depreciation"
+  }
+}
