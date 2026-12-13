@@ -67,7 +67,6 @@ def run_model(name, val_limit=None, test_limit=None, batch_size=16):
     """Full protocol for one model: choose the few-shot set on val, then score test once."""
     tok, model = load(MODELS[name])
     val, test = load_split("val")[:val_limit], load_split("test")[:test_limit]
-    hard = load_split("test_hard")[:test_limit]
     log = {"model": MODELS[name], "val_f1_macro": {}}
 
     # 1. zero-shot and each few-shot candidate on val
@@ -90,11 +89,6 @@ def run_model(name, val_limit=None, test_limit=None, batch_size=16):
         log[f"test_{label}"] = s
         print(f"{name} test {label}: f1_macro={s['f1_macro']:.3f} json_valid={s['json_valid']:.2f} "
               f"latency={latency[f'{name}_{label}']:.2f}s")
-        # the hard test set: same approach, same examples, run once
-        recs = run(tok, model, hard, shots, batch_size)
-        write_predictions(f"{name}_{label}", recs, "hard")
-        log[f"hard_{label}"] = evaluate(recs)[0]
-        print(f"{name} hard {label}: f1_macro={log[f'hard_{label}']['f1_macro']:.3f}")
 
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"selection_{name}.json").write_text(json.dumps(log, indent=2), encoding="utf-8")

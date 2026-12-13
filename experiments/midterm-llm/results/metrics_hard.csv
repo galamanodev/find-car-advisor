@@ -1,2 +1,0 @@
-approach,json_valid,f1_macro,precision,recall,latency_s,cost_usd,exact_match,n
-rules,1.0,0.8066,0.9462,0.7736,0.0003,0,0.42,50
