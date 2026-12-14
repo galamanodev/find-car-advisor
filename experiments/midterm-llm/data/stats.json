@@ -1,196 +1,117 @@
 {
-  "split_sizes": {
-    "train": 250,
-    "val": 50,
-    "test": 100
+  "groups": {
+    "Gemini set 1": 150,
+    "Gemini set 2": 200,
+    "Real (test)": 53
   },
-  "length": {
-    "same_tokenizer_qwen3_dictalm": true,
-    "tokens_min": 6,
-    "tokens_median": 32,
-    "tokens_p95": 84,
-    "tokens_max": 97,
-    "words_median": 14,
-    "tokens_per_word": 2.25
-  },
-  "field_frequency_pct": {
-    "budget_max": 55.5,
-    "brands": 53.5,
-    "fuel": 36.5,
-    "body_type": 35.8,
-    "year_min": 35.0,
-    "gearbox": 29.8,
-    "budget_min": 20.2,
-    "year_max": 15.8,
-    "drive_4x4": 9.0,
-    "seats_min": 8.5
-  },
-  "tag_frequency_pct": {
-    "reliable": 15.5,
-    "family": 12.5,
-    "economical": 12.2,
-    "spacious": 12.0,
-    "compact": 11.5,
-    "safe": 10.5,
-    "cheap": 10.2,
-    "sporty": 9.8,
-    "luxury": 9.2,
-    "offroad": 6.2
-  },
-  "params_per_request": {
-    "median": 3.0,
-    "max": 7
-  },
-  "vague_pct": 8.2,
-  "vague_by_split_pct": {
-    "test": 10.0,
-    "train": 8.0,
-    "val": 6.0
-  },
-  "budget": {
-    "has_budget_max_pct": 55.5,
-    "no_budget_pct": 37.0,
-    "budget_range_pct": 12.8,
-    "budget_max_median": 90000,
-    "budget_max_min": 20000,
-    "budget_max_max": 300000,
-    "year_min_median": 2020,
-    "year_range_pct": 11.8
-  },
-  "text_phenomena_pct": {
-    "digits": 63.2,
-    "negation (not/without)": 39.8,
-    "Hebrew-English mix": 34.8,
-    "number in words": 31.5,
-    "irrelevant details": 19.5
-  },
-  "duplicates": {
-    "exact": 0,
-    "near_pairs_jaccard_0_6": 1,
-    "near_pairs_touching_test": 0
-  },
-  "examples_train": [
-    {
-      "id": "b1-01",
-      "focus": "mixed",
-      "text": "היי, מחפשת רכב ראשון לנהגת חדשה, משהו קטן, אוטומט ובטיחותי עד 45 אלף",
-      "params": {
-        "budget_max": 45000,
-        "gearbox": "automatic"
-      },
-      "tags": [
-        "compact",
-        "safe"
-      ]
+  "splits": {
+    "train": {
+      "Gemini set 1": 127,
+      "Gemini set 2": 173,
+      "Real (test)": 0
     },
-    {
-      "id": "b2-03",
-      "focus": "short+slang",
-      "text": "טויוטה היברידית משנת 2020",
-      "params": {
-        "year_min": 2020,
-        "fuel": [
-          "hybrid"
-        ],
-        "brands": [
-          "toyota"
-        ]
-      },
-      "tags": []
+    "val": {
+      "Gemini set 1": 23,
+      "Gemini set 2": 27,
+      "Real (test)": 0
     },
-    {
-      "id": "b3-02",
-      "focus": "long story",
-      "text": "התחלתי עבודה חדשה בהייטק בהרצליה ואני עושה מעל 80 ק״מ ביום מהבית בחדרה. הרכב הקודם שלי שבק חיים אחרי 250 אלף קילומטר ואני לא רוצה יותר הרפתקאות במוסכים. מחפש סדאן חשמלי אמין וחסכוני, משנת 2022 ומעלה, טסלה או BYD.",
-      "params": {
-        "year_min": 2022,
-        "fuel": [
-          "electric"
-        ],
-        "body_type": [
-          "sedan"
-        ],
-        "brands": [
-          "tesla",
-          "byd"
-        ]
-      },
-      "tags": [
-        "reliable",
-        "economical"
-      ]
-    },
-    {
-      "id": "b4-01",
-      "focus": "numbers/ranges",
-      "text": "מחפש רכב אוטומט בין שישים לשמונים אלף, לא יותר מבן חמש, עדיף מאזדה או הונדה",
-      "params": {
-        "budget_min": 60000,
-        "budget_max": 80000,
-        "year_min": 2021,
-        "gearbox": "automatic",
-        "brands": [
-          "mazda",
-          "honda"
-        ]
-      },
-      "tags": []
-    },
-    {
-      "id": "b5-01",
-      "focus": "vague",
-      "text": "היי, מחפש רכב אמין שלא יתקלקל לי, לא בא לי לבלות במוסכים",
-      "params": {},
-      "tags": [
-        "reliable"
-      ]
-    },
-    {
-      "id": "b6-01",
-      "focus": "Heb-Eng mix",
-      "text": "היי, מחפש טויטה או Kia היברדי, אטומט, עד 100K, עדיף יד ראשונה",
-      "params": {
-        "budget_max": 100000,
-        "fuel": [
-          "hybrid"
-        ],
-        "gearbox": "automatic",
-        "brands": [
-          "toyota",
-          "kia"
-        ]
-      },
-      "tags": []
-    },
-    {
-      "id": "b7-02",
-      "focus": "irrelevant info",
-      "text": "היי, צריכה ג'יפון עם גג נפתח ומושבי עור, לא סיני ולא צרפתי, משנת 2021 ומעלה, ללא תאונות",
-      "params": {
-        "year_min": 2021,
-        "body_type": [
-          "suv"
-        ]
-      },
-      "tags": []
-    },
-    {
-      "id": "b8-01",
-      "focus": "edge cases",
-      "text": "מחפש רכב עם הנעה כפולה לנסיעות בגשם בצפון, סדאן או סטיישן, אאודי או סובארו, עד 120 אלף",
-      "params": {
-        "budget_max": 120000,
-        "body_type": [
-          "sedan",
-          "station"
-        ],
-        "brands": [
-          "audi",
-          "subaru"
-        ],
-        "drive_4x4": true
-      },
-      "tags": []
+    "test": {
+      "Gemini set 1": 0,
+      "Gemini set 2": 0,
+      "Real (test)": 53
     }
-  ]
+  },
+  "field_pct": {
+    "Gemini set 1": {
+      "budget_min": 20.7,
+      "budget_max": 58.0,
+      "year_min": 34.7,
+      "year_max": 17.3,
+      "seats_min": 8.7,
+      "fuel": 37.3,
+      "gearbox": 32.0,
+      "body_type": 39.3,
+      "brands": 57.3,
+      "drive_4x4": 10.0
+    },
+    "Gemini set 2": {
+      "budget_min": 4.0,
+      "budget_max": 94.0,
+      "year_min": 45.5,
+      "year_max": 14.0,
+      "seats_min": 3.0,
+      "fuel": 14.0,
+      "gearbox": 39.5,
+      "body_type": 19.5,
+      "brands": 16.0,
+      "drive_4x4": 2.0
+    },
+    "Real (test)": {
+      "budget_min": 0.0,
+      "budget_max": 75.5,
+      "year_min": 45.3,
+      "year_max": 15.1,
+      "seats_min": 0.0,
+      "fuel": 5.7,
+      "gearbox": 17.0,
+      "body_type": 15.1,
+      "brands": 37.7,
+      "drive_4x4": 1.9
+    }
+  },
+  "test_field_counts": {
+    "budget_min": 0,
+    "budget_max": 40,
+    "year_min": 24,
+    "year_max": 8,
+    "seats_min": 0,
+    "fuel": 3,
+    "gearbox": 9,
+    "body_type": 8,
+    "brands": 20,
+    "drive_4x4": 1
+  },
+  "test_tag_counts": {
+    "family": 5,
+    "spacious": 2,
+    "compact": 14,
+    "economical": 10,
+    "sporty": 0,
+    "offroad": 0,
+    "safe": 2,
+    "reliable": 4,
+    "luxury": 0,
+    "cheap": 1
+  },
+  "budget_max_median": {
+    "Gemini set 1": 95000,
+    "Gemini set 2": 48000.0,
+    "Real (test)": 33500.0
+  },
+  "phenomena_pct": {
+    "Gemini set 1": {
+      "negation": 42.0,
+      "English only": 6.7,
+      "names a model": 8.7,
+      "mentions mileage": 12.0,
+      "price sign or format": 15.3,
+      "emoji or bullets": 0.0
+    },
+    "Gemini set 2": {
+      "negation": 39.5,
+      "English only": 19.0,
+      "names a model": 14.0,
+      "mentions mileage": 23.0,
+      "price sign or format": 28.5,
+      "emoji or bullets": 5.0
+    },
+    "Real (test)": {
+      "negation": 41.5,
+      "English only": 0.0,
+      "names a model": 34.0,
+      "mentions mileage": 62.3,
+      "price sign or format": 43.4,
+      "emoji or bullets": 22.6
+    }
+  }
 }
