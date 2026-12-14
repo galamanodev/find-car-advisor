@@ -1,0 +1,26 @@
+{
+  "model": "dicta-il/DictaLM-3.0-1.7B-Instruct",
+  "fewshot_ids": [
+    "n-171",
+    "n-019",
+    "n-046"
+  ],
+  "test_zeroshot": {
+    "n": 53,
+    "json_valid": 0.9245283018867925,
+    "f1_macro": 0.2892932310385852,
+    "precision": 0.166270783847981,
+    "recall": 0.8092485549132948,
+    "f1_micro": 0.27586206896551724,
+    "exact_match": 0.0
+  },
+  "test_fewshot": {
+    "n": 53,
+    "json_valid": 0.9622641509433962,
+    "f1_macro": 0.4380199517482506,
+    "precision": 0.261758691206544,
+    "recall": 0.7398843930635838,
+    "f1_micro": 0.3867069486404834,
+    "exact_match": 0.0
+  }
+}
