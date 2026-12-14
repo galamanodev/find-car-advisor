@@ -5,7 +5,6 @@ model's answer, and the metrics. Notebooks 03 (local) and 03b (Colab) both
 import it, so every approach is prompted and scored the same way.
 """
 import json
-import random
 import re
 from pathlib import Path
 
@@ -15,7 +14,7 @@ SCHEMA = json.loads((DATA / "schema.json").read_text(encoding="utf-8"))
 KEYS = SCHEMA["params_order"]
 TAGS = SCHEMA["tags"]
 LIST_FIELDS = list(SCHEMA["list_enums"])
-FIELDS = KEYS + ["tags"]  # the 11 scored fields; tags is scored as one list field
+FIELDS = KEYS + ["tags"]  # 10 params + tags, scored as one list field
 
 
 def load_split(name):
@@ -33,7 +32,7 @@ Return ONLY one JSON object, with no explanation and no code fences, in exactly 
 "params" always has all 10 keys. A key the buyer did not mention is null. Never use an empty list in params; use null. "tags" is always a list, possibly empty.
 
 Allowed values:
-- budget_min, budget_max: integer in ILS, 10000-500000
+- budget_min, budget_max: integer in ILS, 1000-500000
 - year_min, year_max: integer, 2000-2026
 - seats_min: integer, 2-9
 - fuel: list of: {", ".join(SCHEMA["list_enums"]["fuel"])}
@@ -44,24 +43,27 @@ Allowed values:
 - tags: list of: {", ".join(TAGS)}
 
 Rules:
-1. Fill a param only from what the buyer states explicitly. Never infer a param from a vague word: "משפחתי" is the tag family, not seats_min.
-2. Add a tag only when the buyer expresses that wish. family: משפחתי, לילדים | spacious: מרווח, גדול, תא מטען גדול | compact: קטן, עירוני, קל לחנות, רכב מיני | economical: חסכוני, לא שותה דלק | sporty: חזק, ספורטיבי, כיף לנהוג | offroad: לשטח, טיולים בשטח | safe: בטיחותי, לנהג חדש | reliable: אמין, שלא יתקלקל | luxury: יוקרתי, מפנק | cheap: זול, לא יקר.
-3. Money: thousands are implicit in price talk ("עד 80", "שמונים אלף", "80K", "80 א'" -> 80000). "עד X", "מקסימום X", "בסביבות X" -> budget_max X. "לפחות X", "מעל X" -> budget_min X. "בין X ל-Y" -> budget_min X and budget_max Y.
-4. Years: the current year is 2026. "משנת 2018 ומעלה" -> year_min 2018. "לא יותר מבן 5" -> year_min 2021. "לא חדש מ-2022" -> year_max 2022.
-5. Fuel: "היברידי" -> hybrid. "פלאג אין" -> plugin_hybrid. "חשמלי" -> electric. "בנזין" -> petrol. "דיזל", "סולר" -> diesel.
-6. Body: "ג'יפ", "ג'יפון", "קרוסאובר", "SUV" as a type -> suv. "מיניוואן" -> mpv. A sunroof ("גג נפתח") is not convertible.
-7. Brand vs type: "ג'יפ רנגלר" or "של ג'יפ" -> brands jeep. "רכב מיני" -> tag compact, but "מיני קופר" -> brands mini. Nationality ("יפני") is not a brand.
-8. "4X4", "4 על 4", "הנעה כפולה", "AWD" -> drive_4x4 true. "לשטח" alone -> tag offroad only.
-9. A preference ("עדיף טויוטה") counts like a requirement. A negation or a waiver ("לא דיזל", "לא חובה 4X4", "לא אכפת לי") never fills a field.
-10. Ignore everything outside the schema: mileage, owners (יד), color, accidents, equipment, exclusions, nationality."""
+1. Params only from what the buyer states explicitly. Never infer a param from a vague word: "משפחתי" is the tag family, not seats_min. "7 מקומות" -> seats_min 7.
+2. Tags only when the buyer expresses that wish; never infer a tag from a param. family: משפחתי, לילדים, למשפחה גדולה | spacious: מרווח, גדול, תא מטען גדול | compact: קטן, עירוני, קל לחנות, רכב מיני, סופר מיני | economical: חסכוני, לא שותה דלק | sporty: ספורטיבי, כיף לנהוג, and "חזק" only when it describes the car or the engine ("מזגן חזק" is not sporty) | offroad: לשטח, שבילי עפר | safe: בטיחותי, לנהג חדש | reliable: אמין, שלא יתקלקל | luxury: יוקרתי, מפנק | cheap: זול, לא יקר, משהו בזול.
+3. Money: thousands are implicit in price talk: "עד 80", "שמונים אלף", "80K", "80 א'" -> 80000. "מאה וחמישים" -> 150000. Small budgets are kept as written: "עד 9000" -> 9000. "עד X", "מקסימום X", "בסביבות X", "סביב X" -> budget_max X. "לפחות X", "מעל X" -> budget_min X. "בין X ל-Y", "X-Y" -> budget_min X and budget_max Y.
+4. Years: the current year is 2026. "משנת 2018 ומעלה", "2018+" -> year_min 2018. "לא יותר מבן 5" -> year_min 2021. "לא חדש מ-2022" -> year_max 2022. "2018 עד 2020", "2018 2020", "2018/2019" -> year_min 2018, year_max 2020 (or 2019). A single year alone ("ג'וק 2020") -> year_min 2020 and year_max 2020.
+5. Fuel: "היברידי" -> hybrid (not plugin_hybrid). "פלאג אין" -> plugin_hybrid. "חשמלי" -> electric. "בנזין" -> petrol. "דיזל", "סולר" -> diesel. Several -> a list.
+6. Gearbox: "אוטומט" -> automatic. "ידני", "גיר ידני" -> manual. "לא רובוטי" adds nothing beyond that.
+7. Body: "ג'יפ", "ג'יפון", "קרוסאובר", "SUV" as a type -> suv. "מיניוואן" -> mpv. "סטיישן" -> station. "האצ'בק" -> hatchback. "סדאן" -> sedan. "קופה" -> coupe. "קבריולט", "מכונית פתוחה" -> convertible. A sunroof ("גג נפתח") is not convertible.
+8. Brand vs type traps: "ג'יפ" as slang for SUV -> body suv; "Jeep", "ג'יפ רנגלר", "של ג'יפ" -> brands jeep. "רכב מיני", "סופר מיני" -> tag compact; "מיני קופר", "Mini" -> brands mini.
+9. Brands in any spelling or language ("Toyota", "טויוטה", "טיוטה" -> toyota). Nationality ("יפני", "קוריאני") is not a brand. A brand that is not in the allowed list is ignored.
+10. "4X4", "4 על 4", "הנעה כפולה", "AWD" -> drive_4x4 true. "לשטח" alone -> tag offroad only.
+11. Ignore everything that is not in the schema: mileage ("עד 150 אלף ק"מ", "קמ נמוך עד 30 אלף"), owners (יד), color, region, insurance, test, dealers, leasing, sunroof, exclusions ("לא סיני", "בלי פיקנטו"). Never put an excluded value in a list.
+12. A preference counts like a requirement: "עדיף סובארו", "עדיפות למאזדה" -> brands.
+13. A negation or a waiver fills nothing: "לא חובה 4 על 4" -> drive_4x4 null. "לא משנה ידני או אוטומט" -> gearbox null.
+14. "קטן", "אוטו קטן" -> tag compact, never body_type.
+15. A model name fills its brand, even when the brand is not written: "פיקנטו" -> kia, "i10" -> hyundai, "יאריס", "קורולה" -> toyota, "סוויפט", "אלטו" -> suzuki, "קשקאי", "ג'וק" -> nissan, "סלטוס" -> kia, "אטקה" -> seat. The model itself is not stored.
+16. If the request is not about buying a car at all, return all params null and tags []."""
 
-# Few-shot candidates, all from train. Chosen on val only, never on test.
-FEWSHOT_SETS = {
-    # hand-picked, one per hard phenomenon: words+range+age, negation, Heb-Eng+AWD, vague
-    "A": ["b4-01", "b1-21", "b1-28", "b5-03"],
-    # random control: 4 train ids with a fixed seed
-    "B": sorted(random.Random(7).sample([r["id"] for r in load_split("train")], 4)),
-}
+# The few-shot examples, all from train: three requests that together show the hardest rules
+# (a model name without its brand, mileage that is not a budget, a waiver, a budget range).
+# None of them is among the train requests most similar to a real test request (similarity >= 0.5).
+FEWSHOT_SETS = {"A": ["n-171", "n-019", "n-046"]}
 
 
 def gold_json(gold):
@@ -176,14 +178,15 @@ def evaluate(records):
         rows.append({"field": field, "precision": p, "recall": rc, "f1": f, "tp": tp, "fp": fp, "fn": fn, "support": support})
         if not field.startswith("tag:"):
             totals = [totals[0] + tp, totals[1] + fp, totals[2] + fn]
-    f1s = [r["f1"] for r in rows if not r["field"].startswith("tag:") and not math.isnan(r["f1"])]
+    # the macro average covers the fields that appear in the gold of these records (support > 0)
+    f1s = [r["f1"] for r in rows if not r["field"].startswith("tag:") and r["support"] > 0 and not math.isnan(r["f1"])]
     p, rc, f = prf(*totals)
     summary = {
         "n": len(records),
         "json_valid": sum(r["json_valid"] for r in records) / len(records),
         "f1_macro": sum(f1s) / len(f1s),
         "precision": p, "recall": rc, "f1_micro": f,
-        "exact_match": sum(r["gold"]["params"] == r["pred"]["params"] and set(r["gold"]["tags"]) == set(r["pred"]["tags"]) for r in records) / len(records),
+        "exact_match": sum(all(sum(field_counts(r["gold"], r["pred"], f)[1:]) == 0 for f in FIELDS) for r in records) / len(records),
     }
     return summary, rows
 

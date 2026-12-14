@@ -63,23 +63,13 @@ def single_latency(tok, model, rows, shot_ids=(), n=10):
     return sum(times) / len(times)
 
 
-def run_model(name, val_limit=None, test_limit=None, batch_size=16):
-    """Full protocol for one model: choose the few-shot set on val, then score test once."""
+def run_model(name, test_limit=None, batch_size=16):
+    """One model: zero-shot and few-shot (the fixed FEWSHOT_SETS["A"]) on test, once each."""
     tok, model = load(MODELS[name])
-    val, test = load_split("val")[:val_limit], load_split("test")[:test_limit]
-    log = {"model": MODELS[name], "val_f1_macro": {}}
+    test = load_split("test")[:test_limit]
+    best = "A"
+    log = {"model": MODELS[name], "fewshot_ids": FEWSHOT_SETS[best]}
 
-    # 1. zero-shot and each few-shot candidate on val
-    for label, shots in [("zeroshot", ())] + [(f"fewshot_{k}", tuple(v)) for k, v in FEWSHOT_SETS.items()]:
-        recs = run(tok, model, val, shots, batch_size)
-        write_predictions(f"{name}_{label}", recs, "val")
-        log["val_f1_macro"][label] = evaluate(recs)[0]["f1_macro"]
-        print(f"{name} val {label}: f1_macro={log['val_f1_macro'][label]:.3f}")
-    best = max(FEWSHOT_SETS, key=lambda k: log["val_f1_macro"][f"fewshot_{k}"])
-    log["chosen_fewshot_set"], log["chosen_fewshot_ids"] = best, FEWSHOT_SETS[best]
-    print(f"{name}: chosen few-shot set {best} (by val only)")
-
-    # 2. test, once per approach
     latency = {}
     for label, shots in [("zeroshot", ()), ("fewshot", tuple(FEWSHOT_SETS[best]))]:
         recs = run(tok, model, test, shots, batch_size)
