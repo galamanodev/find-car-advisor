@@ -6,6 +6,9 @@ from src.entities import CarCondition, ImageAnalysis, ImageResult
 
 
 def analyze_images(images: list[Path]) -> ImageAnalysis:
+    if not images:
+        return ImageAnalysis(images=[], condition=CarCondition(damage=0, damaged_images=0))
+
     results = [
         ImageResult(image=image, relevant=True, label="clean", damage_probability=0.1)
         for image in images

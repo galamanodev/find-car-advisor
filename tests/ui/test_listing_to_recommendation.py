@@ -5,6 +5,9 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from src.entities import ImageResult
+from src.image_analysis.analysis import analyze_images
+
 APP_FILE = Path(__file__).parents[2] / "streamlit_app.py"
 COROLLA = "toyota-corolla-2019"
 PICANTO = "kia-picanto-2018"
@@ -79,6 +82,29 @@ def test_recommendation_shows_the_images_of_the_listing_with_their_labels(app):
     images = [image.proto.imgs[0] for image in app.image]
     assert [image.caption for image in images] == ["פגוע", "תקין", "תקין"]
     assert len({image.url for image in images}) == 3
+
+
+def test_irrelevant_image_is_not_shown_and_not_counted(app, monkeypatch):
+    def analyze_with_irrelevant_last_image(images):
+        analysis = analyze_images(images)
+        analysis.images[-1] = ImageResult(image=images[-1], relevant=False)
+        return analysis
+
+    monkeypatch.setattr("src.ui.listings.analyze_images", analyze_with_irrelevant_last_image)
+    click(app, "analyze_corolla-1")
+
+    assert len(app.image) == 2
+    assert "1 מתוך 2 תמונות סומנו כפגועות" in shown_text(app)
+
+
+def test_listing_without_images_still_gets_a_recommendation(app, monkeypatch):
+    monkeypatch.setattr("src.ui.listings.analyze_images", lambda images: analyze_images([]))
+    click(app, "analyze_corolla-1")
+
+    assert len(app.image) == 0
+    assert "אין במודעה תמונות של חוץ הרכב" in shown_text(app)
+    assert len(app.metric) == 1
+    assert "back" in [button.key for button in app.button]
 
 
 def test_analyzing_another_listing_replaces_the_recommendation(app):
