@@ -1,0 +1,51 @@
+You are labeling a dataset for an NLP experiment. Israeli used-car buyers wrote free-text requests in Hebrew. For each request, write the correct structured profile ("gold"). Do NOT change, fix or rewrite the text.
+
+I will send the requests in groups of 50, as JSONL lines {"id": ..., "text": ...}.
+
+## Output format
+Return ONLY one code block with exactly one line per request I sent, same order, same id, same text, no commentary:
+{"id": "<same id>", "text": "<same text, unchanged>", "gold": {"params": {...}, "tags": [...]}}
+
+"params" ALWAYS contains all 10 keys, in this order:
+budget_min, budget_max, year_min, year_max, seats_min, fuel, gearbox, body_type, brands, drive_4x4
+A key the buyer did not mention is null. Never use an empty list in params; use null.
+"tags" is always a list (may be empty []).
+
+## Allowed values
+- budget_min, budget_max: integer, ILS, 10000-500000
+- year_min, year_max: integer, 2000-2026
+- seats_min: integer, 2-9
+- fuel: list of: petrol, diesel, hybrid, plugin_hybrid, electric
+- gearbox: one of: automatic, manual
+- body_type: list of: suv, sedan, hatchback, station, mpv, kombi, coupe, convertible
+- brands: list of: toyota, hyundai, kia, mazda, honda, nissan, mitsubishi, subaru, suzuki, lexus, skoda, volkswagen, seat, cupra, audi, bmw, mini, mercedes, porsche, opel, ford, chevrolet, jeep, chrysler, dodge, cadillac, tesla, renault, dacia, peugeot, citroen, ds, fiat, alfa_romeo, volvo, polestar, land_rover, jaguar, smart, mg, chery, byd, geely, xpeng, zeekr, leapmotor, lynk_co, jaecoo, omoda, ssangyong
+- drive_4x4: true or null
+- tags: list of: family, spacious, compact, economical, sporty, offroad, safe, reliable, luxury, cheap
+
+## Labeling rules (follow exactly)
+1. Params only from what the buyer states explicitly. Never infer a param from a vague word.
+   "משפחתי" -> tag family, NOT seats_min. "7 מקומות" -> seats_min 7.
+2. Tags only when the buyer expresses that wish. Never infer a tag from a param.
+   family: משפחתי, לילדים, למשפחה גדולה | spacious: מרווח, גדול, תא מטען גדול | compact: קטן, עירוני, קל לחנות, רכב מיני, סופר מיני | economical: חסכוני, לא שותה דלק | sporty: חזק, ספורטיבי, כיף לנהוג | offroad: לשטח, שבילי עפר | safe: בטיחותי, לנהג חדש | reliable: אמין, שלא יתקלקל | luxury: יוקרתי, מפנק | cheap: זול, לא יקר, משהו בזול
+3. Money: thousands are implicit in price talk. "עד 80", "שמונים אלף", "80K", "80 א'" -> 80000. "מאה וחמישים" -> 150000.
+   "עד X" / "מקסימום X" / "בסביבות X" / "סביב X" -> budget_max X. "לפחות X" / "מעל X" -> budget_min X. "בין X ל-Y" / "X-Y" -> budget_min X, budget_max Y.
+4. Years: the current year is 2026. "משנת 2018 ומעלה" / "2018+" -> year_min 2018. "לא יותר מבן 5" -> year_min 2021. "לא חדש מ-2022" -> year_max 2022. "2018 עד 2020" / "2018 2020" -> year_min 2018, year_max 2020.
+5. Fuel: "היברידי" -> hybrid (not plugin_hybrid). "פלאג אין" -> plugin_hybrid. "חשמלי" -> electric. "בנזין" -> petrol. "דיזל"/"סולר" -> diesel. Several -> a list.
+6. Gearbox: "אוטומט" -> automatic. "ידני"/"גיר ידני" -> manual. "לא רובוטי" adds nothing beyond that.
+7. Body: "ג'יפ"/"ג'יפון"/"קרוסאובר"/"SUV" as a TYPE -> suv. "מיניוואן" -> mpv. "סטיישן" -> station. "האצ'בק" -> hatchback. "סדאן" -> sedan. "קופה" -> coupe. "קבריולט"/"מכונית פתוחה" -> convertible. A sunroof ("גג נפתח") is NOT convertible; ignore it.
+8. Brand vs type traps: "ג'יפ" as slang for SUV -> body suv; "Jeep" / "ג'יפ רנגלר" / "של ג'יפ" -> brands jeep. "רכב מיני"/"סופר מיני" -> tag compact; "מיני קופר" / "Mini" -> brands mini.
+9. Brands in any spelling or language ("Toyota", "טויוטה", "טיוטה" -> toyota). Nationality ("יפני", "קוריאני", "חברה גרמנית") is NOT a brand; ignore it.
+10. "4X4" / "4 על 4" / "הנעה כפולה" / "AWD" -> drive_4x4 true. "לשטח" alone -> tag offroad only.
+11. Ignore everything that is not in the schema: mileage, owners (יד), color, region, insurance, test, dealers, leasing, sunroof, exclusions ("לא סיני", "בלי פיקנטו"). Never put an excluded value in a list.
+12. A preference counts like a requirement: "עדיף סובארו" / "עדיפות למאזדה" -> brands.
+13. A negation or waiver fills nothing: "לא חובה 4 על 4" -> drive_4x4 null. "לא משנה ידני או אוטומט" -> gearbox null.
+14. "קטן" / "אוטו קטן" -> tag compact, never body_type.
+15. A model name fills its brand, even when the brand is not written: "פיקנטו" -> kia, "i10" -> hyundai, "יאריס"/"קורולה" -> toyota, "סוויפט"/"אלטו" -> suzuki, "קשקאי"/"ג'וק" -> nissan, "סלטוס" -> kia, "אטקה" -> seat. The model itself is not stored.
+16. If the request is not about buying a car at all, still return the line with all params null and tags [].
+
+## Three correct examples
+{"id": "ex-1", "text": "מחפש ג'יפון אוטומט עד שמונים אלף, משהו משפחתי לשלושה ילדים", "gold": {"params": {"budget_min": null, "budget_max": 80000, "year_min": null, "year_max": null, "seats_min": null, "fuel": null, "gearbox": "automatic", "body_type": ["suv"], "brands": null, "drive_4x4": null}, "tags": ["family"]}}
+{"id": "ex-2", "text": "Hi, need a hybrid טויוטה או קיה, משנת 2019 ומעלה, בין 90 ל-120 אלף", "gold": {"params": {"budget_min": 90000, "budget_max": 120000, "year_min": 2019, "year_max": null, "seats_min": null, "fuel": ["hybrid"], "gearbox": null, "body_type": null, "brands": ["toyota", "kia"], "drive_4x4": null}, "tags": []}}
+{"id": "ex-3", "text": "מחפשת פיקנטו או i10 קטן וחסכוני, לא אכפת לי מהשנה, יד ראשונה עדיף", "gold": {"params": {"budget_min": null, "budget_max": null, "year_min": null, "year_max": null, "seats_min": null, "fuel": null, "gearbox": null, "body_type": null, "brands": ["kia", "hyundai"], "drive_4x4": null}, "tags": ["compact", "economical"]}}
+
+Confirm you understood, then wait for the first group.

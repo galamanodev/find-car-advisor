@@ -1,0 +1,10 @@
+pandas==3.1.2
+openpyxl==3.1.5
+matplotlib==3.11.2
+nbformat==5.11.1
+nbconvert==7.18.0
+ipykernel==7.4.0
+transformers==5.27.1
+tokenizers==0.23.3
+anthropic==2.20.0
+python-dotenv==1.2.4

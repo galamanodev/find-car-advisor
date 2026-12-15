@@ -1,0 +1,117 @@
+{
+  "groups": {
+    "Gemini set 1": 150,
+    "Gemini set 2": 200,
+    "Real (test)": 53
+  },
+  "splits": {
+    "train": {
+      "Gemini set 1": 127,
+      "Gemini set 2": 173,
+      "Real (test)": 0
+    },
+    "val": {
+      "Gemini set 1": 23,
+      "Gemini set 2": 27,
+      "Real (test)": 0
+    },
+    "test": {
+      "Gemini set 1": 0,
+      "Gemini set 2": 0,
+      "Real (test)": 53
+    }
+  },
+  "field_pct": {
+    "Gemini set 1": {
+      "budget_min": 20.7,
+      "budget_max": 58.0,
+      "year_min": 34.7,
+      "year_max": 17.3,
+      "seats_min": 8.7,
+      "fuel": 37.3,
+      "gearbox": 32.0,
+      "body_type": 39.3,
+      "brands": 57.3,
+      "drive_4x4": 10.0
+    },
+    "Gemini set 2": {
+      "budget_min": 4.0,
+      "budget_max": 94.0,
+      "year_min": 45.5,
+      "year_max": 14.0,
+      "seats_min": 3.0,
+      "fuel": 14.0,
+      "gearbox": 39.5,
+      "body_type": 19.5,
+      "brands": 16.0,
+      "drive_4x4": 2.0
+    },
+    "Real (test)": {
+      "budget_min": 0.0,
+      "budget_max": 75.5,
+      "year_min": 45.3,
+      "year_max": 15.1,
+      "seats_min": 0.0,
+      "fuel": 5.7,
+      "gearbox": 17.0,
+      "body_type": 15.1,
+      "brands": 37.7,
+      "drive_4x4": 1.9
+    }
+  },
+  "test_field_counts": {
+    "budget_min": 0,
+    "budget_max": 40,
+    "year_min": 24,
+    "year_max": 8,
+    "seats_min": 0,
+    "fuel": 3,
+    "gearbox": 9,
+    "body_type": 8,
+    "brands": 20,
+    "drive_4x4": 1
+  },
+  "test_tag_counts": {
+    "family": 5,
+    "spacious": 2,
+    "compact": 14,
+    "economical": 10,
+    "sporty": 0,
+    "offroad": 0,
+    "safe": 2,
+    "reliable": 4,
+    "luxury": 0,
+    "cheap": 1
+  },
+  "budget_max_median": {
+    "Gemini set 1": 95000,
+    "Gemini set 2": 48000.0,
+    "Real (test)": 33500.0
+  },
+  "phenomena_pct": {
+    "Gemini set 1": {
+      "negation": 42.0,
+      "English only": 6.7,
+      "names a model": 8.7,
+      "mentions mileage": 12.0,
+      "price sign or format": 15.3,
+      "emoji or bullets": 0.0
+    },
+    "Gemini set 2": {
+      "negation": 39.5,
+      "English only": 19.0,
+      "names a model": 14.0,
+      "mentions mileage": 23.0,
+      "price sign or format": 28.5,
+      "emoji or bullets": 5.0
+    },
+    "Real (test)": {
+      "negation": 41.5,
+      "English only": 0.0,
+      "names a model": 34.0,
+      "mentions mileage": 62.3,
+      "price sign or format": 43.4,
+      "emoji or bullets": 22.6
+    }
+  }
+}
