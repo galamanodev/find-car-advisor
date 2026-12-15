@@ -23,7 +23,7 @@ def show_recommendation(journey: Journey) -> None:
 
     _show_images(result.analysis)
     st.warning(result.recommendation.disclaimer)
-    if st.button("חזרה", key="back"):
+    if st.button("חזרה", key="back_from_recommendation"):
         go_to(journey, "listings")
 
 

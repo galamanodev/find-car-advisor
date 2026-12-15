@@ -15,7 +15,7 @@ def app():
 
 
 def click_continue(app):
-    app.button(key="continue").click().run()
+    app.button(key="continue_from_preferences").click().run()
     assert not app.exception
 
 

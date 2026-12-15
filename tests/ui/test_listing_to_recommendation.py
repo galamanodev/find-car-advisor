@@ -26,7 +26,8 @@ def app():
 
 
 def click(app, button):
-    app.button(key=button).click().run()
+    """לוחץ על הכפתור שהמפתח שלו מתחיל ב-button, למשל "back"."""
+    next(item for item in app.button if item.key.startswith(button)).click().run()
     assert not app.exception
 
 
@@ -45,7 +46,7 @@ def test_every_listing_has_an_analyze_button(app):
         "analyze_corolla-2",
         "analyze_picanto-1",
         "analyze_picanto-2",
-        "back",
+        "back_from_listings",
     ]
 
 
@@ -113,7 +114,7 @@ def test_listing_without_images_still_gets_a_recommendation(app, monkeypatch):
     assert len(app.image) == 0
     assert "אין במודעה תמונות של חוץ הרכב" in shown_text(app)
     assert len(app.metric) == 1
-    assert "back" in [button.key for button in app.button]
+    assert [button.key for button in app.button] == ["back_from_recommendation"]
 
 
 def test_analyzing_another_listing_replaces_the_recommendation(app):
@@ -163,3 +164,20 @@ def test_changing_the_preferences_clears_the_recommendation(app):
     click(app, "continue")
 
     assert saved_result(app) is None
+
+
+def test_buttons_of_different_screens_have_different_keys():
+    # Streamlit מזהה כפתור לפי המפתח שלו. מפתח זהה בשני מסכים גורם ללחיצה כפולה
+    # להיחשב גם כלחיצה במסך הבא.
+    app = AppTest.from_file(APP_FILE).run()
+    app.text_area(key="text").input("רכב משפחתי")
+    keys = [button.key for button in app.button]
+    click(app, "continue")
+    keys += [button.key for button in app.button]
+    app.checkbox(key=f"model_{COROLLA}").check()
+    click(app, "continue")
+    keys += [button.key for button in app.button]
+    click(app, "analyze_corolla-1")
+    keys += [button.key for button in app.button]
+
+    assert len(keys) == len(set(keys))

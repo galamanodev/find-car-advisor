@@ -29,7 +29,7 @@ def show_preferences(journey: Journey) -> None:
     st.header("מה חשוב לך ברכב?")
     request = _show_form(journey.request)
 
-    if st.button("המשך", key="continue", type="primary"):
+    if st.button("המשך", key="continue_from_preferences", type="primary"):
         problem = request.find_problem()
         if problem:
             st.error(problem)

@@ -26,7 +26,7 @@ def show_listings(journey: Journey) -> None:
                     journey.result = _analyze_listing(journey, listing)
                 go_to(journey, "recommendation")
 
-    if st.button("חזרה", key="back"):
+    if st.button("חזרה", key="back_from_listings"):
         go_to(journey, "models")
 
 

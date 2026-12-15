@@ -21,8 +21,8 @@ def show_models(journey: Journey) -> None:
     ]
 
     with st.container(horizontal=True):
-        go_on = st.button("המשך", key="continue", type="primary")
-        go_back = st.button("חזרה", key="back")
+        go_on = st.button("המשך", key="continue_from_models", type="primary")
+        go_back = st.button("חזרה", key="back_from_models")
     if go_back:
         go_to(journey, "preferences")
     if go_on:

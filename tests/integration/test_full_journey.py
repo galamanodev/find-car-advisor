@@ -46,7 +46,7 @@ def test_buyer_goes_from_preferences_to_a_recommendation(monkeypatch):
     app.number_input(key="budget_max").set_value(120000)
     app.checkbox(key="tag_family").check()
     app.checkbox(key="tag_safe").check()
-    app.button(key="continue").click().run()
+    app.button(key="continue_from_preferences").click().run()
     for profile in (model_profile, listing_profile):
         request = profile.args[0]
         assert request.text == "רכב לכל המשפחה"
@@ -62,12 +62,12 @@ def test_buyer_goes_from_preferences_to_a_recommendation(monkeypatch):
 
     # מסע 3: הפרופיל והדגמים שנבחרו מגיעים לחיפוש המודעות, והמודעות שחזרו מוצגות.
     app.checkbox(key=f"model_{TUCSON}").check()
-    app.button(key="continue").click().run()
+    app.button(key="continue_from_models").click().run()
     assert listing_search.args[0] is listing_profile.returned
     assert listing_search.args[1] == [TUCSON]
     assert [button.key for button in app.button] == [
         *(f"analyze_{listing_id}" for listing_id in listing_search.returned),
-        "back",
+        "back_from_listings",
     ]
 
     # מסע 4: התמונות של המודעה שנבחרה מגיעות לניתוח התמונות.

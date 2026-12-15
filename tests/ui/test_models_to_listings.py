@@ -24,7 +24,8 @@ def app():
 
 
 def click(app, button):
-    app.button(key=button).click().run()
+    """לוחץ על הכפתור שהמפתח שלו מתחיל ב-button, למשל "back"."""
+    next(item for item in app.button if item.key.startswith(button)).click().run()
     assert not app.exception
 
 
@@ -75,7 +76,7 @@ def test_without_a_chosen_model_stays_on_the_screen_with_a_message(app):
 def test_first_screen_has_no_back_button():
     app = AppTest.from_file(APP_FILE).run()
 
-    assert [button.key for button in app.button] == ["continue"]
+    assert [button.key for button in app.button] == ["continue_from_preferences"]
 
 
 def test_back_from_models_keeps_what_the_buyer_filled():
