@@ -3,6 +3,7 @@
 import streamlit as st
 
 from src.ui.journey import get_journey
+from src.ui.listings import show_listings
 from src.ui.models import show_models
 from src.ui.preferences import show_preferences
 
@@ -21,6 +22,7 @@ RIGHT_TO_LEFT_STYLE = """
 SCREENS = {
     "preferences": show_preferences,
     "models": show_models,
+    "listings": show_listings,
 }
 
 

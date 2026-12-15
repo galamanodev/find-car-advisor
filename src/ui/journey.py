@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import streamlit as st
 
-from src.entities import BuyerRequest
+from src.entities import BuyerRequest, BuyerToListingProfile
 
 
 @dataclass
@@ -22,7 +22,10 @@ class ModelResult:
 class Journey:
     screen: str = "preferences"
     request: BuyerRequest = field(default_factory=BuyerRequest)
+    listing_profile: BuyerToListingProfile | None = None
     model_results: list[ModelResult] = field(default_factory=list)
+    chosen_model_ids: list[str] = field(default_factory=list)
+    listing_ids: list[str] = field(default_factory=list)
 
 
 def get_journey() -> Journey:

@@ -2,18 +2,45 @@
 
 import streamlit as st
 
-from src.ui.journey import Journey
+from src.entities import CarModel
+from src.listing_search.search import search_listings
+from src.ui.journey import Journey, ModelResult, go_to
 from src.ui.startup import load_app_data
 
 
 def show_models(journey: Journey) -> None:
-    data, _ = load_app_data()
+    data, build = load_app_data()
     models = {model.id: model for model in data.models}
 
     st.header("הדגמים שמתאימים לך")
-    for result in journey.model_results:
-        model = models[result.model_id]
-        with st.container(border=True):
-            st.subheader(f"{model.manufacturer} {model.name}")
-            st.caption(f"שנת {model.year}, {model.trim}. מחיר משוער: {model.estimated_price:,} ₪")
-            st.markdown(result.explanation)
+    # נשמר בכל סימון ולא רק ב"המשך", כדי שהסימונים יישארו גם אחרי "חזרה".
+    journey.chosen_model_ids = [
+        result.model_id
+        for result in journey.model_results
+        if _show_model(models[result.model_id], result, journey.chosen_model_ids)
+    ]
+
+    with st.container(horizontal=True):
+        go_on = st.button("המשך", key="continue", type="primary")
+        go_back = st.button("חזרה", key="back")
+    if go_back:
+        go_to(journey, "preferences")
+    if go_on:
+        if not journey.chosen_model_ids:
+            st.error("כדי להמשיך, צריך לסמן לפחות דגם אחד.")
+            return
+        journey.listing_ids = search_listings(
+            journey.listing_profile, journey.chosen_model_ids, build.listing_index
+        )
+        go_to(journey, "listings")
+
+
+def _show_model(model: CarModel, result: ModelResult, chosen_model_ids: list[str]) -> bool:
+    """מציג דגם אחד, ומחזיר אם הקונה סימן אותו."""
+    key = f"model_{model.id}"
+    st.session_state.setdefault(key, model.id in chosen_model_ids)
+    with st.container(border=True):
+        st.subheader(f"{model.manufacturer} {model.name}")
+        st.caption(f"שנת {model.year}, {model.trim}. מחיר משוער: {model.estimated_price:,} ₪")
+        st.markdown(result.explanation)
+        return st.checkbox("להציג מודעות של הדגם הזה", key=key)

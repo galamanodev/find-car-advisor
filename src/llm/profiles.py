@@ -2,6 +2,7 @@
 
 from src.entities import (
     BuyerRequest,
+    BuyerToListingProfile,
     BuyerToModelProfile,
     CarModel,
     Listing,
@@ -12,6 +13,10 @@ from src.entities import (
 
 def build_buyer_to_model_profile(request: BuyerRequest) -> BuyerToModelProfile:
     return BuyerToModelProfile(tags=["reliable"])
+
+
+def build_buyer_to_listing_profile(request: BuyerRequest) -> BuyerToListingProfile:
+    return BuyerToListingProfile(notes="הערה קבועה לדוגמה")
 
 
 def build_model_profile(model: CarModel) -> ModelProfile:

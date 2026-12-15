@@ -4,7 +4,7 @@ import streamlit as st
 
 from src.entities import TAGS, BuyerRequest, Tag
 from src.llm.explanations import explain_model
-from src.llm.profiles import build_buyer_to_model_profile
+from src.llm.profiles import build_buyer_to_listing_profile, build_buyer_to_model_profile
 from src.model_search.search import search_models
 from src.ui.journey import Journey, ModelResult, go_to
 from src.ui.startup import load_app_data
@@ -34,8 +34,8 @@ def show_preferences(journey: Journey) -> None:
         if problem:
             st.error(problem)
             return
-        journey.request = request
-        journey.model_results = _find_models(request)
+        if request != journey.request:
+            _start_search(journey, request)
         go_to(journey, "models")
 
 
@@ -68,6 +68,15 @@ def _show_budget_field(label: str, key: str, saved: int | None) -> int | None:
     return st.number_input(
         label, min_value=BUDGET_STEP, step=BUDGET_STEP, value=saved, key=key, placeholder="לא חובה"
     )
+
+
+def _start_search(journey: Journey, request: BuyerRequest) -> None:
+    """מתחיל חיפוש חדש, ומוחק את מה שהקונה בחר אחרי החיפוש הקודם."""
+    journey.request = request
+    journey.listing_profile = build_buyer_to_listing_profile(request)
+    journey.model_results = _find_models(request)
+    journey.chosen_model_ids = []
+    journey.listing_ids = []
 
 
 def _find_models(request: BuyerRequest) -> list[ModelResult]:

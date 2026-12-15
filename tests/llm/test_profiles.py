@@ -1,6 +1,7 @@
 from src.data_loading.loader import SAMPLE_DATA_DIR, load_data
 from src.entities import BuyerRequest
 from src.llm.profiles import (
+    build_buyer_to_listing_profile,
     build_buyer_to_model_profile,
     build_listing_profile,
     build_model_profile,
@@ -32,5 +33,12 @@ def test_listing_profile_keeps_the_parameters_of_the_listing():
 def test_buyer_to_model_profile_is_the_same_for_every_request():
     family = build_buyer_to_model_profile(BuyerRequest(text="רכב משפחתי", tags=["family"]))
     cheap = build_buyer_to_model_profile(BuyerRequest(budget_max=20000))
+
+    assert family == cheap
+
+
+def test_buyer_to_listing_profile_is_the_same_for_every_request():
+    family = build_buyer_to_listing_profile(BuyerRequest(text="יד ראשונה", tags=["family"]))
+    cheap = build_buyer_to_listing_profile(BuyerRequest(budget_max=20000))
 
     assert family == cheap

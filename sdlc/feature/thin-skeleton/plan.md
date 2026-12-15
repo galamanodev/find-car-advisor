@@ -125,7 +125,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-15
 - [x] /sdlc:plan: 6 tasks
-- [x] /sdlc:build: tasks 1-3 done, tasks 4-6 open in todo.md
+- [x] /sdlc:build: tasks 1-4 done, tasks 5-6 open in todo.md
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -144,3 +144,6 @@ Spec: [spec.md](spec.md)
 - 2026-12-15 14:41 · task 3 RED · `pytest -q --continue-on-collection-errors` → 7 failed, 11 passed, 4 errors (expected: אין עדיין מסכים, בקשת קונה וחיפוש דגמים)
 - 2026-12-15 14:42 · task 3 GREEN · `pytest -q` ואז `ruff check .` → 31 passed, lint clean
 - 2026-12-15 14:43 · task 3 · בדיקה ידנית בדפדפן, במחשב ובגודל של טלפון → תקציב 0 ו-500- נדחים בשדה, טופס ריק ותקציב הפוך מציגים הודעה, מעבר תקין מציג 3 דגמים, ורענון מתחיל מההתחלה
+- 2026-12-15 14:45 · task 4 RED · `pytest -q --continue-on-collection-errors` → 9 failed, 29 passed, 2 errors (expected: אין עדיין סימון דגמים, מסך מודעות וכפתור "חזרה")
+- 2026-12-15 14:46 · task 4 GREEN · `pytest -q` ואז `ruff check .` → 44 passed, lint clean
+- 2026-12-15 14:47 · task 4 · בדיקה ידנית בדפדפן, במחשב → בלי דגם מסומן יש הודעה, מוצגות רק המודעות של הדגמים שסומנו, ואחרי "חזרה" פעמיים ו"המשך" התגית והדגמים נשארו מסומנים
