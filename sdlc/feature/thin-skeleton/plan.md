@@ -128,3 +128,8 @@ Spec: [spec.md](spec.md)
 - [ ] /sdlc:code-simplify
 
 ## Test evidence
+
+- 2026-12-15 14:20 · task 1 RED · `pytest -q` → 2 failed, 1 passed (expected: אין עדיין `streamlit_app.py`)
+- 2026-12-15 14:21 · task 1 · `pytest -q tests/test_no_network.py` בלי חסימת הרשת → 1 failed (expected: החסימה היא מה שנבדק)
+- 2026-12-15 14:22 · task 1 GREEN · `pytest -q` ואז `ruff check .` → 3 passed, lint clean
+- 2026-12-15 14:22 · task 1 · בדיקה ידנית בדפדפן, במחשב ובגודל של טלפון → הכותרת וההודעה מוצגות מימין לשמאל
