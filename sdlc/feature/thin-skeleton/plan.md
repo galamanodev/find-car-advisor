@@ -112,7 +112,7 @@ Spec: [spec.md](spec.md)
 
 - האירוח מחובר לענף `feature/thin-skeleton`, ואחרי המיזוג הוא צריך לעבור ל-`main`.
   בתיעוד של `Streamlit` לא כתוב אם אפשר להחליף ענף. אם אי אפשר, גל ימחק את האפליקציה באתר ויפתח אותה מחדש.
-  הכתובת עלולה להשתנות, ואז מעדכנים את `README.md`.
+  לפי התיעוד, אפשר לבחור שוב את אותה כתובת מיד אחרי המחיקה.
 - הספריות שייכנסו אחר כך, כמו `PyTorch`, אולי לא יספיקו בזיכרון של האירוח. לא נבדק בשלד. כתוב באפיון.
 - בדיקות המסך מריצות את האפליקציה בלי דפדפן. הן לא יראו בעיות של עיצוב או כיוון הכתיבה.
   לכן בסוף משימות 3, 4 ו-5 בודקים את המסכים גם בדפדפן.
@@ -122,7 +122,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-15
 - [x] /sdlc:plan: 6 tasks
-- [ ] /sdlc:build
+- [x] /sdlc:build: task 1 done, tasks 2-6 open in todo.md
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -133,3 +133,5 @@ Spec: [spec.md](spec.md)
 - 2026-12-15 14:21 · task 1 · `pytest -q tests/test_no_network.py` בלי חסימת הרשת → 1 failed (expected: החסימה היא מה שנבדק)
 - 2026-12-15 14:22 · task 1 GREEN · `pytest -q` ואז `ruff check .` → 3 passed, lint clean
 - 2026-12-15 14:22 · task 1 · בדיקה ידנית בדפדפן, במחשב ובגודל של טלפון → הכותרת וההודעה מוצגות מימין לשמאל
+- 2026-12-15 14:28 · task 1 · `GitHub Actions`, הרצה 49539992599 על 2a9f3aa → `ruff check .` clean, `pytest -q` 3 passed
+- 2026-12-15 14:34 · task 1 · בדיקה ידנית של https://find-car-advisor.streamlit.app/ בדפדפן שלא מחובר → הכותרת וההודעה מוצגות
