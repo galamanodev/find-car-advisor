@@ -1,0 +1,92 @@
+[
+  {
+    "id": "corolla-1",
+    "model_id": "toyota-corolla-2019",
+    "price": 83000,
+    "year": 2019,
+    "mileage_km": 78000,
+    "hand": 1,
+    "area": "מרכז",
+    "text": "רכב שמור, טופל בזמן, מתאים לנסיעות ארוכות.",
+    "images": [
+      "images/side-dented.svg",
+      "images/side.svg",
+      "images/back.svg"
+    ]
+  },
+  {
+    "id": "corolla-2",
+    "model_id": "toyota-corolla-2019",
+    "price": 79000,
+    "year": 2019,
+    "mileage_km": 112000,
+    "hand": 2,
+    "area": "שרון",
+    "text": "חסכונית מאוד. יש שריטה קטנה בדלת.",
+    "images": [
+      "images/side-dented.svg",
+      "images/side.svg",
+      "images/back.svg"
+    ]
+  },
+  {
+    "id": "picanto-1",
+    "model_id": "kia-picanto-2018",
+    "price": 43000,
+    "year": 2018,
+    "mileage_km": 61000,
+    "hand": 1,
+    "area": "צפון",
+    "text": "רכב עירוני קטן, קל לחנות איתו.",
+    "images": [
+      "images/side-dented.svg",
+      "images/side.svg",
+      "images/back.svg"
+    ]
+  },
+  {
+    "id": "picanto-2",
+    "model_id": "kia-picanto-2018",
+    "price": 38500,
+    "year": 2018,
+    "mileage_km": 95000,
+    "hand": 3,
+    "area": "דרום",
+    "text": "נוסעת מצוין, טסט לחצי שנה.",
+    "images": [
+      "images/side-dented.svg",
+      "images/side.svg",
+      "images/back.svg"
+    ]
+  },
+  {
+    "id": "tucson-1",
+    "model_id": "hyundai-tucson-2020",
+    "price": 112000,
+    "year": 2020,
+    "mileage_km": 54000,
+    "hand": 1,
+    "area": "ירושלים",
+    "text": "רכב משפחתי מרווח, תא מטען גדול.",
+    "images": [
+      "images/side-dented.svg",
+      "images/side.svg",
+      "images/back.svg"
+    ]
+  },
+  {
+    "id": "tucson-2",
+    "model_id": "hyundai-tucson-2020",
+    "price": 104000,
+    "year": 2020,
+    "mileage_km": 88000,
+    "hand": 2,
+    "area": "מרכז",
+    "text": "במצב טוב, אחרי טיפול גדול.",
+    "images": [
+      "images/side-dented.svg",
+      "images/side.svg",
+      "images/back.svg"
+    ]
+  }
+]

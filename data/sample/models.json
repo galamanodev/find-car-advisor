@@ -1,0 +1,41 @@
+[
+  {
+    "id": "toyota-corolla-2019",
+    "manufacturer": "טויוטה",
+    "name": "קורולה",
+    "year": 2019,
+    "trim": "היברידית",
+    "estimated_price": 85000,
+    "seats": 5,
+    "fuel": "hybrid",
+    "gearbox": "automatic",
+    "body_type": "sedan",
+    "drive_4x4": false
+  },
+  {
+    "id": "kia-picanto-2018",
+    "manufacturer": "קיה",
+    "name": "פיקנטו",
+    "year": 2018,
+    "trim": "בסיסית",
+    "estimated_price": 42000,
+    "seats": 5,
+    "fuel": "petrol",
+    "gearbox": "automatic",
+    "body_type": "hatchback",
+    "drive_4x4": false
+  },
+  {
+    "id": "hyundai-tucson-2020",
+    "manufacturer": "יונדאי",
+    "name": "טוסון",
+    "year": 2020,
+    "trim": "מפוארת",
+    "estimated_price": 110000,
+    "seats": 5,
+    "fuel": "petrol",
+    "gearbox": "automatic",
+    "body_type": "suv",
+    "drive_4x4": false
+  }
+]
