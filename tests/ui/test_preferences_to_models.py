@@ -58,6 +58,14 @@ def test_continue_shows_three_models_with_an_explanation_for_each(app):
         assert f"{name} מתאים" in shown_text(app)
 
 
+def test_every_model_checkbox_says_which_model_it_is(app):
+    app.text_area(key="text").input("רכב משפחתי")
+    click_continue(app)
+
+    labels = [checkbox.label for checkbox in app.checkbox]
+    assert labels == [f"להציג מודעות של {name}" for name in MODEL_NAMES]
+
+
 def test_models_and_their_order_do_not_depend_on_the_preferences(app):
     app.number_input(key="budget_max").set_value(20000)
     app.checkbox(key="tag_luxury").check()
