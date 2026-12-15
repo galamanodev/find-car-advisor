@@ -134,7 +134,7 @@ Spec: [spec.md](spec.md)
 - [x] /sdlc:build: tasks 1-6 done
 - [x] /sdlc:test: 12 criteria and all edge cases mapped, 6 gaps closed, no bugs found
 - [x] /sdlc:review: 7 findings: 6 fixed, 1 won't fix
-- [ ] /sdlc:code-simplify
+- [x] /sdlc:code-simplify: 2 simplifications, no test edited
 
 ## Test evidence
 
@@ -166,3 +166,4 @@ Spec: [spec.md](spec.md)
 - 2026-12-15 15:35 · /sdlc:review, ממצא 3 · `pytest -q` → RED: 11 failed, 57 passed. GREEN: 68 passed
 - 2026-12-15 15:36 · /sdlc:review, ממצאים 6 ו-7 · `pytest -q` → RED: 1 failed, 68 passed. GREEN: 69 passed, וגם אחרי שינוי הלולאה
 - 2026-12-15 15:37 · /sdlc:review · בדיקה ידנית בדפדפן → תיבות הסימון והטקסט של המוכר מוצגים נכון, במחשב ובגודל של טלפון
+- 2026-12-15 15:39 · /sdlc:code-simplify · `pytest -q`, `ruff check .` ו-`ruff format --check src tests`, לפני השינויים ואחרי כל אחד מהם → 69 passed, clean. אף בדיקה לא שונתה

@@ -43,9 +43,8 @@ def _show_model(model: CarModel, result: ModelResult, chosen_model_ids: list[str
     """מציג דגם אחד, ומחזיר אם הקונה סימן אותו."""
     key = f"model_{model.id}"
     st.session_state.setdefault(key, model.id in chosen_model_ids)
-    name = f"{model.manufacturer} {model.name}"
     with st.container(border=True):
-        st.subheader(name)
+        st.subheader(model.full_name)
         st.caption(f"שנת {model.year}, {model.trim}. מחיר משוער: {model.estimated_price:,} ₪")
         st.markdown(result.explanation)
-        return st.checkbox(f"להציג מודעות של {name}", key=key)
+        return st.checkbox(f"להציג מודעות של {model.full_name}", key=key)

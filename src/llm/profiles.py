@@ -22,7 +22,7 @@ def build_buyer_to_listing_profile(request: BuyerRequest) -> BuyerToListingProfi
 def build_model_profile(model: CarModel) -> ModelProfile:
     return ModelProfile(
         model_id=model.id,
-        model_name=f"{model.manufacturer} {model.name}",
+        model_name=model.full_name,
         tags=["reliable"],
     )
 

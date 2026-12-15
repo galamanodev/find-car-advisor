@@ -57,6 +57,10 @@ class CarModel(BaseModel):
     body_type: str
     drive_4x4: bool
 
+    @property
+    def full_name(self) -> str:
+        return f"{self.manufacturer} {self.name}"
+
 
 class Listing(BaseModel):
     """מודעה: רשומה ממאגר המודעות."""
