@@ -1,5 +1,10 @@
 from src.data_loading.loader import SAMPLE_DATA_DIR, load_data
-from src.llm.profiles import build_listing_profile, build_model_profile
+from src.entities import BuyerRequest
+from src.llm.profiles import (
+    build_buyer_to_model_profile,
+    build_listing_profile,
+    build_model_profile,
+)
 
 
 def test_model_profile_keeps_the_model_name_so_search_can_find_it():
@@ -22,3 +27,10 @@ def test_listing_profile_keeps_the_parameters_of_the_listing():
     assert profile.mileage_km == listing.mileage_km
     assert profile.hand == listing.hand
     assert profile.area == listing.area
+
+
+def test_buyer_to_model_profile_is_the_same_for_every_request():
+    family = build_buyer_to_model_profile(BuyerRequest(text="רכב משפחתי", tags=["family"]))
+    cheap = build_buyer_to_model_profile(BuyerRequest(budget_max=20000))
+
+    assert family == cheap

@@ -2,6 +2,10 @@
 
 import streamlit as st
 
+from src.ui.journey import get_journey
+from src.ui.models import show_models
+from src.ui.preferences import show_preferences
+
 APP_TITLE = "יועץ לקניית רכב יד 2"
 SAMPLE_DATA_NOTICE = "הנתונים כאן הם נתוני דוגמה, וההמלצה לא אמיתית."
 
@@ -14,9 +18,17 @@ RIGHT_TO_LEFT_STYLE = """
 </style>
 """
 
+SCREENS = {
+    "preferences": show_preferences,
+    "models": show_models,
+}
+
 
 def show_app() -> None:
     st.set_page_config(page_title=APP_TITLE)
     st.html(RIGHT_TO_LEFT_STYLE)
     st.title(APP_TITLE)
     st.info(SAMPLE_DATA_NOTICE)
+
+    journey = get_journey()
+    SCREENS[journey.screen](journey)

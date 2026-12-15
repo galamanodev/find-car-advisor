@@ -1,6 +1,17 @@
 """מודלי שפה: בניית הפרופילים. בשלד הדק אין מודל, והתגיות וההערות קבועות."""
 
-from src.entities import CarModel, Listing, ListingProfile, ModelProfile
+from src.entities import (
+    BuyerRequest,
+    BuyerToModelProfile,
+    CarModel,
+    Listing,
+    ListingProfile,
+    ModelProfile,
+)
+
+
+def build_buyer_to_model_profile(request: BuyerRequest) -> BuyerToModelProfile:
+    return BuyerToModelProfile(tags=["reliable"])
 
 
 def build_model_profile(model: CarModel) -> ModelProfile:

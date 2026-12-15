@@ -125,7 +125,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-15
 - [x] /sdlc:plan: 6 tasks
-- [x] /sdlc:build: tasks 1-2 done, tasks 3-6 open in todo.md
+- [x] /sdlc:build: tasks 1-3 done, tasks 4-6 open in todo.md
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -141,3 +141,6 @@ Spec: [spec.md](spec.md)
 - 2026-12-15 14:37 · task 2 RED · `pytest -q` → 4 errors (expected: אין עדיין `src/entities.py` והרכיבים)
 - 2026-12-15 14:37 · task 2 · `pytest -q` → 1 failed, 12 passed. הטעות הייתה בבדיקה: היא מחקה דגם והשאירה את המודעות שלו. תוקנה הבדיקה
 - 2026-12-15 14:37 · task 2 GREEN · `pytest -q` ואז `ruff check .` → 13 passed, lint clean
+- 2026-12-15 14:41 · task 3 RED · `pytest -q --continue-on-collection-errors` → 7 failed, 11 passed, 4 errors (expected: אין עדיין מסכים, בקשת קונה וחיפוש דגמים)
+- 2026-12-15 14:42 · task 3 GREEN · `pytest -q` ואז `ruff check .` → 31 passed, lint clean
+- 2026-12-15 14:43 · task 3 · בדיקה ידנית בדפדפן, במחשב ובגודל של טלפון → תקציב 0 ו-500- נדחים בשדה, טופס ריק ותקציב הפוך מציגים הודעה, מעבר תקין מציג 3 דגמים, ורענון מתחיל מההתחלה

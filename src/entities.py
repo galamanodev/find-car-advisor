@@ -20,6 +20,28 @@ Tag = Literal[
 TAGS: tuple[Tag, ...] = get_args(Tag)
 
 
+class BuyerRequest(BaseModel):
+    """בקשת הקונה: מה שהוא מילא במסך ההעדפות."""
+
+    text: str = ""
+    budget_min: int | None = None
+    budget_max: int | None = None
+    tags: list[Tag] = []
+
+    def find_problem(self) -> str | None:
+        """מחזיר הודעה לקונה אם אי אפשר להמשיך עם הבקשה, או None אם היא תקינה."""
+        has_budget = self.budget_min is not None or self.budget_max is not None
+        if not (self.text.strip() or has_budget or self.tags):
+            return "כדי להמשיך, צריך למלא לפחות דבר אחד: טקסט, תקציב או תיבת סימון."
+        if (
+            self.budget_min is not None
+            and self.budget_max is not None
+            and self.budget_min > self.budget_max
+        ):
+            return "התקציב המינימלי גדול מהמקסימלי. צריך לתקן אחד מהם."
+        return None
+
+
 class CarModel(BaseModel):
     """דגם: רשומה ממאגר הדגמים."""
 
