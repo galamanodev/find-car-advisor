@@ -25,7 +25,12 @@ checklist are defined in `sdlc:sdlc-artifacts`.
    or CI config) and run them yourself for G4. Append the run to Test evidence and commit
    `plan.md` as `docs(sdlc): gate run for <feature>`. Show the gate table.
 5. **Decide readiness.**
-   - All gates pass: the PR becomes ready.
+   - Before the PR becomes ready, when the feature changed something a person can see or
+     use: give the user the command that runs the app and a short checklist from the spec's
+     success criteria and edge cases, and wait for their answer. Fix a bug they find
+     test-first, then run the gates again. Log their answer in Test evidence.
+   - All gates pass, and the user's own check is done where one is needed: the PR becomes
+     ready.
    - Any gate fails: name the failing gates and ask: fix first (recommended), or keep it a
      **draft** that lists the failures. Never mark a PR ready with a failing gate.
 6. **Close the feature.** Only when every gate passed. On a re-run, skip what is already
