@@ -126,7 +126,7 @@ Spec: [spec.md](spec.md)
 - [x] /sdlc:spec: approved 2026-12-15
 - [x] /sdlc:plan: 6 tasks
 - [x] /sdlc:build: tasks 1-6 done
-- [ ] /sdlc:test
+- [x] /sdlc:test: 12 criteria and all edge cases mapped, 6 gaps closed, no bugs found
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
 
@@ -153,3 +153,5 @@ Spec: [spec.md](spec.md)
 - 2026-12-15 · task 6 · הורדה נקייה של 99091aa לתיקייה חדשה, לפי `README.md`, ב-Windows → ההתקנה הצליחה, `pytest` 57 passed, `ruff check .` clean, האפליקציה עלתה
 - 2026-12-15 14:59 · task 6 · `GitHub Actions`, הרצה 49545681289 על 99091aa → success
 - 2026-12-15 15:05 · task 6 · בדיקה ידנית של https://find-car-advisor.streamlit.app/ בדפדפן שלא מחובר, אחרי `Reboot` → מסעות 1 עד 5 עובדים עד מסך ההמלצה. לפני ה-`Reboot` הקישור הציג את הקוד הישן
+- 2026-12-15 15:14 · /sdlc:test · `pytest -q` ואז `ruff check .` → 63 passed, lint clean
+- 2026-12-15 15:14 · /sdlc:test · 7 שבירות מכוונות של הקוד והנתונים, בעותק זמני → כולן נתפסו על ידי הבדיקות החדשות. לפני כן אף בדיקה לא תפסה אותן

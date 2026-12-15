@@ -29,6 +29,13 @@ def test_every_sample_listing_has_at_least_two_existing_images():
         assert all(image.is_file() for image in listing.images)
 
 
+def test_first_image_of_every_sample_listing_is_the_dented_car():
+    # ניתוח התמונות של השלד הדק מסמן תמיד את התמונה הראשונה כפגועה.
+    data = load_data(SAMPLE_DATA_DIR)
+
+    assert {listing.images[0].name for listing in data.listings} == {"side-dented.svg"}
+
+
 def test_listing_of_an_unknown_model_is_rejected(tmp_path):
     listings = json.loads((SAMPLE_DATA_DIR / "listings.json").read_text(encoding="utf-8"))
     listings[0]["model_id"] = "no-such-model"

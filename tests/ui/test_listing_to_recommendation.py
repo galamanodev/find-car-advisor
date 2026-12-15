@@ -53,6 +53,9 @@ def test_recommendation_is_about_the_listing_that_was_clicked(app):
     assert "קיה פיקנטו" in shown
     assert "38,500" in shown
     assert "95,000" in shown
+    assert "שנת 2018" in shown
+    assert "יד 3" in shown
+    assert "דרום" in shown
     assert "נוסעת מצוין, טסט לחצי שנה." in shown
     assert "קורולה" not in shown
 
@@ -68,6 +71,24 @@ def test_recommendation_shows_one_score_explanation_images_and_the_fixed_sentenc
     assert len(app.image) == 3
     assert "עלולה לטעות" in shown
     assert "נתוני דוגמה" in shown
+
+
+def test_recommendation_shows_the_images_of_the_listing_with_their_labels(app):
+    click(app, "analyze_corolla-1")
+
+    images = [image.proto.imgs[0] for image in app.image]
+    assert [image.caption for image in images] == ["פגוע", "תקין", "תקין"]
+    assert len({image.url for image in images}) == 3
+
+
+def test_analyzing_another_listing_replaces_the_recommendation(app):
+    click(app, "analyze_corolla-1")
+    click(app, "back")
+    click(app, "analyze_picanto-2")
+
+    assert saved_result(app).listing_id == "picanto-2"
+    assert "קיה פיקנטו" in shown_text(app)
+    assert "קורולה" not in shown_text(app)
 
 
 def test_back_from_recommendation_returns_to_the_same_listings(app):

@@ -6,6 +6,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from src.data_loading.loader import SAMPLE_DATA_DIR, load_data
+from src.listing_search.search import search_listings
 
 APP_FILE = Path(__file__).parents[2] / "streamlit_app.py"
 COROLLA = "toyota-corolla-2019"
@@ -128,6 +129,44 @@ def test_changing_the_preferences_clears_the_chosen_models(app):
     click(app, "continue")
 
     assert checked_models(app) == []
+
+
+def test_changing_only_the_budget_clears_the_chosen_models(app):
+    check_models(app, PICANTO)
+    click(app, "back")
+    app.number_input(key="budget_max").set_value(70000)
+    click(app, "continue")
+
+    assert checked_models(app) == []
+
+
+def test_changing_only_a_tag_clears_the_chosen_models(app):
+    check_models(app, PICANTO)
+    click(app, "back")
+    app.checkbox(key="tag_cheap").check()
+    click(app, "continue")
+
+    assert checked_models(app) == []
+
+
+def test_changing_the_preferences_searches_again_for_the_same_models(app, monkeypatch):
+    searches = []
+
+    def recording_search(profile, model_ids, listing_index):
+        searches.append(model_ids)
+        return search_listings(profile, model_ids, listing_index)
+
+    monkeypatch.setattr("src.ui.models.search_listings", recording_search)
+    check_models(app, PICANTO)
+    click(app, "continue")
+    click(app, "back")
+    click(app, "back")
+    app.text_area(key="text").input("רכב ספורטיבי")
+    click(app, "continue")
+    check_models(app, PICANTO)
+    click(app, "continue")
+
+    assert searches == [[PICANTO], [PICANTO]]
 
 
 def test_changing_the_chosen_models_updates_the_listings(app):
