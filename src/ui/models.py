@@ -13,12 +13,13 @@ def show_models(journey: Journey) -> None:
     models = {model.id: model for model in data.models}
 
     st.header("הדגמים שמתאימים לך")
+    chosen_model_ids = []
+    for result in journey.model_results:
+        is_chosen = _show_model(models[result.model_id], result, journey.chosen_model_ids)
+        if is_chosen:
+            chosen_model_ids.append(result.model_id)
     # נשמר בכל סימון ולא רק ב"המשך", כדי שהסימונים יישארו גם אחרי "חזרה".
-    journey.chosen_model_ids = [
-        result.model_id
-        for result in journey.model_results
-        if _show_model(models[result.model_id], result, journey.chosen_model_ids)
-    ]
+    journey.chosen_model_ids = chosen_model_ids
 
     with st.container(horizontal=True):
         go_on = st.button("המשך", key="continue_from_models", type="primary")
