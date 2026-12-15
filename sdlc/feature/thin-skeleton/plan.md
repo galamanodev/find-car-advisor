@@ -167,3 +167,4 @@ Spec: [spec.md](spec.md)
 - 2026-12-15 15:36 · /sdlc:review, ממצאים 6 ו-7 · `pytest -q` → RED: 1 failed, 68 passed. GREEN: 69 passed, וגם אחרי שינוי הלולאה
 - 2026-12-15 15:37 · /sdlc:review · בדיקה ידנית בדפדפן → תיבות הסימון והטקסט של המוכר מוצגים נכון, במחשב ובגודל של טלפון
 - 2026-12-15 15:39 · /sdlc:code-simplify · `pytest -q`, `ruff check .` ו-`ruff format --check src tests`, לפני השינויים ואחרי כל אחד מהם → 69 passed, clean. אף בדיקה לא שונתה
+- 2026-12-15 15:43 · /sdlc:pr, אחרי עדכון מ-`main` · `pytest -q` ואז `ruff check .` → 69 passed, lint clean
