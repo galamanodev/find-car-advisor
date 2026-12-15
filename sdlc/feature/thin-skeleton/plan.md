@@ -125,7 +125,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-15
 - [x] /sdlc:plan: 6 tasks
-- [x] /sdlc:build: tasks 1-5 done, task 6 open in todo.md
+- [x] /sdlc:build: tasks 1-6 done
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -150,3 +150,6 @@ Spec: [spec.md](spec.md)
 - 2026-12-15 14:49 · task 5 RED · `pytest -q --continue-on-collection-errors` → 7 failed, 43 passed, 4 errors (expected: אין עדיין ניתוח תמונות, המלצה ומסך המלצה)
 - 2026-12-15 14:49 · task 5 GREEN · `pytest -q` ואז `ruff check .` → 57 passed, lint clean. כולל `tests/integration/test_full_journey.py`
 - 2026-12-15 14:51 · tasks 4-5 · בדיקה ידנית בדפדפן → מסכי המודעות וההמלצה תקינים במחשב ובגודל של טלפון. אחרי "חזרה", שינוי דגם החליף את המודעות, ושינוי העדפות ניקה את הסימונים
+- 2026-12-15 · task 6 · הורדה נקייה של 99091aa לתיקייה חדשה, לפי `README.md`, ב-Windows → ההתקנה הצליחה, `pytest` 57 passed, `ruff check .` clean, האפליקציה עלתה
+- 2026-12-15 14:59 · task 6 · `GitHub Actions`, הרצה 49545681289 על 99091aa → success
+- 2026-12-15 15:05 · task 6 · בדיקה ידנית של https://find-car-advisor.streamlit.app/ בדפדפן שלא מחובר, אחרי `Reboot` → מסעות 1 עד 5 עובדים עד מסך ההמלצה. לפני ה-`Reboot` הקישור הציג את הקוד הישן
