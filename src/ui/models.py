@@ -29,9 +29,12 @@ def show_models(journey: Journey) -> None:
         if not journey.chosen_model_ids:
             st.error("כדי להמשיך, צריך לסמן לפחות דגם אחד.")
             return
-        journey.listing_ids = search_listings(
-            journey.listing_profile, journey.chosen_model_ids, build.listing_index
-        )
+        if journey.chosen_model_ids != journey.searched_model_ids:
+            journey.searched_model_ids = journey.chosen_model_ids
+            journey.listing_ids = search_listings(
+                journey.listing_profile, journey.chosen_model_ids, build.listing_index
+            )
+            journey.result = None
         go_to(journey, "listings")
 
 

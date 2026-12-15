@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import streamlit as st
 
-from src.entities import BuyerRequest, BuyerToListingProfile
+from src.entities import BuyerRequest, BuyerToListingProfile, ImageAnalysis, Recommendation
 
 
 @dataclass
@@ -19,13 +19,25 @@ class ModelResult:
 
 
 @dataclass
+class ListingResult:
+    """הניתוח וההמלצה על המודעה שהקונה בחר."""
+
+    listing_id: str
+    analysis: ImageAnalysis
+    recommendation: Recommendation
+
+
+@dataclass
 class Journey:
     screen: str = "preferences"
     request: BuyerRequest = field(default_factory=BuyerRequest)
     listing_profile: BuyerToListingProfile | None = None
     model_results: list[ModelResult] = field(default_factory=list)
     chosen_model_ids: list[str] = field(default_factory=list)
+    # הדגמים שלפיהם נמצאו המודעות. אם הקונה שינה את הסימונים, צריך לחפש שוב.
+    searched_model_ids: list[str] = field(default_factory=list)
     listing_ids: list[str] = field(default_factory=list)
+    result: ListingResult | None = None
 
 
 def get_journey() -> Journey:

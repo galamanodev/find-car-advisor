@@ -76,7 +76,9 @@ def _start_search(journey: Journey, request: BuyerRequest) -> None:
     journey.listing_profile = build_buyer_to_listing_profile(request)
     journey.model_results = _find_models(request)
     journey.chosen_model_ids = []
+    journey.searched_model_ids = []
     journey.listing_ids = []
+    journey.result = None
 
 
 def _find_models(request: BuyerRequest) -> list[ModelResult]:

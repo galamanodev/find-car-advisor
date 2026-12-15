@@ -125,7 +125,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-15
 - [x] /sdlc:plan: 6 tasks
-- [x] /sdlc:build: tasks 1-4 done, tasks 5-6 open in todo.md
+- [x] /sdlc:build: tasks 1-5 done, task 6 open in todo.md
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -147,3 +147,6 @@ Spec: [spec.md](spec.md)
 - 2026-12-15 14:45 · task 4 RED · `pytest -q --continue-on-collection-errors` → 9 failed, 29 passed, 2 errors (expected: אין עדיין סימון דגמים, מסך מודעות וכפתור "חזרה")
 - 2026-12-15 14:46 · task 4 GREEN · `pytest -q` ואז `ruff check .` → 44 passed, lint clean
 - 2026-12-15 14:47 · task 4 · בדיקה ידנית בדפדפן, במחשב → בלי דגם מסומן יש הודעה, מוצגות רק המודעות של הדגמים שסומנו, ואחרי "חזרה" פעמיים ו"המשך" התגית והדגמים נשארו מסומנים
+- 2026-12-15 14:49 · task 5 RED · `pytest -q --continue-on-collection-errors` → 7 failed, 43 passed, 4 errors (expected: אין עדיין ניתוח תמונות, המלצה ומסך המלצה)
+- 2026-12-15 14:49 · task 5 GREEN · `pytest -q` ואז `ruff check .` → 57 passed, lint clean. כולל `tests/integration/test_full_journey.py`
+- 2026-12-15 14:51 · tasks 4-5 · בדיקה ידנית בדפדפן → מסכי המודעות וההמלצה תקינים במחשב ובגודל של טלפון. אחרי "חזרה", שינוי דגם החליף את המודעות, ושינוי העדפות ניקה את הסימונים

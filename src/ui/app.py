@@ -6,6 +6,7 @@ from src.ui.journey import get_journey
 from src.ui.listings import show_listings
 from src.ui.models import show_models
 from src.ui.preferences import show_preferences
+from src.ui.recommendation import show_recommendation
 
 APP_TITLE = "יועץ לקניית רכב יד 2"
 SAMPLE_DATA_NOTICE = "הנתונים כאן הם נתוני דוגמה, וההמלצה לא אמיתית."
@@ -23,6 +24,7 @@ SCREENS = {
     "preferences": show_preferences,
     "models": show_models,
     "listings": show_listings,
+    "recommendation": show_recommendation,
 }
 
 

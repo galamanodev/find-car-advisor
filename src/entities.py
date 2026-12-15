@@ -118,3 +118,34 @@ class ListingProfile(BuyerToListingProfile):
 
     listing_id: str
     model_id: str
+
+
+class ImageResult(BaseModel):
+    """תוצאת תמונה. לתמונה לא רלוונטית אין תווית ואין הסתברות."""
+
+    image: Path
+    relevant: bool
+    label: Literal["damaged", "clean"] | None = None
+    damage_probability: float | None = None
+
+
+class CarCondition(BaseModel):
+    """מצב הרכב: ערך אחד למודעה, ומספר התמונות שסומנו כפגועות."""
+
+    damage: float
+    damaged_images: int
+
+
+class ImageAnalysis(BaseModel):
+    """מה שניתוח התמונות מחזיר על מודעה אחת."""
+
+    images: list[ImageResult]
+    condition: CarCondition
+
+
+class Recommendation(BaseModel):
+    """המלצה. הציון הוא בין 1 ל-10."""
+
+    score: int
+    explanation: str
+    disclaimer: str

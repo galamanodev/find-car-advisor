@@ -1,0 +1,109 @@
+"""מסעות 4 ו-5: מרשימת המודעות למסך ההמלצה."""
+
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+APP_FILE = Path(__file__).parents[2] / "streamlit_app.py"
+COROLLA = "toyota-corolla-2019"
+PICANTO = "kia-picanto-2018"
+
+
+@pytest.fixture
+def app():
+    """האפליקציה במסך המודעות של קורולה ושל פיקנטו."""
+    app = AppTest.from_file(APP_FILE).run()
+    app.text_area(key="text").input("רכב משפחתי")
+    click(app, "continue")
+    app.checkbox(key=f"model_{COROLLA}").check()
+    app.checkbox(key=f"model_{PICANTO}").check()
+    click(app, "continue")
+    return app
+
+
+def click(app, button):
+    app.button(key=button).click().run()
+    assert not app.exception
+
+
+def shown_text(app):
+    texts = [*app.header, *app.subheader, *app.caption, *app.markdown, *app.info, *app.warning]
+    return " ".join(element.value for element in texts)
+
+
+def saved_result(app):
+    return app.session_state["journey"].result
+
+
+def test_every_listing_has_an_analyze_button(app):
+    assert [button.key for button in app.button] == [
+        "analyze_corolla-1",
+        "analyze_corolla-2",
+        "analyze_picanto-1",
+        "analyze_picanto-2",
+        "back",
+    ]
+
+
+def test_recommendation_is_about_the_listing_that_was_clicked(app):
+    click(app, "analyze_picanto-2")
+
+    shown = shown_text(app)
+    assert "קיה פיקנטו" in shown
+    assert "38,500" in shown
+    assert "95,000" in shown
+    assert "נוסעת מצוין, טסט לחצי שנה." in shown
+    assert "קורולה" not in shown
+
+
+def test_recommendation_shows_one_score_explanation_images_and_the_fixed_sentence(app):
+    click(app, "analyze_corolla-1")
+
+    shown = shown_text(app)
+    assert len(app.metric) == 1
+    assert "מתוך 10" in app.metric[0].value
+    assert "למה לקנות" in shown
+    assert "1 מתוך 3 תמונות סומנו כפגועות" in shown
+    assert len(app.image) == 3
+    assert "עלולה לטעות" in shown
+    assert "נתוני דוגמה" in shown
+
+
+def test_back_from_recommendation_returns_to_the_same_listings(app):
+    click(app, "analyze_corolla-1")
+    click(app, "back")
+
+    assert "analyze_picanto-2" in [button.key for button in app.button]
+
+
+def test_going_back_without_changes_keeps_the_recommendation(app):
+    click(app, "analyze_corolla-1")
+    before = saved_result(app)
+    click(app, "back")
+    click(app, "back")
+    click(app, "continue")
+    click(app, "analyze_corolla-1")
+
+    assert saved_result(app) is before
+
+
+def test_changing_the_chosen_models_clears_the_recommendation(app):
+    click(app, "analyze_corolla-1")
+    click(app, "back")
+    click(app, "back")
+    app.checkbox(key=f"model_{PICANTO}").uncheck()
+    click(app, "continue")
+
+    assert saved_result(app) is None
+
+
+def test_changing_the_preferences_clears_the_recommendation(app):
+    click(app, "analyze_corolla-1")
+    click(app, "back")
+    click(app, "back")
+    click(app, "back")
+    app.text_area(key="text").input("רכב ספורטיבי")
+    click(app, "continue")
+
+    assert saved_result(app) is None
