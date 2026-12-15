@@ -121,13 +121,19 @@ Spec: [spec.md](spec.md)
   לכן בסוף משימות 3, 4 ו-5 בודקים את המסכים גם בדפדפן.
 - התיקייה `build/` לא נכנסת ל-`git`, ולכן אסור לקרוא כך לתיקיית קוד. הרכיב נקרא `prebuild`.
 
+## אחרי המיזוג
+
+הצעדים האלה נכנסים גם לתיאור של בקשת המיזוג:
+- גל פותח מחדש את האירוח, לפי `README.md`: ענף `main`, פייתון 3.13, ואותה כתובת.
+- עוברים שוב על מסעות 1 עד 5 בקישור הציבורי.
+
 ## SDLC command coverage
 
 - [x] /sdlc:spec: approved 2026-12-15
 - [x] /sdlc:plan: 6 tasks
 - [x] /sdlc:build: tasks 1-6 done
 - [x] /sdlc:test: 12 criteria and all edge cases mapped, 6 gaps closed, no bugs found
-- [ ] /sdlc:review
+- [x] /sdlc:review: 7 findings: 6 fixed, 1 won't fix
 - [ ] /sdlc:code-simplify
 
 ## Test evidence
@@ -155,3 +161,8 @@ Spec: [spec.md](spec.md)
 - 2026-12-15 15:05 · task 6 · בדיקה ידנית של https://find-car-advisor.streamlit.app/ בדפדפן שלא מחובר, אחרי `Reboot` → מסעות 1 עד 5 עובדים עד מסך ההמלצה. לפני ה-`Reboot` הקישור הציג את הקוד הישן
 - 2026-12-15 15:14 · /sdlc:test · `pytest -q` ואז `ruff check .` → 63 passed, lint clean
 - 2026-12-15 15:14 · /sdlc:test · 7 שבירות מכוונות של הקוד והנתונים, בעותק זמני → כולן נתפסו על ידי הבדיקות החדשות. לפני כן אף בדיקה לא תפסה אותן
+- 2026-12-15 15:34 · /sdlc:review, ממצא 1 · `pytest -q` → RED: 3 failed, 63 passed. GREEN: 66 passed
+- 2026-12-15 15:35 · /sdlc:review, ממצא 2 · `pytest -q` → RED: 3 failed, 64 passed. GREEN: 67 passed
+- 2026-12-15 15:35 · /sdlc:review, ממצא 3 · `pytest -q` → RED: 11 failed, 57 passed. GREEN: 68 passed
+- 2026-12-15 15:36 · /sdlc:review, ממצאים 6 ו-7 · `pytest -q` → RED: 1 failed, 68 passed. GREEN: 69 passed, וגם אחרי שינוי הלולאה
+- 2026-12-15 15:37 · /sdlc:review · בדיקה ידנית בדפדפן → תיבות הסימון והטקסט של המוכר מוצגים נכון, במחשב ובגודל של טלפון
