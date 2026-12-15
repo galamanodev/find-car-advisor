@@ -11,10 +11,10 @@ IMAGE_LABELS = {"damaged": "פגוע", "clean": "תקין"}
 
 
 def show_recommendation(journey: Journey) -> None:
-    data, _ = load_app_data()
+    app_data = load_app_data()
     result = journey.result
-    listing = next(item for item in data.listings if item.id == result.listing_id)
-    model = next(item for item in data.models if item.id == listing.model_id)
+    listing = app_data.listings[result.listing_id]
+    model = app_data.models[listing.model_id]
 
     st.header("ההמלצה")
     show_listing_details(listing, model)

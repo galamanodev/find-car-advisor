@@ -11,15 +11,13 @@ from src.ui.startup import load_app_data
 
 
 def show_listings(journey: Journey) -> None:
-    data, _ = load_app_data()
-    models = {model.id: model for model in data.models}
-    listings = {listing.id: listing for listing in data.listings}
+    app_data = load_app_data()
 
     st.header("המודעות שמתאימות לך")
     for listing_id in journey.listing_ids:
-        listing = listings[listing_id]
+        listing = app_data.listings[listing_id]
         with st.container(border=True):
-            show_listing_details(listing, models[listing.model_id])
+            show_listing_details(listing, app_data.models[listing.model_id])
             if st.button("נתח את המודעה", key=f"analyze_{listing_id}"):
                 # אם הקונה חזר אחורה ובחר שוב את אותה מודעה, אין צורך לנתח אותה מחדש.
                 if journey.result is None or journey.result.listing_id != listing_id:
@@ -31,10 +29,7 @@ def show_listings(journey: Journey) -> None:
 
 
 def _analyze_listing(journey: Journey, listing: Listing) -> ListingResult:
-    _, build = load_app_data()
-    listing_profiles = {profile.listing_id: profile for profile in build.listing_profiles}
+    listing_profile = load_app_data().listing_profiles[listing.id]
     analysis = analyze_images(listing.images)
-    recommendation = recommend(
-        analysis.condition, journey.listing_profile, listing_profiles[listing.id]
-    )
+    recommendation = recommend(analysis.condition, journey.listing_profile, listing_profile)
     return ListingResult(listing.id, analysis, recommendation)

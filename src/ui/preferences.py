@@ -82,10 +82,9 @@ def _start_search(journey: Journey, request: BuyerRequest) -> None:
 
 
 def _find_models(request: BuyerRequest) -> list[ModelResult]:
-    _, build = load_app_data()
+    app_data = load_app_data()
     buyer_profile = build_buyer_to_model_profile(request)
-    model_profiles = {profile.model_id: profile for profile in build.model_profiles}
     return [
-        ModelResult(model_id, explain_model(buyer_profile, model_profiles[model_id]))
-        for model_id in search_models(buyer_profile, request.text, build.model_index)
+        ModelResult(model_id, explain_model(buyer_profile, app_data.model_profiles[model_id]))
+        for model_id in search_models(buyer_profile, request.text, app_data.model_index)
     ]
