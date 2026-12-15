@@ -80,7 +80,7 @@ https://find-car-advisor.streamlit.app/
 | `requirements.txt` | הספריות שהאפליקציה צריכה |
 | `requirements-dev.txt` | כל הספריות לפיתוח: של האפליקציה ושל הבדיקות |
 | `pyproject.toml` | הגדרות של `pytest` ושל `ruff` |
-| `sdlc/` | המסמכים של כל פיצ'ר: אפיון, תוכנית ומשימות |
+| `sdlc/` | המסמכים של כל פיצ'ר: אפיון, תוכנית, משימות וסקירה |
 | `.gitignore` | קבצים ש-git מתעלם מהם |
 | `.env` | סודות. לא נכנס ל-git לעולם |
 | `.env.example` | שמות המשתנים בלבד, בלי ערכים. נכנס ל-git |
