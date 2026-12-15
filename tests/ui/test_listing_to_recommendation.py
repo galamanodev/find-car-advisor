@@ -31,8 +31,8 @@ def click(app, button):
 
 
 def shown_text(app):
-    texts = [*app.header, *app.subheader, *app.caption, *app.markdown, *app.info, *app.warning]
-    return " ".join(element.value for element in texts)
+    texts = [*app.header, *app.subheader, *app.caption, *app.text, *app.markdown, *app.info]
+    return " ".join(element.value for element in [*texts, *app.warning])
 
 
 def saved_result(app):
@@ -61,6 +61,15 @@ def test_recommendation_is_about_the_listing_that_was_clicked(app):
     assert "דרום" in shown
     assert "נוסעת מצוין, טסט לחצי שנה." in shown
     assert "קורולה" not in shown
+
+
+def test_seller_text_is_shown_as_plain_text_without_links_or_images(app):
+    # המוכר כותב את הטקסט, ולכן אסור שהוא ייהפך לקישור או לתמונה בתוך האפליקציה.
+    seller_text = "נוסעת מצוין, טסט לחצי שנה."
+    click(app, "analyze_picanto-2")
+
+    assert seller_text in [text.value for text in app.text]
+    assert seller_text not in [markdown.value for markdown in app.markdown]
 
 
 def test_recommendation_shows_one_score_explanation_images_and_the_fixed_sentence(app):

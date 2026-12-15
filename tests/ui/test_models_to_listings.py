@@ -43,7 +43,7 @@ def checked_models(app):
 
 def shown_listings(app):
     """מזהי המודעות שמוצגות, לפי הטקסט שלהן."""
-    shown = {markdown.value for markdown in app.markdown}
+    shown = {text.value for text in app.text}
     return [item.id for item in load_data(SAMPLE_DATA_DIR).listings if item.text in shown]
 
 
@@ -58,7 +58,7 @@ def test_listings_screen_says_the_data_is_sample_data_and_has_no_percentages(app
     check_models(app, PICANTO)
     click(app, "continue")
 
-    texts = [*app.header, *app.subheader, *app.caption, *app.markdown, *app.info]
+    texts = [*app.header, *app.subheader, *app.caption, *app.text, *app.info]
     shown = " ".join(element.value for element in texts)
     assert "נתוני דוגמה" in shown
     assert "%" not in shown
