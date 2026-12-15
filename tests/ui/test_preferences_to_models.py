@@ -45,8 +45,22 @@ def test_first_screen_has_text_budget_and_a_checkbox_for_every_tag(app):
     ]
 
 
-def test_budget_fields_do_not_accept_zero_or_less(app):
-    assert [field.min > 0 for field in app.number_input] == [True, True]
+@pytest.mark.parametrize("budget", [-500, 0, 100])
+@pytest.mark.parametrize("field", ["budget_min", "budget_max"])
+def test_budget_that_is_too_low_stays_on_the_screen_with_a_message(app, field, budget):
+    app.text_area(key="text").input("רכב משפחתי")
+    app.number_input(key=field).set_value(budget)
+    click_continue(app)
+
+    assert "לפחות 1,000" in app.error[0].value
+    assert shown_models(app) == []
+    assert app.number_input(key=field).value == budget
+
+
+def test_budget_fields_have_no_limit_of_their_own(app):
+    # כשלשדה יש מינימום, הדפדפן לא שולח לנו ערך נמוך ממנו, ואי אפשר להציג הודעה.
+    limits = [(field.proto.has_min, field.proto.has_max) for field in app.number_input]
+    assert limits == [(False, False), (False, False)]
 
 
 def test_continue_shows_three_models_with_an_explanation_for_each(app):

@@ -95,6 +95,30 @@ def test_back_from_models_keeps_what_the_buyer_filled():
     assert app.checkbox(key="tag_cheap").value is False
 
 
+def test_budget_can_be_cleared_after_going_back(app):
+    click(app, "back")
+    app.number_input(key="budget_max").set_value(50000)
+    click(app, "continue")
+    click(app, "back")
+    app.number_input(key="budget_max").set_value(None)
+    click(app, "continue")
+    click(app, "back")
+
+    assert app.number_input(key="budget_max").value is None
+
+
+def test_wrong_budget_after_going_back_does_not_bring_back_the_old_one(app):
+    click(app, "back")
+    app.number_input(key="budget_max").set_value(50000)
+    click(app, "continue")
+    click(app, "back")
+    app.number_input(key="budget_max").set_value(0)
+    click(app, "continue")
+
+    assert "לפחות 1,000" in app.error[0].value
+    assert app.number_input(key="budget_max").value == 0
+
+
 def test_back_from_listings_keeps_the_chosen_models(app):
     check_models(app, PICANTO)
     click(app, "continue")

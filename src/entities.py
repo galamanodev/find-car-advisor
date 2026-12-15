@@ -19,6 +19,9 @@ Tag = Literal[
 ]
 TAGS: tuple[Tag, ...] = get_args(Tag)
 
+# התקציב הכי נמוך שיכול להיות, בשקלים. כמו בנתונים של הניסוי: experiments/midterm-llm/data/schema.json.
+MIN_BUDGET = 1000
+
 
 class BuyerRequest(BaseModel):
     """בקשת הקונה: מה שהוא מילא במסך ההעדפות."""
@@ -30,14 +33,14 @@ class BuyerRequest(BaseModel):
 
     def find_problem(self) -> str | None:
         """מחזיר הודעה לקונה אם אי אפשר להמשיך עם הבקשה, או None אם היא תקינה."""
-        has_budget = self.budget_min is not None or self.budget_max is not None
-        if not (self.text.strip() or has_budget or self.tags):
+        budgets = [budget for budget in (self.budget_min, self.budget_max) if budget is not None]
+        if not (self.text.strip() or budgets or self.tags):
             return "כדי להמשיך, צריך למלא לפחות דבר אחד: טקסט, תקציב או תיבת סימון."
-        if (
-            self.budget_min is not None
-            and self.budget_max is not None
-            and self.budget_min > self.budget_max
-        ):
+        if any(budget < MIN_BUDGET for budget in budgets):
+            return (
+                f"התקציב צריך להיות לפחות {MIN_BUDGET:,} ₪. אפשר לתקן אותו, או להשאיר את השדה ריק."
+            )
+        if len(budgets) == 2 and self.budget_min > self.budget_max:
             return "התקציב המינימלי גדול מהמקסימלי. צריך לתקן אחד מהם."
         return None
 

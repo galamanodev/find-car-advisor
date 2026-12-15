@@ -65,9 +65,10 @@ def _show_form(saved: BuyerRequest) -> BuyerRequest:
 
 
 def _show_budget_field(label: str, key: str, saved: int | None) -> int | None:
-    return st.number_input(
-        label, min_value=BUDGET_STEP, step=BUDGET_STEP, value=saved, key=key, placeholder="לא חובה"
-    )
+    # בלי min_value: כשיש מינימום, הדפדפן לא שולח לנו ערך נמוך ממנו, ואי אפשר להציג הודעה.
+    # הערך השמור לא נכנס ל-value: אז אי אפשר למחוק אותו, כי Streamlit מחזיר אותו לשדה.
+    st.session_state.setdefault(key, saved)
+    return st.number_input(label, value=None, step=BUDGET_STEP, key=key, placeholder="לא חובה")
 
 
 def _start_search(journey: Journey, request: BuyerRequest) -> None:
