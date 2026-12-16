@@ -1,0 +1,16 @@
+# הגדרות של כלי הבדיקה. הספריות עצמן רשומות ב-requirements.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# מאפשר שני קובצי בדיקה עם אותו שם בתיקיות של רכיבים שונים.
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+# הניסוי של קורס LLM הסתיים, והערכה היא לא קוד של המערכת.
+extend-exclude = ["experiments", ".claude"]
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP"]
