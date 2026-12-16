@@ -21,9 +21,11 @@ Paths, the status line and the gates come from the `sdlc:sdlc-artifacts` skill.
 5. **Write the spec.** Invoke `sdlc:spec-driven-development` and write
    `$DIR/spec.md` from `skills/sdlc-artifacts/templates/spec.md`, with `Status: Draft`.
    Every answer from the grilling lands in "Edge cases and decisions". Success criteria are
-   numbered and testable.
+   numbered and testable. Every out-of-scope item meant to happen later is added now to
+   `BACKLOG.md` under "חדשים", following its rules.
 6. **Approve.** Show the spec and ask for approval. Only on an explicit yes, set
-   `Status: Approved (<today>)` and commit `spec.md` (plus any decision file) as
+   `Status: Approved (<today>)` and commit `spec.md` (plus any decision file and the new
+   `BACKLOG.md` lines) as
    `docs(sdlc): spec for <feature>`. For every choice between alternatives, follow the
    project's `docs/decisions/README.md`: it decides whether the decision gets its own file.
 7. **Stop.** Don't plan or write code. The next step is `/sdlc:plan`, which records `/sdlc:spec` in the
