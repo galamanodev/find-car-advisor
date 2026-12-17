@@ -17,6 +17,9 @@ __pycache__/
 # קבצים שנבנים מראש: אפשר לבנות אותם מחדש
 build/
 
+# תמונות של מודעות לפני טשטוש מספרי הרישוי
+data/unblurred_images/
+
 # מחשב
 .DS_Store
 Thumbs.db

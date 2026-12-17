@@ -1,11 +1,21 @@
 """טעינת נתונים: הופכת את קובצי הדגמים והמודעות לרשומות."""
 
 import json
+import re
 from pathlib import Path
 
 from src.entities import CarData
 
 SAMPLE_DATA_DIR = Path(__file__).parents[2] / "data" / "sample"
+
+# טלפון ישראלי: מתחיל ב-0 או ב-972+, ואחריו קידומת ושבע ספרות, עם או בלי מקפים ורווחים.
+PHONE = re.compile(r"(?:\+972[-\s]?|\b0)(?:5\d|7\d|[2-489])[-\s]?\d{3}[-\s]?\d{4}\b")
+REMOVED = "[הוסר]"
+
+
+def remove_phones(text: str) -> str:
+    """מוחק מספרי טלפון מטקסט שכתב מוכר. לפי docs/architecture.md, טלפון לא נכנס למאגר."""
+    return PHONE.sub(REMOVED, text)
 
 
 def load_data(data_dir: Path) -> CarData:

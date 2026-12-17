@@ -12,12 +12,15 @@ Spec: [spec.md](spec.md)
 |---|---|---|
 | `src/data_loading/build_models.py` | מוריד מ-`data.gov.il` ובונה את מאגר הדגמים | פעם אחת, במחשב של מפתח |
 | `src/data_loading/build_spellings.py` | מבקש מ-`Claude` את הכתיבים של כל דגם ויצרן | פעם אחת, במחשב של מפתח |
+| `src/data_loading/prepare_listings.py` | מנקה את המודעות שגל ועומר אספו, ואומר מה עוד חסר | בכל פעם שמוסיפים מודעות |
+| `src/data_loading/download_images.py` | מוריד את התמונות של המודעות לתיקייה אחת, כדי לחפש נזק ולטשטש | אחרי שמוסיפים מודעות |
 | `src/data_loading/blur_plates.py` | מטשטש מספרי רישוי בתמונות של המודעות | פעם אחת, במחשב של מפתח |
 | `src/data_loading/loader.py` | טוען תיקיית נתונים, מוחק טלפונים ומחבר שמות נקיים | בכל פעם שהאפליקציה עולה |
 
 התוצרים נשמרים בתיקייה `data/real/`:
 - `models.json`: מאגר הדגמים, בשמות של `data.gov.il`.
 - `spellings.json`: המילון. לכל דגם ולכל יצרן, שם נקי וכל הכתיבים.
+- `collected_listings.json`: המודעות שאספנו אחרי ניקוי, עם הקישורים לתמונות ביד 2.
 - `listings.json` ותיקייה `images/`: המודעות והתמונות המטושטשות.
 
 ### איך זה עובד
@@ -37,6 +40,14 @@ Spec: [spec.md](spec.md)
 - אחוז ירידת הערך הוא קבוע אחד בקוד, `0.88`, עם הסבר.
 - הספרייה `anthropic` נכנסת ל-`requirements-dev.txt`, כי רק הסקריפט של המילון צריך אותה.
   הספרייה של מודל הלוחיות נכנסת לקובץ נפרד, `requirements-blur.txt`, כי רק סקריפט הטשטוש צריך אותה.
+- גל ועומר אוספים את המודעות בעצמם, לקבצים, במקום לשלוח קישורים אחד אחד.
+  `prepare_listings.py` מוחק כפילויות, מנקה את שם הדגם, מרוקן "כל הארץ", ומוריד מודעה עם תשלום חודשי במקום מחיר.
+  כל שאר המודעות נשארות, גם יותר מ-5 לדגם. גל ועומר החליטו.
+- אחרי שגל ועומר עברו על התמונות, `collected_listings.json` הוא המקור: הוא שומר את סימוני הנזק,
+  ובלי התמונות שהם מחקו. מודעות חדשות מצרפים בהרצה של `prepare_listings.py` על הקובץ הזה ועל הקובץ החדש.
+- התמונות יורדות לפני הטשטוש לתיקייה `data/unblurred_images/`, שלא נכנסת ל-`git`.
+  היא שטוחה, ושם כל קובץ אומר דגם, שנה ומודעה, כדי שגל ועומר יעברו עליה מהר ויחפשו נזק.
+- הטבלה `YAD2_MODEL_NAMES` ב-`prepare_listings.py` זמנית. במשימה 2 המילון מחליף אותה, והיא נמחקת.
 - טלפון בטקסט של מוכר נמחק פעמיים, באותה פונקציה: כשמחלצים את המודעה, לפני שהיא נשמרת בריפו,
   ושוב בטעינה. כך טלפון לא מגיע לריפו הציבורי, גם אם פספסנו אותו בחילוץ.
 - התמונות מוקטנות בסקריפט הטשטוש, כדי שהריפו לא יגדל יותר מדי.
@@ -76,6 +87,7 @@ Spec: [spec.md](spec.md)
   - אין כתיב ששייך לשני דגמים.
   - בכל טקסט ב-`experiments/midterm-llm/data/raw_real/` שמזכיר דגם מהמאגר, מופיע אחד הכתיבים שלו.
   - הטעינה נותנת לכל דגם את השם הנקי שלו מהמילון.
+  - `prepare_listings.py` מוצא את הדגם של מודעה לפי המילון, והטבלה הזמנית `YAD2_MODEL_NAMES` נמחקת.
 - Test that proves it: בדיקות יחידה לסקריפט, עם תחליף ל-`Claude`, ובדיקה שכתיב כפול נכשל.
   בדיקות על `spellings.json` השמור: השדות, אין כפילויות, והטקסטים של הניסוי.
 - Files: `src/data_loading/build_spellings.py`, `src/data_loading/loader.py`, `data/real/spellings.json`,
@@ -84,22 +96,23 @@ Spec: [spec.md](spec.md)
 
 נקודת עצירה: גל ועומר עוברים על המילון ומתקנים, לפני שהוא נשמר.
 
-### Task 3: 50 מודעות מיד 2, בלי פרטים אישיים ובלי מספרי רישוי
+### Task 3: לפחות 50 מודעות מיד 2, בלי פרטים אישיים ובלי מספרי רישוי
 
 - Acceptance criteria: (6, 7, 8, 11)
-  - יש 50 מודעות: 10 הדגמים הנפוצים, 5 לכל דגם, ולפחות 3 שנים שונות לכל דגם.
+  - לפחות 5 מודעות לכל אחד מ-10 הדגמים הנפוצים, ולפחות 3 שנים שונות לכל דגם. בלי כפילויות.
     כל מודעה שייכת לרשומה במאגר. לפחות 5 מראות נזק בחוץ של הרכב.
   - אין שם או טלפון של מוכר. טלפון בטקסט נמחק בחילוץ ושוב בטעינה.
   - בכל התמונות מספר הרישוי מטושטש: קודם בסקריפט, ואחר כך במעבר ידני של גל ועומר.
 - Test that proves it: בדיקת יחידה למחיקת טלפונים, בכמה צורות כתיבה.
   בדיקה שטוענת את `data/real/` ובודקת את המספרים, השנים והקשר לדגמים.
   הנזק, השמות והלוחיות נבדקים ידנית, והתוצאה נרשמת ב-Test evidence.
-- Files: `src/data_loading/loader.py`, `src/data_loading/blur_plates.py`, `requirements-blur.txt`,
-  `data/real/listings.json`, `data/real/images/`, `tests/data_loading/`
+- Files: `src/data_loading/loader.py`, `src/data_loading/prepare_listings.py`, `src/data_loading/download_images.py`,
+  `src/data_loading/blur_plates.py`, `requirements-blur.txt`, `.gitignore`, `data/real/collected_listings.json`, `data/real/listings.json`, `data/real/images/`,
+  `tests/data_loading/`
 - Depends on: 1
 
-נקודות עצירה: גל ועומר שולחים קישורים, ואני מחלץ מודעה אחרי מודעה.
-לפני כל הורדה של תמונות אני אומר כמה קבצים ומאיפה, ומחכה לאישור.
+נקודות עצירה: לפני כל הורדה של תמונות אני אומר כמה קבצים ומאיפה, ומחכה לאישור.
+אחרי ההורדה, גל ועומר עוברים על התמונות ומסמנים מודעות עם נזק.
 אחרי הטשטוש, גל ועומר עוברים על כל התמונות.
 
 ### Task 4: האפליקציה עובדת על הנתונים האמיתיים
@@ -159,3 +172,14 @@ Spec: [spec.md](spec.md)
 - 2026-12-17 16:44 · task 1 RED · `pytest tests/data_loading/test_real_data.py -q` → 2 failed, `data/real/models.json` missing (expected)
 - 2026-12-17 16:44 · task 1 · `python -m src.data_loading.build_models` → 293 records of 30 models saved to `data/real/models.json`
 - 2026-12-17 16:46 · task 1 GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 106 passed, lint clean
+- 2026-12-17 17:32 · task 3 RED · `pytest tests/data_loading/test_prepare_listings.py -q` → collection error, `remove_phones` and `prepare_listings` missing (expected)
+- 2026-12-17 17:33 · task 3 · `python -m src.data_loading.prepare_listings yad2_cars_10_models.json yad2_cars.json` → 35 listings saved, report of what is missing
+- 2026-12-17 17:33 · task 3 GREEN (partial) · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 123 passed, lint clean
+- 2026-12-17 18:02 · task 3 RED · `pytest tests/data_loading/test_prepare_listings.py -q` → 2 failed: more than 5 per model dropped, monthly price kept (expected)
+- 2026-12-17 18:03 · task 3 RED · `pytest tests/data_loading/test_download_images.py -q` → collection error, `download_images` missing (expected)
+- 2026-12-17 18:04 · task 3 · `python -m src.data_loading.prepare_listings` on the three collected files → 69 listings, 403 images
+- 2026-12-17 18:04 · task 3 GREEN (partial) · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 126 passed, lint clean
+- 2026-12-17 18:16 · task 3 · `python -m src.data_loading.prepare_listings` on the 35 earlier listings and the 27 new → 61 listings, 380 images (Gal and Omer chose these 61)
+- 2026-12-17 18:24 · task 3 · `python -m src.data_loading.download_images` → 380 images, 64 MB, all JPEG, in `data/unblurred_images/` (ignored by git)
+- 2026-12-17 · task 3 · manual: Gal and Omer deleted 5 unrelated images and tagged damage in red. 76 listings, 448 images, 17 listings with visible damage; list and folder match
+- 2026-12-17 · task 3 GREEN (partial) · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 126 passed, lint clean
