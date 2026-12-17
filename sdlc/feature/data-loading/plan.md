@@ -28,7 +28,12 @@ Spec: [spec.md](spec.md)
 - השם הנקי של הדגם מגיע מהמילון, ולא מ-`models.json`. הטעינה מחברת ביניהם.
   כך מאגר הדגמים נבנה מחדש מ-`data.gov.il` בלי לגעת במילון שבדקנו ביד.
   גם ל-`data/sample/` נוסיף מילון קטן, כדי שהבדיקות של הקוד ימשיכו לרוץ על נתוני הדוגמה.
-- השדה `trim` של דגם מקבל את השם של הגרסה הנפוצה ביותר, שממנה נלקחו הנתונים הטכניים.
+- מספר הרכבים על הכביש מגיע ממאגר שלישי ב-`data.gov.il`, "כמויות כלי רכב לפי תוצר, דגם ושנת יצור".
+  שלושת המאגרים מתחברים לפי קוד יצרן, קוד דגם ושנה.
+- במאגר הממשלתי לאותו דגם יש כמה שמות מסחריים, כמו `COROLLA` ו-`COROLLA HSD SDN`.
+  גל ועומר החליטו לאחד אותם בטבלה בקוד, `MODEL_NAME_MERGES`, כי קונה חושב על "קורולה 2019".
+  החיסרון: הנתונים הטכניים לקוחים מהגרסה הנפוצה ביותר, אז קורולה משנה שרוב הגרסאות שלה היברידיות מסומנת כהיברידית.
+- השדה `trim` של דגם מקבל את רמת הגימור של הגרסה הנפוצה ביותר, שממנה נלקחו הנתונים הטכניים.
 - אחוז ירידת הערך הוא קבוע אחד בקוד, `0.88`, עם הסבר.
 - הספרייה `anthropic` נכנסת ל-`requirements-dev.txt`, כי רק הסקריפט של המילון צריך אותה.
   הספרייה של מודל הלוחיות נכנסת לקובץ נפרד, `requirements-blur.txt`, כי רק סקריפט הטשטוש צריך אותה.
@@ -142,9 +147,15 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-16
 - [x] /sdlc:plan: 5 tasks
-- [ ] /sdlc:build
+- [x] /sdlc:build: task 1
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
 
 ## Test evidence
+
+- 2026-12-17 16:42 · task 1 RED · `pytest tests/data_loading/test_build_models.py -q` → collection error, `No module named 'src.data_loading.build_models'` (expected)
+- 2026-12-17 16:43 · task 1 GREEN · `pytest tests/data_loading/test_build_models.py -q` → 18 passed
+- 2026-12-17 16:44 · task 1 RED · `pytest tests/data_loading/test_real_data.py -q` → 2 failed, `data/real/models.json` missing (expected)
+- 2026-12-17 16:44 · task 1 · `python -m src.data_loading.build_models` → 293 records of 30 models saved to `data/real/models.json`
+- 2026-12-17 16:46 · task 1 GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 106 passed, lint clean
