@@ -13,8 +13,6 @@ Spec: [spec.md](spec.md)
 | `src/data_loading/build_models.py` | מוריד מ-`data.gov.il` ובונה את מאגר הדגמים | פעם אחת, במחשב של מפתח |
 | `src/data_loading/build_spellings.py` | מבקש מ-`Claude` את הכתיבים של כל דגם ויצרן | פעם אחת, במחשב של מפתח |
 | `src/data_loading/prepare_listings.py` | מנקה את המודעות שגל ועומר אספו, ואומר מה עוד חסר | בכל פעם שמוסיפים מודעות |
-| `src/data_loading/download_images.py` | מוריד את התמונות של המודעות לתיקייה אחת, כדי לחפש נזק ולטשטש | אחרי שמוסיפים מודעות |
-| `src/data_loading/blur_plates.py` | מטשטש מספרי רישוי בתמונות של המודעות | פעם אחת, במחשב של מפתח |
 | `src/data_loading/loader.py` | טוען תיקיית נתונים, מוחק טלפונים ומחבר שמות נקיים | בכל פעם שהאפליקציה עולה |
 
 התוצרים נשמרים בתיקייה `data/real/`:
@@ -39,18 +37,19 @@ Spec: [spec.md](spec.md)
 - השדה `trim` של דגם מקבל את רמת הגימור של הגרסה הנפוצה ביותר, שממנה נלקחו הנתונים הטכניים.
 - אחוז ירידת הערך הוא קבוע אחד בקוד, `0.88`, עם הסבר.
 - הספרייה `anthropic` נכנסת ל-`requirements-dev.txt`, כי רק הסקריפט של המילון צריך אותה.
-  הספרייה של מודל הלוחיות נכנסת לקובץ נפרד, `requirements-blur.txt`, כי רק סקריפט הטשטוש צריך אותה.
 - גל ועומר אוספים את המודעות בעצמם, לקבצים, במקום לשלוח קישורים אחד אחד.
   `prepare_listings.py` מוחק כפילויות, מנקה את שם הדגם, מרוקן "כל הארץ", ומוריד מודעה עם תשלום חודשי במקום מחיר.
   כל שאר המודעות נשארות, גם יותר מ-5 לדגם. גל ועומר החליטו.
 - אחרי שגל ועומר עברו על התמונות, `collected_listings.json` הוא המקור: הוא שומר את סימוני הנזק,
   ובלי התמונות שהם מחקו. מודעות חדשות מצרפים בהרצה של `prepare_listings.py` על הקובץ הזה ועל הקובץ החדש.
-- התמונות יורדות לפני הטשטוש לתיקייה `data/unblurred_images/`, שלא נכנסת ל-`git`.
-  היא שטוחה, ושם כל קובץ אומר דגם, שנה ומודעה, כדי שגל ועומר יעברו עליה מהר ויחפשו נזק.
 - הטבלה `YAD2_MODEL_NAMES` ב-`prepare_listings.py` זמנית. במשימה 2 המילון מחליף אותה, והיא נמחקת.
 - טלפון בטקסט של מוכר נמחק פעמיים, באותה פונקציה: כשמחלצים את המודעה, לפני שהיא נשמרת בריפו,
   ושוב בטעינה. כך טלפון לא מגיע לריפו הציבורי, גם אם פספסנו אותו בחילוץ.
-- התמונות מוקטנות בסקריפט הטשטוש, כדי שהריפו לא יגדל יותר מדי.
+- התמונות והטשטוש נעשו פעם אחת, במחשב של עומר, ורק התמונות המטושטשות נשמרות בריפו.
+  התמונות ירדו לתיקייה זמנית שלא נכנסת ל-`git`, וגל ועומר סימנו בה נזק.
+  הטשטוש: מודל מוכן לזיהוי לוחיות בפורמט `ONNX`, שגל ועומר בחרו כי הוא קל. הוא חיפש גם ברבעים של התמונה,
+  כדי למצוא לוחיות קטנות ברקע, וטשטש גם את המסגרת, שעליה לפעמים טלפון של סוכנות. התמונות הוקטנו, כדי שהריפו לא יגדל.
+  אחרי המעבר הידני, הכלים, התמונות הלא מטושטשות והמודל נמחקים. גל ועומר החליטו, כי הפרויקט לימודי ואין צורך לטשטש שוב.
 
 ### הבדיקות
 - הבדיקות של הקוד רצות על נתוני הדוגמה, כמו היום.
@@ -102,12 +101,12 @@ Spec: [spec.md](spec.md)
   - לפחות 5 מודעות לכל אחד מ-10 הדגמים הנפוצים, ולפחות 3 שנים שונות לכל דגם. בלי כפילויות.
     כל מודעה שייכת לרשומה במאגר. לפחות 5 מראות נזק בחוץ של הרכב.
   - אין שם או טלפון של מוכר. טלפון בטקסט נמחק בחילוץ ושוב בטעינה.
-  - בכל התמונות מספר הרישוי מטושטש: קודם בסקריפט, ואחר כך במעבר ידני של גל ועומר.
+  - בכל התמונות מספר הרישוי מטושטש: קודם במודל, ואחר כך במעבר ידני של גל ועומר.
 - Test that proves it: בדיקת יחידה למחיקת טלפונים, בכמה צורות כתיבה.
   בדיקה שטוענת את `data/real/` ובודקת את המספרים, השנים והקשר לדגמים.
   הנזק, השמות והלוחיות נבדקים ידנית, והתוצאה נרשמת ב-Test evidence.
-- Files: `src/data_loading/loader.py`, `src/data_loading/prepare_listings.py`, `src/data_loading/download_images.py`,
-  `src/data_loading/blur_plates.py`, `requirements-blur.txt`, `.gitignore`, `data/real/collected_listings.json`, `data/real/listings.json`, `data/real/images/`,
+- Files: `src/data_loading/loader.py`, `src/data_loading/prepare_listings.py`,
+  `data/real/collected_listings.json`, `data/real/listings.json`, `data/real/images/`,
   `tests/data_loading/`
 - Depends on: 1
 
@@ -183,4 +182,8 @@ Spec: [spec.md](spec.md)
 - 2026-12-17 18:24 · task 3 · `python -m src.data_loading.download_images` → 380 images, 64 MB, all JPEG, in `data/unblurred_images/` (ignored by git)
 - 2026-12-17 · task 3 · manual: Gal and Omer deleted 5 unrelated images and tagged damage in red. 76 listings, 448 images, 17 listings with visible damage; list and folder match
 - 2026-12-17 · task 3 GREEN (partial) · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 126 passed, lint clean
+- 2026-12-17 19:22 · task 3 RED · `pytest tests/data_loading/test_blur_plates.py -q` → collection error, `blur_plates` missing (expected)
+- 2026-12-17 19:23 · task 3 RED · `pytest tests/data_loading/test_blur_plates.py -q` → `tiles` missing (expected)
+- 2026-12-17 19:24 · task 3 · `python -m src.data_loading.blur_plates` → 448 images blurred to `data/real/images/`, 50 MB, no plate found in 158
+- 2026-12-17 19:24 · task 3 GREEN (partial) · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 132 passed, lint clean
 - 2026-12-17 · task 3 · manual (criterion 7): read all 76 texts. Two private first names replaced with `[הוסר]` (`yad2-q8nfm3yq`, `yad2-sl20dyq9`). Business and street names kept
