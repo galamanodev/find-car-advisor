@@ -183,3 +183,4 @@ Spec: [spec.md](spec.md)
 - 2026-12-17 18:24 · task 3 · `python -m src.data_loading.download_images` → 380 images, 64 MB, all JPEG, in `data/unblurred_images/` (ignored by git)
 - 2026-12-17 · task 3 · manual: Gal and Omer deleted 5 unrelated images and tagged damage in red. 76 listings, 448 images, 17 listings with visible damage; list and folder match
 - 2026-12-17 · task 3 GREEN (partial) · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 126 passed, lint clean
+- 2026-12-17 · task 3 · manual (criterion 7): read all 76 texts. Two private first names replaced with `[הוסר]` (`yad2-q8nfm3yq`, `yad2-sl20dyq9`). Business and street names kept
