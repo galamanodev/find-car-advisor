@@ -3,7 +3,7 @@ from collections import Counter
 
 import pytest
 
-from src.data_loading.loader import SAMPLE_DATA_DIR, load_data
+from src.data_loading.loader import SAMPLE_DATA_DIR, load_data, remove_phones
 
 
 def test_sample_data_has_three_models_with_an_estimated_price():
@@ -45,3 +45,29 @@ def test_listing_of_an_unknown_model_is_rejected(tmp_path):
 
     with pytest.raises(ValueError, match="no-such-model"):
         load_data(tmp_path)
+
+
+@pytest.mark.parametrize(
+    "phone",
+    ["050-1234567", "0501234567", "052 123 4567", "+972-52-1234567", "03-1234567", "054-123-4567"],
+)
+def test_phone_in_seller_text_is_removed(phone):
+    assert remove_phones(f"להתקשר {phone} בערב") == "להתקשר [הוסר] בערב"
+
+
+def test_numbers_that_are_not_phones_stay():
+    text = "150,000 ק״מ, מחיר 45,900, קוד פניה: TRL76765902"
+
+    assert remove_phones(text) == text
+
+
+def test_phone_in_seller_text_is_removed_when_the_data_is_loaded(tmp_path):
+    listings = json.loads((SAMPLE_DATA_DIR / "listings.json").read_text(encoding="utf-8"))
+    listings[0]["text"] = "מחיר סופי 050-1234567"
+    (tmp_path / "listings.json").write_text(json.dumps(listings), encoding="utf-8")
+    models = (SAMPLE_DATA_DIR / "models.json").read_text(encoding="utf-8")
+    (tmp_path / "models.json").write_text(models, encoding="utf-8")
+
+    data = load_data(tmp_path)
+
+    assert data.listings[0].text == "מחיר סופי [הוסר]"

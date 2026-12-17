@@ -1,14 +1,20 @@
 """בודק את הנתונים האמיתיים שנשמרו בריפו, בתיקייה data/real. בלי אינטרנט."""
 
 import json
+from collections import defaultdict
 
 from src.data_loading.build_models import REAL_DATA_DIR, YEARS
+from src.data_loading.loader import PHONE, load_data
 from src.entities import CarModel
 
 
 def _real_models() -> list[CarModel]:
     rows = json.loads((REAL_DATA_DIR / "models.json").read_text(encoding="utf-8"))
     return [CarModel(**row) for row in rows]
+
+
+def _real_listing_rows() -> list[dict]:
+    return json.loads((REAL_DATA_DIR / "listings.json").read_text(encoding="utf-8"))
 
 
 def test_real_models_have_30_models():
@@ -24,3 +30,41 @@ def test_real_models_have_one_record_for_each_model_and_year():
     assert len({(model.manufacturer, model.name, model.year) for model in models}) == len(models)
     assert all(model.year in YEARS for model in models)
     assert all(model.estimated_price > 0 for model in models)
+
+
+def test_real_data_loads_and_every_listing_belongs_to_a_model_record():
+    # load_data נכשלת אם מודעה שייכת לדגם שלא קיים במאגר.
+    data = load_data(REAL_DATA_DIR)
+
+    assert len(data.listings) >= 50
+    assert all(listing.images for listing in data.listings)
+    assert all(image.is_file() for listing in data.listings for image in listing.images)
+
+
+def test_each_of_the_10_most_common_models_has_5_listings_from_3_years():
+    data = load_data(REAL_DATA_DIR)
+    # מאגר הדגמים מסודר מהדגם הנפוץ ביותר.
+    top_10 = list(dict.fromkeys((model.manufacturer, model.name) for model in data.models))[:10]
+    model_of = {model.id: (model.manufacturer, model.name) for model in data.models}
+    years = defaultdict(list)
+    for listing in data.listings:
+        years[model_of[listing.model_id]].append(listing.year)
+
+    for model in top_10:
+        assert len(years[model]) >= 5, model
+        assert len(set(years[model])) >= 3, model
+
+
+def test_no_listing_appears_twice():
+    rows = _real_listing_rows()
+
+    assert len({row["id"] for row in rows}) == len(rows)
+    assert len({row["url"] for row in rows}) == len(rows)
+
+
+def test_at_least_5_real_listings_show_damage():
+    assert sum(row["shows_damage"] for row in _real_listing_rows()) >= 5
+
+
+def test_no_phone_in_real_listing_texts():
+    assert [row["id"] for row in _real_listing_rows() if PHONE.search(row["text"])] == []

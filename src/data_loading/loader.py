@@ -29,6 +29,7 @@ def load_data(data_dir: Path) -> CarData:
         if listing.model_id not in model_ids:
             raise ValueError(f"המודעה {listing.id} שייכת לדגם שלא קיים: {listing.model_id}")
         listing.images = [data_dir / image for image in listing.images]
+        listing.text = remove_phones(listing.text)
     return data
 
 

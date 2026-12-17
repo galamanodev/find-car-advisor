@@ -12,14 +12,13 @@ Spec: [spec.md](spec.md)
 |---|---|---|
 | `src/data_loading/build_models.py` | מוריד מ-`data.gov.il` ובונה את מאגר הדגמים | פעם אחת, במחשב של מפתח |
 | `src/data_loading/build_spellings.py` | מבקש מ-`Claude` את הכתיבים של כל דגם ויצרן | פעם אחת, במחשב של מפתח |
-| `src/data_loading/prepare_listings.py` | מנקה את המודעות שגל ועומר אספו, ואומר מה עוד חסר | בכל פעם שמוסיפים מודעות |
 | `src/data_loading/loader.py` | טוען תיקיית נתונים, מוחק טלפונים ומחבר שמות נקיים | בכל פעם שהאפליקציה עולה |
 
 התוצרים נשמרים בתיקייה `data/real/`:
 - `models.json`: מאגר הדגמים, בשמות של `data.gov.il`.
 - `spellings.json`: המילון. לכל דגם ולכל יצרן, שם נקי וכל הכתיבים.
-- `collected_listings.json`: המודעות שאספנו אחרי ניקוי, עם הקישורים לתמונות ביד 2.
-- `listings.json` ותיקייה `images/`: המודעות והתמונות המטושטשות.
+- `listings.json` ותיקייה `images/`: המודעות והתמונות המטושטשות. בכל מודעה יש גם את הקישור המקורי ואת סימון הנזק,
+  לבדיקה של מסווג הנזק בפיצ'ר 7. האפליקציה מתעלמת מהשדות האלה.
 
 ### איך זה עובד
 - החישובים בסקריפטים, כמו המחיר, בחירת הגרסה הנפוצה והתרגום לערכים של `schema.json`,
@@ -38,11 +37,8 @@ Spec: [spec.md](spec.md)
 - אחוז ירידת הערך הוא קבוע אחד בקוד, `0.88`, עם הסבר.
 - הספרייה `anthropic` נכנסת ל-`requirements-dev.txt`, כי רק הסקריפט של המילון צריך אותה.
 - גל ועומר אוספים את המודעות בעצמם, לקבצים, במקום לשלוח קישורים אחד אחד.
-  `prepare_listings.py` מוחק כפילויות, מנקה את שם הדגם, מרוקן "כל הארץ", ומוריד מודעה עם תשלום חודשי במקום מחיר.
-  כל שאר המודעות נשארות, גם יותר מ-5 לדגם. גל ועומר החליטו.
-- אחרי שגל ועומר עברו על התמונות, `collected_listings.json` הוא המקור: הוא שומר את סימוני הנזק,
-  ובלי התמונות שהם מחקו. מודעות חדשות מצרפים בהרצה של `prepare_listings.py` על הקובץ הזה ועל הקובץ החדש.
-- הטבלה `YAD2_MODEL_NAMES` ב-`prepare_listings.py` זמנית. במשימה 2 המילון מחליף אותה, והיא נמחקת.
+  סקריפט חד פעמי מחק כפילויות, ניקה את שם הדגם, רוקן "כל הארץ", והוריד מודעה עם תשלום חודשי במקום מחיר.
+  כל שאר המודעות נשארו, גם יותר מ-5 לדגם. גל ועומר החליטו. האיסוף נגמר, והסקריפט נמחק.
 - טלפון בטקסט של מוכר נמחק פעמיים, באותה פונקציה: כשמחלצים את המודעה, לפני שהיא נשמרת בריפו,
   ושוב בטעינה. כך טלפון לא מגיע לריפו הציבורי, גם אם פספסנו אותו בחילוץ.
 - התמונות והטשטוש נעשו פעם אחת, במחשב של עומר, ורק התמונות המטושטשות נשמרות בריפו.
@@ -86,7 +82,6 @@ Spec: [spec.md](spec.md)
   - אין כתיב ששייך לשני דגמים.
   - בכל טקסט ב-`experiments/midterm-llm/data/raw_real/` שמזכיר דגם מהמאגר, מופיע אחד הכתיבים שלו.
   - הטעינה נותנת לכל דגם את השם הנקי שלו מהמילון.
-  - `prepare_listings.py` מוצא את הדגם של מודעה לפי המילון, והטבלה הזמנית `YAD2_MODEL_NAMES` נמחקת.
 - Test that proves it: בדיקות יחידה לסקריפט, עם תחליף ל-`Claude`, ובדיקה שכתיב כפול נכשל.
   בדיקות על `spellings.json` השמור: השדות, אין כפילויות, והטקסטים של הניסוי.
 - Files: `src/data_loading/build_spellings.py`, `src/data_loading/loader.py`, `data/real/spellings.json`,
@@ -105,8 +100,7 @@ Spec: [spec.md](spec.md)
 - Test that proves it: בדיקת יחידה למחיקת טלפונים, בכמה צורות כתיבה.
   בדיקה שטוענת את `data/real/` ובודקת את המספרים, השנים והקשר לדגמים.
   הנזק, השמות והלוחיות נבדקים ידנית, והתוצאה נרשמת ב-Test evidence.
-- Files: `src/data_loading/loader.py`, `src/data_loading/prepare_listings.py`,
-  `data/real/collected_listings.json`, `data/real/listings.json`, `data/real/images/`,
+- Files: `src/data_loading/loader.py`, `data/real/listings.json`, `data/real/images/`,
   `tests/data_loading/`
 - Depends on: 1
 
@@ -159,7 +153,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-16
 - [x] /sdlc:plan: 5 tasks
-- [x] /sdlc:build: task 1
+- [x] /sdlc:build: tasks 1, 3
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -187,3 +181,6 @@ Spec: [spec.md](spec.md)
 - 2026-12-17 19:24 · task 3 · `python -m src.data_loading.blur_plates` → 448 images blurred to `data/real/images/`, 50 MB, no plate found in 158
 - 2026-12-17 19:24 · task 3 GREEN (partial) · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 132 passed, lint clean
 - 2026-12-17 · task 3 · manual (criterion 7): read all 76 texts. Two private first names replaced with `[הוסר]` (`yad2-q8nfm3yq`, `yad2-sl20dyq9`). Business and street names kept
+- 2026-12-17 · task 3 · manual: Gal and Omer reviewed all 448 blurred images, no fixes needed
+- 2026-12-17 19:33 · task 3 RED · `pytest tests/data_loading -q` → 6 failed: `listings.json` missing, phone kept on load (expected)
+- 2026-12-17 19:33 · task 3 GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 119 passed, lint clean
