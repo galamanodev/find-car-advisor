@@ -4,6 +4,7 @@
 """
 
 import json
+import threading
 from pathlib import Path
 from typing import Protocol
 
@@ -62,8 +63,15 @@ def grad_cam(model: nn.Module, image: torch.Tensor) -> np.ndarray:
 
 
 class TorchDamageClassifier:
+    """כל הקונים משתמשים באותו מודל, כל אחד בתהליכון משלו.
+
+    המנעול מבטיח שרק ניתוח אחד משתמש במודל בכל רגע: מפת החום מחברת למודל "וו",
+    וסיווג של קונה אחר באותו רגע היה נתקל בו וקורס.
+    """
+
     def __init__(self, model: nn.Module, config: dict):
         self.model = model.eval()
+        self._lock = threading.Lock()
         self.threshold = float(config["threshold"])
         size = config["image_size"]
         # כמו במחברת: מגדילים ל-256 עבור 224, וחותכים את המרכז.
@@ -76,13 +84,14 @@ class TorchDamageClassifier:
 
     def damage_probability(self, image: Path) -> float:
         tensor = self._to_tensor(self._crop(_read(image)))
-        with torch.no_grad():
+        with self._lock, torch.no_grad():
             return torch.sigmoid(self.model(tensor.unsqueeze(0))).item()
 
     def save_heatmap(self, image: Path, target: Path) -> None:
         """שומר את התמונה, כמו שהמודל ראה אותה, עם מפת החום באדום מעליה."""
         cropped = self._crop(_read(image))
-        cam = grad_cam(self.model, self._to_tensor(cropped))
+        with self._lock:
+            cam = grad_cam(self.model, self._to_tensor(cropped))
         heat = Image.fromarray(np.uint8(cam * 255)).resize(cropped.size, Image.Resampling.BILINEAR)
         alpha = np.asarray(heat, dtype=np.float32)[..., None] / 255 * 0.6
         red = np.array([255, 0, 0], dtype=np.float32)

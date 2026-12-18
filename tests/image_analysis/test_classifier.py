@@ -152,3 +152,51 @@ def test_load_classifier_builds_the_model_from_the_hub_files(monkeypatch, tmp_pa
     ]
     assert loaded.threshold == 0.3
     assert 0 <= loaded.damage_probability(car_jpg) <= 1
+
+
+class PausingReLU(nn.ReLU):
+    """עוצרת באמצע מפת החום, כדי שקונה אחר יסווג תמונה בדיוק באותו רגע."""
+
+    def __init__(self):
+        super().__init__()
+        import threading
+
+        self.paused = threading.Event()
+        self.resume = threading.Event()
+
+    def forward(self, x):
+        if torch.is_grad_enabled() and not self.paused.is_set():
+            self.paused.set()
+            self.resume.wait(timeout=5)
+        return super().forward(x)
+
+
+def test_two_buyers_at_the_same_time_do_not_break_each_other(car_jpg, tmp_path):
+    import threading
+
+    torch.manual_seed(0)
+    model = TinyNet()
+    model.features[-1] = PausingReLU()
+    classifier = TorchDamageClassifier(model, CONFIG)
+    errors = []
+
+    def run(action):
+        try:
+            action()
+        except Exception as error:  # noqa: BLE001 - הבדיקה אוספת כל שגיאה
+            errors.append(error)
+
+    heatmap = threading.Thread(
+        target=run, args=(lambda: classifier.save_heatmap(car_jpg, tmp_path / "h.png"),)
+    )
+    heatmap.start()
+    assert model.features[-1].paused.wait(timeout=5)
+    other = threading.Thread(target=run, args=(lambda: classifier.damage_probability(car_jpg),))
+    other.start()
+    other.join(timeout=0.3)
+    model.features[-1].resume.set()
+    heatmap.join(timeout=5)
+    other.join(timeout=5)
+
+    assert errors == []
+    assert (tmp_path / "h.png").exists()

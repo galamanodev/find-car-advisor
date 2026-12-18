@@ -155,3 +155,5 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 21:40 · /sdlc:test GREEN · `_hf_token` מוריד מירכאות. בדיקות חדשות: קריאה מ-`.env`, מפתח עם מירכאות, אין מפתח; `JPG` פגום וחתוך; `PNG` שקוף ובשחור-לבן; `load_classifier` מקבצים מדומים; מפת חום שכבר קיימת לא נוצרת שוב; האזהרה ממש לפני הציון; קובץ החלוקה השמור (בלי חפיפה, 70/15/15 לכל תווית)
 - 2026-12-18 21:42 · /sdlc:test · `pytest -q` → 120 passed. `pytest experiments/damage-classifier/tests -q` → 19 passed. `ruff check .` ו-`ruff format --check .` → clean
 - /sdlc:test · נשאר להחלטה ב-`/sdlc:review`: `load_app_classifier` שומר כישלון טעינה (`None`) עד הפעלה מחדש. ומפת חום שמורה לא מתעדכנת אם המודל מתחלף, כי השם שלה נקבע רק לפי הנתיב של התמונה
+- 2026-12-18 21:55 · review 1 RED · `pytest -q -k two_buyers` → failed: `RuntimeError: cannot register a hook on a tensor that doesn't require gradient` (expected: הסיווג של קונה שני נתקל בוו של מפת החום)
+- 2026-12-18 21:57 · review 1 GREEN · מנעול ב-`TorchDamageClassifier`. `pytest -q` → 121 passed, `ruff` clean
