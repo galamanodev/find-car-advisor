@@ -137,3 +137,4 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 18:55 · task 2 GREEN · `pytest -q tests/image_analysis` → 19 passed
 - 2026-12-18 19:02 · task 2 · `pytest -q`, `ruff check .` ו-`ruff format --check src tests` → 102 passed, lint clean, format clean
 - task 2 · שינוי מהתוכנית: החיבור של המסווג לאפליקציה (`load_app_classifier` ב-`src/ui/startup.py`) נעשה כבר כאן ולא במשימה 3, כי בלי זה `listings.py` לא היה עובד עם החתימה החדשה. בבדיקות המסכים הוא מוחלף בתחליף ב-`tests/conftest.py`
+- 2026-12-18 19:06 · task 2 · `torch`, `torchvision` ו-`huggingface_hub` נוספו ל-`requirements.txt` כבר עכשיו (בתוכנית: משימה 4), כי הבדיקות של המסווג צריכות אותן בגיטהאב. `pip install --dry-run -r requirements-dev.txt` → נפתר בלי שגיאות
