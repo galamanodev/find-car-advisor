@@ -1,26 +1,119 @@
+"""ניתוח התמונות של מודעה, עם מסווג מדומה. המודל האמיתי לא נטען בבדיקות."""
+
 from pathlib import Path
 
+import pytest
+
 from src.image_analysis.analysis import analyze_images
-
-IMAGES = [Path("first.svg"), Path("second.svg"), Path("third.svg")]
-
-
-def test_first_image_is_damaged_and_the_rest_are_clean():
-    analysis = analyze_images(IMAGES)
-
-    assert [result.image for result in analysis.images] == IMAGES
-    assert [result.label for result in analysis.images] == ["damaged", "clean", "clean"]
+from src.image_analysis.classifier import UnreadableImageError
 
 
-def test_listing_without_images_has_no_damage():
-    analysis = analyze_images([])
+class FakeClassifier:
+    """מחזיר הסתברות קבועה לכל קובץ, לפי השם שלו. קובץ שלא ברשימה נחשב לא קריא."""
+
+    threshold = 0.5
+
+    def __init__(self, probabilities: dict[str, float]):
+        self.probabilities = probabilities
+
+    def damage_probability(self, image: Path) -> float:
+        if image.name not in self.probabilities:
+            raise UnreadableImageError(image)
+        return self.probabilities[image.name]
+
+    def save_heatmap(self, image: Path, target: Path) -> None:
+        target.write_bytes(b"heatmap of " + image.name.encode())
+
+
+@pytest.fixture
+def heatmap_dir(tmp_path):
+    return tmp_path / "heatmaps"
+
+
+def test_every_readable_image_gets_a_label_and_a_probability(heatmap_dir):
+    classifier = FakeClassifier({"dent.jpg": 0.9, "clean.jpg": 0.1})
+    images = [Path("dent.jpg"), Path("clean.jpg")]
+
+    analysis = analyze_images(images, classifier, heatmap_dir)
+
+    assert [result.image for result in analysis.images] == images
+    assert [result.label for result in analysis.images] == ["damaged", "clean"]
+    assert [result.damage_probability for result in analysis.images] == [0.9, 0.1]
+    assert all(result.relevant for result in analysis.images)
+
+
+def test_probability_equal_to_the_threshold_is_damaged(heatmap_dir):
+    classifier = FakeClassifier({"edge.jpg": 0.5})
+
+    analysis = analyze_images([Path("edge.jpg")], classifier, heatmap_dir)
+
+    assert analysis.images[0].label == "damaged"
+
+
+def test_only_damaged_images_get_a_heatmap(heatmap_dir):
+    classifier = FakeClassifier({"dent.jpg": 0.9, "clean.jpg": 0.1})
+
+    analysis = analyze_images([Path("dent.jpg"), Path("clean.jpg")], classifier, heatmap_dir)
+
+    damaged, clean = analysis.images
+    assert damaged.heatmap is not None
+    assert damaged.heatmap.read_bytes() == b"heatmap of dent.jpg"
+    assert clean.heatmap is None
+
+
+def test_unreadable_image_is_skipped_and_the_rest_are_analyzed(heatmap_dir):
+    classifier = FakeClassifier({"dent.jpg": 0.9})
+
+    analysis = analyze_images([Path("broken.svg"), Path("dent.jpg")], classifier, heatmap_dir)
+
+    broken, dent = analysis.images
+    assert (broken.relevant, broken.label, broken.damage_probability) == (False, None, None)
+    assert dent.label == "damaged"
+    assert analysis.unreadable_images == 1
+    assert not analysis.nothing_analyzed
+
+
+def test_without_a_classifier_no_image_is_analyzed(heatmap_dir):
+    analysis = analyze_images([Path("dent.jpg"), Path("clean.jpg")], None, heatmap_dir)
+
+    assert all(result.label is None for result in analysis.images)
+    assert analysis.classifier_failed
+    assert analysis.nothing_analyzed
+    assert analysis.condition.damaged_images == 0
+
+
+def test_when_no_image_can_be_read_nothing_is_analyzed(heatmap_dir):
+    analysis = analyze_images([Path("a.svg"), Path("b.svg")], FakeClassifier({}), heatmap_dir)
+
+    assert not analysis.classifier_failed
+    assert analysis.unreadable_images == 2
+    assert analysis.nothing_analyzed
+
+
+def test_listing_without_images_has_nothing_analyzed(heatmap_dir):
+    analysis = analyze_images([], FakeClassifier({}), heatmap_dir)
 
     assert analysis.images == []
-    assert analysis.condition.damaged_images == 0
+    assert analysis.nothing_analyzed
     assert analysis.condition.damage == 0
+    assert analysis.condition.damaged_images == 0
 
 
-def test_condition_counts_the_damaged_images():
-    analysis = analyze_images(IMAGES)
+def test_condition_counts_damaged_images_and_takes_the_most_damaged(heatmap_dir):
+    classifier = FakeClassifier({"a.jpg": 0.7, "b.jpg": 0.95, "c.jpg": 0.2})
 
-    assert analysis.condition.damaged_images == 1
+    analysis = analyze_images(
+        [Path(n) for n in ["a.jpg", "b.jpg", "c.jpg"]], classifier, heatmap_dir
+    )
+
+    assert analysis.condition.damaged_images == 2
+    assert analysis.condition.damage == 0.95
+
+
+def test_clean_listing_has_no_damaged_images(heatmap_dir):
+    classifier = FakeClassifier({"a.jpg": 0.1, "b.jpg": 0.3})
+
+    analysis = analyze_images([Path("a.jpg"), Path("b.jpg")], classifier, heatmap_dir)
+
+    assert analysis.condition.damaged_images == 0
+    assert analysis.condition.damage == 0.3

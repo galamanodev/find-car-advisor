@@ -1,5 +1,7 @@
-"""מה שקורה פעם אחת, כשהאפליקציה עולה: טעינת הנתונים והבנייה מראש."""
+"""מה שקורה פעם אחת, כשהאפליקציה עולה: טעינת הנתונים, הבנייה מראש ומסווג הנזק."""
 
+import logging
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -7,9 +9,14 @@ import streamlit as st
 
 from src.data_loading.loader import SAMPLE_DATA_DIR, load_data
 from src.entities import CarModel, Listing, ListingProfile, ModelProfile
+from src.image_analysis.classifier import DamageClassifier, load_classifier
 from src.prebuild.builder import load_build, save_build
 
-BUILD_DIR = Path(__file__).parents[2] / "build"
+PROJECT_DIR = Path(__file__).parents[2]
+BUILD_DIR = PROJECT_DIR / "build"
+HEATMAP_DIR = BUILD_DIR / "heatmaps"
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -37,3 +44,26 @@ def load_app_data() -> AppData:
         model_index=build.model_index,
         listing_index=build.listing_index,
     )
+
+
+@st.cache_resource(show_spinner=False)
+def load_app_classifier() -> DamageClassifier | None:
+    """מסווג הנזק, או None אם הוא לא נטען. האפליקציה ממשיכה לעבוד, והמסך מזהיר את הקונה."""
+    try:
+        return load_classifier(_hf_token())
+    except Exception:
+        logger.exception("מסווג הנזק לא נטען")
+        return None
+
+
+def _hf_token() -> str | None:
+    """המפתח של Hugging Face. בשירות האירוח הוא מגיע מהסודות, ובמחשב מהקובץ .env."""
+    if os.environ.get("HF_TOKEN"):
+        return os.environ["HF_TOKEN"]
+    env_file = PROJECT_DIR / ".env"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() == "HF_TOKEN" and value.strip():
+                return value.strip()
+    return None

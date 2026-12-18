@@ -95,8 +95,8 @@ def test_recommendation_shows_the_images_of_the_listing_with_their_labels(app):
 
 
 def test_irrelevant_image_is_not_shown_and_not_counted(app, monkeypatch):
-    def analyze_with_irrelevant_last_image(images):
-        analysis = analyze_images(images)
+    def analyze_with_irrelevant_last_image(images, *args):
+        analysis = analyze_images(images, *args)
         analysis.images[-1] = ImageResult(image=images[-1], relevant=False)
         return analysis
 
@@ -108,7 +108,9 @@ def test_irrelevant_image_is_not_shown_and_not_counted(app, monkeypatch):
 
 
 def test_listing_without_images_still_gets_a_recommendation(app, monkeypatch):
-    monkeypatch.setattr("src.ui.listings.analyze_images", lambda images: analyze_images([]))
+    monkeypatch.setattr(
+        "src.ui.listings.analyze_images", lambda images, *args: analyze_images([], *args)
+    )
     click(app, "analyze_corolla-1")
 
     assert len(app.image) == 0

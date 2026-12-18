@@ -113,7 +113,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-18 after 6 questions
 - [x] /sdlc:plan: 4 tasks
-- [x] /sdlc:build: task 1 done
+- [x] /sdlc:build: tasks 1-2 done
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -131,3 +131,9 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 18:15 · task 1 · המודל, שם הרשת והסף נשמרו ב-`galamano/find-car-advisor-damage`, מאגר פרטי
 - 2026-12-18 18:28 · task 1 · `pytest -q`, `pytest experiments/damage-classifier/tests -q` ואז `ruff check .` → 86 passed, 18 passed, lint clean
 - task 1 · אופציונלי, לא נעשה: מבחן על המאגר של `Kaggle`
+- 2026-12-18 18:40 · task 2 · התקנה ב-`.venv`: `torch 2.16.0+cpu`, `torchvision 0.29.2+cpu`, `huggingface_hub 2.8.0`
+- 2026-12-18 18:45 · task 2 · מדידת זיכרון במחשב: `streamlit` ו-`torch` אחרי `import` → 305MB. אחרי הורדה וטעינה של המודל האמיתי (16MB) → 345MB. אחרי סיווג של 10 תמונות → 355MB, שיא 358MB. 10 תמונות ב-168ms
+- 2026-12-18 18:50 · task 2 RED · `pytest -q tests/image_analysis` → 2 errors (expected: אין עדיין `classifier.py`)
+- 2026-12-18 18:55 · task 2 GREEN · `pytest -q tests/image_analysis` → 19 passed
+- 2026-12-18 19:02 · task 2 · `pytest -q`, `ruff check .` ו-`ruff format --check src tests` → 102 passed, lint clean, format clean
+- task 2 · שינוי מהתוכנית: החיבור של המסווג לאפליקציה (`load_app_classifier` ב-`src/ui/startup.py`) נעשה כבר כאן ולא במשימה 3, כי בלי זה `listings.py` לא היה עובד עם החתימה החדשה. בבדיקות המסכים הוא מוחלף בתחליף ב-`tests/conftest.py`
