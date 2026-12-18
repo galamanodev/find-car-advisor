@@ -30,6 +30,7 @@ def show_listings(journey: Journey) -> None:
 
 def _analyze_listing(journey: Journey, listing: Listing) -> ListingResult:
     listing_profile = load_app_data().listing_profiles[listing.id]
-    analysis = analyze_images(listing.images, load_app_classifier(), HEATMAP_DIR)
+    with st.spinner("מנתח את התמונות..."):
+        analysis = analyze_images(listing.images, load_app_classifier(), HEATMAP_DIR)
     recommendation = recommend(analysis.condition, journey.listing_profile, listing_profile)
     return ListingResult(listing.id, analysis, recommendation)

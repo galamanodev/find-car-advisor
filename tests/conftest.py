@@ -48,5 +48,9 @@ class SampleClassifier:
 @pytest.fixture(autouse=True)
 def sample_classifier(monkeypatch, tmp_path):
     """המסכים משתמשים בתחליף, ולא מורידים את המודל האמיתי. מפות החום נשמרות בתיקייה זמנית."""
+    from src.ui import startup
+
+    monkeypatch.setattr(startup, "load_classifier", lambda token: SampleClassifier())
+    startup.cached_classifier.clear()
     monkeypatch.setattr("src.ui.listings.load_app_classifier", lambda: SampleClassifier())
     monkeypatch.setattr("src.ui.listings.HEATMAP_DIR", tmp_path / "heatmaps")

@@ -159,3 +159,5 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 21:57 · review 1 GREEN · מנעול ב-`TorchDamageClassifier`. `pytest -q` → 121 passed, `ruff` clean
 - 2026-12-18 22:02 · review 2 RED · `pytest -q tests/ui/test_startup.py` → 7 errors (expected: אין עדיין `cached_classifier`, הפונקציה שנשמרת במטמון רק כשהטעינה מצליחה)
 - 2026-12-18 22:04 · review 2 GREEN · `cached_classifier` שמור במטמון וזורק שגיאה, ו-`load_app_classifier` תופס אותה. `test_failed_load_is_tried_again_on_the_next_analysis` עובר. `pytest -q` → 122 passed, `ruff` clean
+- 2026-12-18 22:10 · review 3 RED · `pytest -q tests/ui/test_app.py` → 2 failed (expected: המודל לא נטען כשהאפליקציה נפתחת)
+- 2026-12-18 22:13 · review 3 GREEN · `show_app` טוען את המודל פעם אחת לכל ביקור, עם `st.spinner`. גם הניתוח מציג `st.spinner`. `pytest -q` → 124 passed, `ruff` clean
