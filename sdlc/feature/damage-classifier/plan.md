@@ -169,3 +169,4 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 22:43 · review 8 GREEN · כל שגיאה בתמונה נתפסת ונרשמת ביומן. מפת חום שנכשלה משאירה את התווית. `pytest -q` → 128 passed, `ruff` clean
 - 2026-12-18 22:55 · /sdlc:code-simplify · עברנו על 8 הקבצים שהשתנו ב-`src/` וב-`damage_lib.py`. אין פישוט שמשאיר את ההתנהגות זהה ומקל על הקריאה. הערה לפיצ'ר 8: `ImageResult.relevant` שווה תמיד ל-`skip_reason is None`. כדאי לאחד אותם כשהמסנן יוסיף סיבה משלו, אבל זה משנה את הממשק ואת הבדיקות, ולכן זה לא פישוט
 - 2026-12-18 22:56 · /sdlc:code-simplify · `pytest -q` → 128 passed. `pytest experiments/damage-classifier/tests -q` → 19 passed. `ruff check .` ו-`ruff format --check .` → clean
+- 2026-12-18 23:05 · /sdlc:pr · `pytest -q` → 128 passed. `pytest experiments/damage-classifier/tests -q` → 19 passed. `ruff check .` → All checks passed. `ruff format --check .` → 58 files already formatted
