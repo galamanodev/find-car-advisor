@@ -119,3 +119,9 @@ Spec: [spec.md](spec.md)
 - [ ] /sdlc:code-simplify
 
 ## Test evidence
+
+- 2026-12-18 17:20 · לפני הבנייה, אחרי התקנת `.venv` · `pytest -q` ואז `ruff check .` → 86 passed, lint clean
+- 2026-12-18 17:30 · task 1 RED · `pytest experiments/damage-classifier/tests -q` → 1 error (expected: אין עדיין `damage_lib.py`)
+- 2026-12-18 17:32 · task 1 GREEN · `pytest experiments/damage-classifier/tests -q` → 18 passed
+- 2026-12-18 17:40 · task 1 · כל תאי הקוד ב-`train.ipynb` עוברים `ast.parse` → המחברת תקינה תחבירית. עוד לא רצה ב-`Colab`
+- 2026-12-18 17:46 · task 1 · `pytest -q` ואז `ruff check .` → 86 passed, lint clean
