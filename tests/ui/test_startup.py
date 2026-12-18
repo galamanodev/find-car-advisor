@@ -7,9 +7,9 @@ from src.ui import startup
 
 @pytest.fixture(autouse=True)
 def fresh_cache():
-    startup.load_app_classifier.clear()
+    startup.cached_classifier.clear()
     yield
-    startup.load_app_classifier.clear()
+    startup.cached_classifier.clear()
 
 
 def test_classifier_that_fails_to_load_gives_none(monkeypatch):
@@ -19,6 +19,23 @@ def test_classifier_that_fails_to_load_gives_none(monkeypatch):
     monkeypatch.setattr(startup, "load_classifier", broken_load)
 
     assert startup.load_app_classifier() is None
+
+
+def test_failed_load_is_tried_again_on_the_next_analysis(monkeypatch):
+    attempts = []
+
+    def flaky_load(token):
+        attempts.append(token)
+        if len(attempts) == 1:
+            raise OSError("תקלה רגעית ברשת")
+        return "the model"
+
+    monkeypatch.setattr(startup, "load_classifier", flaky_load)
+
+    assert startup.load_app_classifier() is None
+    assert startup.load_app_classifier() == "the model"
+    assert startup.load_app_classifier() == "the model"
+    assert len(attempts) == 2
 
 
 def test_classifier_is_loaded_once(monkeypatch):

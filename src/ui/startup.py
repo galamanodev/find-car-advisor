@@ -46,14 +46,23 @@ def load_app_data() -> AppData:
     )
 
 
-@st.cache_resource(show_spinner=False)
 def load_app_classifier() -> DamageClassifier | None:
-    """מסווג הנזק, או None אם הוא לא נטען. האפליקציה ממשיכה לעבוד, והמסך מזהיר את הקונה."""
+    """מסווג הנזק, או None אם הוא לא נטען. האפליקציה ממשיכה לעבוד, והמסך מזהיר את הקונה.
+
+    טעינה שנכשלה לא נשמרת: הניתוח הבא מנסה שוב. כך תקלה רגעית לא משביתה את המסווג
+    עד שמפעילים את האפליקציה מחדש.
+    """
     try:
-        return load_classifier(_hf_token())
+        return cached_classifier()
     except Exception:
         logger.exception("מסווג הנזק לא נטען")
         return None
+
+
+@st.cache_resource(show_spinner=False)
+def cached_classifier() -> DamageClassifier:
+    """המודל נטען פעם אחת לכל הקונים. Streamlit לא שומר במטמון פונקציה שזרקה שגיאה."""
+    return load_classifier(_hf_token())
 
 
 def _hf_token() -> str | None:

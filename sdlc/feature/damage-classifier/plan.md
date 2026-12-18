@@ -157,3 +157,5 @@ Spec: [spec.md](spec.md)
 - /sdlc:test · נשאר להחלטה ב-`/sdlc:review`: `load_app_classifier` שומר כישלון טעינה (`None`) עד הפעלה מחדש. ומפת חום שמורה לא מתעדכנת אם המודל מתחלף, כי השם שלה נקבע רק לפי הנתיב של התמונה
 - 2026-12-18 21:55 · review 1 RED · `pytest -q -k two_buyers` → failed: `RuntimeError: cannot register a hook on a tensor that doesn't require gradient` (expected: הסיווג של קונה שני נתקל בוו של מפת החום)
 - 2026-12-18 21:57 · review 1 GREEN · מנעול ב-`TorchDamageClassifier`. `pytest -q` → 121 passed, `ruff` clean
+- 2026-12-18 22:02 · review 2 RED · `pytest -q tests/ui/test_startup.py` → 7 errors (expected: אין עדיין `cached_classifier`, הפונקציה שנשמרת במטמון רק כשהטעינה מצליחה)
+- 2026-12-18 22:04 · review 2 GREEN · `cached_classifier` שמור במטמון וזורק שגיאה, ו-`load_app_classifier` תופס אותה. `test_failed_load_is_tried_again_on_the_next_analysis` עובר. `pytest -q` → 122 passed, `ruff` clean
