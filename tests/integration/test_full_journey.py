@@ -73,9 +73,8 @@ def test_buyer_goes_from_preferences_to_a_recommendation(monkeypatch):
     # מסע 4: התמונות של המודעה שנבחרה מגיעות לניתוח התמונות.
     app.button(key="analyze_tucson-2").click().run()
     assert [image.name for image in image_analysis.args[0]] == [
-        "side-dented.svg",
-        "side.svg",
-        "back.svg",
+        "rear-clean-3.jpg",
+        "rear-clean-2.jpg",
     ]
 
     # מסע 5: מצב הרכב ושני הפרופילים מגיעים להמלצה, וההמלצה מוצגת.
