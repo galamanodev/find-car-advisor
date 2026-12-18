@@ -115,7 +115,7 @@ Spec: [spec.md](spec.md)
 - [x] /sdlc:plan: 4 tasks
 - [x] /sdlc:build: tasks 1-4 done
 - [x] /sdlc:test: 12 criteria and 13 decisions mapped, 7 gaps closed, 1 bug fixed (quoted token in .env)
-- [ ] /sdlc:review
+- [x] /sdlc:review: 9 findings: 6 fixed, 3 won't fix for now
 - [ ] /sdlc:code-simplify
 
 ## Test evidence
