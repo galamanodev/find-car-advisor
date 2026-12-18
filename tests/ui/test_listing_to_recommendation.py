@@ -230,3 +230,11 @@ def test_buttons_of_different_screens_have_different_keys():
     keys += [button.key for button in app.button]
 
     assert len(keys) == len(set(keys))
+
+
+def test_failure_warning_appears_right_before_the_score(app, monkeypatch):
+    monkeypatch.setattr("src.ui.listings.load_app_classifier", lambda: None)
+    click(app, "analyze_corolla-1")
+
+    kinds = [type(element).__name__ for element in app.main.children.values()]
+    assert kinds[kinds.index("Error") + 1] == "Metric"

@@ -117,3 +117,21 @@ def test_clean_listing_has_no_damaged_images(heatmap_dir):
 
     assert analysis.condition.damaged_images == 0
     assert analysis.condition.damage == 0.3
+
+
+def test_existing_heatmap_is_reused(heatmap_dir):
+    class CountingClassifier(FakeClassifier):
+        heatmaps_drawn = 0
+
+        def save_heatmap(self, image, target):
+            self.heatmaps_drawn += 1
+            super().save_heatmap(image, target)
+
+    classifier = CountingClassifier({"dent.jpg": 0.9})
+    heatmap_dir.mkdir()
+
+    first = analyze_images([Path("dent.jpg")], classifier, heatmap_dir)
+    second = analyze_images([Path("dent.jpg")], classifier, heatmap_dir)
+
+    assert classifier.heatmaps_drawn == 1
+    assert second.images[0].heatmap == first.images[0].heatmap

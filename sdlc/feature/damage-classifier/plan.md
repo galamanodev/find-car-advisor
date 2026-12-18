@@ -114,7 +114,7 @@ Spec: [spec.md](spec.md)
 - [x] /sdlc:spec: approved 2026-12-18 after 6 questions
 - [x] /sdlc:plan: 4 tasks
 - [x] /sdlc:build: tasks 1-4 done
-- [ ] /sdlc:test
+- [x] /sdlc:test: 12 criteria and 13 decisions mapped, 7 gaps closed, 1 bug fixed (quoted token in .env)
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
 
@@ -150,3 +150,8 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 21:15 · task 4 · בדיקה בקישור, אחרי התיקון. `tucson-1`: "1 מתוך 3 תמונות סומנו כפגועות", עם מפת חום על האחור המעוך. ההמלצה הופיעה תוך בערך 8 שניות, כולל ההורדה הראשונה של המודל. `tucson-2`: "0 מתוך 2", תוך פחות מ-2 שניות. האפליקציה לא קרסה, אז אין חריגה מהזיכרון (במחשב: 358MB בשיא)
 - 2026-12-18 21:30 · task 4 · גל עבר על מפות החום ב-`figures/examples_correct_damaged.png` וב-`figures/examples_correct_clean.png` (6 פגועות ו-6 תקינות מחלק הבדיקה). בפגועות, האדום יושב על הנזק ב-5 מתוך 6. בתמונה 3 הוא יושב על הגלגל, והפנס השבור מסומן רק בצהוב. הסיווג שם נכון (0.91). קריטריון 12 עומד ("ברוב התמונות הפגועות"), ותמונה 3 היא חריגה מוכרת
 - 2026-12-18 21:32 · task 4 · אחרי עדכון המסמכים: `pytest -q` → 110 passed. `ruff check .` → clean
+- 2026-12-18 21:35 · /sdlc:test · סוכן `test-engineer` מיפה 12 קריטריונים ו-13 החלטות. קריטריונים 9, 10 ו-12 מכוסים בראיות ידניות, בכוונה. נמצאו 7 פערים ובאג אחד
+- 2026-12-18 21:38 · /sdlc:test RED · `pytest -q tests/ui/test_startup.py` → `test_quoted_token_in_env_file_has_no_quotes` failed (expected: `HF_TOKEN="abc"` ב-`.env` נקרא עם המירכאות, ולכן `Hugging Face` מחזיר 401)
+- 2026-12-18 21:40 · /sdlc:test GREEN · `_hf_token` מוריד מירכאות. בדיקות חדשות: קריאה מ-`.env`, מפתח עם מירכאות, אין מפתח; `JPG` פגום וחתוך; `PNG` שקוף ובשחור-לבן; `load_classifier` מקבצים מדומים; מפת חום שכבר קיימת לא נוצרת שוב; האזהרה ממש לפני הציון; קובץ החלוקה השמור (בלי חפיפה, 70/15/15 לכל תווית)
+- 2026-12-18 21:42 · /sdlc:test · `pytest -q` → 120 passed. `pytest experiments/damage-classifier/tests -q` → 19 passed. `ruff check .` ו-`ruff format --check .` → clean
+- /sdlc:test · נשאר להחלטה ב-`/sdlc:review`: `load_app_classifier` שומר כישלון טעינה (`None`) עד הפעלה מחדש. ומפת חום שמורה לא מתעדכנת אם המודל מתחלף, כי השם שלה נקבע רק לפי הנתיב של התמונה

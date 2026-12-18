@@ -149,3 +149,29 @@ def test_threshold_is_the_highest_that_reaches_the_target_recall():
 def test_threshold_without_damaged_examples_stops():
     with pytest.raises(ValueError):
         choose_threshold([0, 0], [0.1, 0.2], min_recall=0.9)
+
+
+# ---------- החלוקה ששמרנו מהאימון ----------
+
+
+def test_saved_split_has_no_overlap_and_keeps_label_ratios():
+    import json
+    from collections import Counter
+
+    split_file = Path(__file__).parents[1] / "results" / "split.json"
+    split = json.loads(split_file.read_text(encoding="utf-8"))
+    names = {part: {name for name, _ in rows} for part, rows in split.items()}
+
+    assert {part: len(rows) for part, rows in split.items()} == {
+        "train": 1599,
+        "val": 343,
+        "test": 343,
+    }
+    assert not names["train"] & names["val"]
+    assert not names["train"] & names["test"]
+    assert not names["val"] & names["test"]
+    total = Counter(label for rows in split.values() for _, label in rows)
+    for part, share in (("train", 0.70), ("val", 0.15), ("test", 0.15)):
+        counts = Counter(label for _, label in split[part])
+        for label, count in total.items():
+            assert abs(counts[label] / count - share) < 0.02, (part, label)

@@ -110,3 +110,45 @@ def test_build_model_gives_one_output(arch):
 def test_unknown_arch_stops_with_its_name():
     with pytest.raises(ValueError, match="resnet"):
         build_model("resnet")
+
+
+@pytest.mark.parametrize("content", [b"not an image", "truncated"])
+def test_corrupt_jpg_is_unreadable(classifier, car_jpg, tmp_path, content):
+    broken = tmp_path / "broken.jpg"
+    broken.write_bytes(car_jpg.read_bytes()[:50] if content == "truncated" else content)
+
+    with pytest.raises(UnreadableImageError):
+        classifier.damage_probability(broken)
+
+
+@pytest.mark.parametrize("mode", ["RGBA", "L"])
+def test_png_with_transparency_or_grayscale_gets_a_probability(classifier, tmp_path, mode):
+    image = tmp_path / f"car_{mode}.png"
+    Image.new(mode, (40, 40)).save(image)
+
+    assert 0 <= classifier.damage_probability(image) <= 1
+
+
+def test_load_classifier_builds_the_model_from_the_hub_files(monkeypatch, tmp_path, car_jpg):
+    import json
+
+    from src.image_analysis.classifier import MODEL_REPO, load_classifier
+
+    config = {**CONFIG, "arch": "mobilenet_v3_large", "threshold": 0.3}
+    (tmp_path / "config.json").write_text(json.dumps(config))
+    torch.save(build_model("mobilenet_v3_large").state_dict(), tmp_path / "model.pt")
+    calls = []
+
+    def fake_download(repo, filename, token):
+        calls.append((repo, filename, token))
+        return str(tmp_path / filename)
+
+    monkeypatch.setattr("huggingface_hub.hf_hub_download", fake_download)
+    loaded = load_classifier("test-token")
+
+    assert calls == [
+        (MODEL_REPO, "config.json", "test-token"),
+        (MODEL_REPO, "model.pt", "test-token"),
+    ]
+    assert loaded.threshold == 0.3
+    assert 0 <= loaded.damage_probability(car_jpg) <= 1

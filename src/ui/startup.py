@@ -64,6 +64,7 @@ def _hf_token() -> str | None:
     if env_file.exists():
         for line in env_file.read_text(encoding="utf-8").splitlines():
             name, _, value = line.partition("=")
-            if name.strip() == "HF_TOKEN" and value.strip():
-                return value.strip()
+            value = value.strip().strip("\"'")
+            if name.strip() == "HF_TOKEN" and value:
+                return value
     return None
