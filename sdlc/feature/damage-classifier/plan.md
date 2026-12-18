@@ -138,3 +138,10 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 19:02 · task 2 · `pytest -q`, `ruff check .` ו-`ruff format --check src tests` → 102 passed, lint clean, format clean
 - task 2 · שינוי מהתוכנית: החיבור של המסווג לאפליקציה (`load_app_classifier` ב-`src/ui/startup.py`) נעשה כבר כאן ולא במשימה 3, כי בלי זה `listings.py` לא היה עובד עם החתימה החדשה. בבדיקות המסכים הוא מוחלף בתחליף ב-`tests/conftest.py`
 - 2026-12-18 19:06 · task 2 · `torch`, `torchvision` ו-`huggingface_hub` נוספו ל-`requirements.txt` כבר עכשיו (בתוכנית: משימה 4), כי הבדיקות של המסווג צריכות אותן בגיטהאב. `pip install --dry-run -r requirements-dev.txt` → נפתר בלי שגיאות
+- 2026-12-18 19:20 · task 3 RED · `pytest -q tests/ui` → 1 error (expected: אין עדיין `ANALYSIS_FAILED` ו-`HEATMAP_CAPTION` ב-`recommendation.py`)
+- 2026-12-18 19:25 · task 3 GREEN · `pytest -q` → 110 passed. `ruff check .` ו-`ruff format --check .` → clean
+- 2026-12-18 19:15 · task 3 · הורדה של 6 תמונות מחלק הבדיקה של `DrBimmer/comprehensive-car-damage` והרצה של המודל האמיתי עליהן: FB_313 → 1.0, FC_331 → 0.93, RC_106 → 0.59 (פגועות, נכון). RN_287 → 0.008 (תקינה, נכון). FN_49 → 0.97 ו-RN_52 → 0.50 (תקינות שסומנו פגועות: התראות שווא)
+- 2026-12-18 20:05 · task 3 · הורדה של עוד 4 תמונות תקינות. המודל: FN_34 → 0.005, RN_228 → 0.001, RN_265 → 0.012 (תקינות, נכון). RN_150 → 0.223 לא נכנסה, כי היא ממש על הסף. נתוני הדוגמה: 8 תמונות `JPG`, והמקור של כל אחת ב-`data/sample/images/SOURCES.md`. ה-`SVG` נמחקו
+- 2026-12-18 20:10 · task 3 · `pytest -q` → 110 passed. `ruff check .` ו-`ruff format --check .` → clean
+- 2026-12-18 20:20 · task 3 · בדיקה ידנית בדפדפן עם המודל האמיתי. `picanto-2`: "2 מתוך 3 תמונות סומנו כפגועות", ומפת חום מתחת לכל תמונה פגועה. במחשב ובגודל טלפון (375×812) כל מפת חום מופיעה מתחת לתמונה שלה. עם מפתח שגוי ותיקיית מטמון ריקה: אזהרה אדומה מעל הציון, ואין תמונות
+- task 3 · ממצא: `hf_hub_download` משתמש בעותק השמור במחשב גם כשהמפתח שגוי. בשירות האירוח אין עותק כזה, אז שם מפתח שגוי מכשיל את הטעינה. במשימה 4 בודקים את זה בקישור הציבורי

@@ -7,6 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 from src.entities import ImageResult
 from src.image_analysis.analysis import analyze_images
+from src.ui.recommendation import ANALYSIS_FAILED, HEATMAP_CAPTION
 
 APP_FILE = Path(__file__).parents[2] / "streamlit_app.py"
 COROLLA = "toyota-corolla-2019"
@@ -81,7 +82,7 @@ def test_recommendation_shows_one_score_explanation_images_and_the_fixed_sentenc
     assert "מתוך 10" in app.metric[0].value
     assert "למה לקנות" in shown
     assert "1 מתוך 3 תמונות סומנו כפגועות" in shown
-    assert len(app.image) == 3
+    assert len(app.image) == 4  # שלוש תמונות, ומפת חום לתמונה הפגועה
     assert "עלולה לטעות" in shown
     assert "נתוני דוגמה" in shown
 
@@ -90,8 +91,54 @@ def test_recommendation_shows_the_images_of_the_listing_with_their_labels(app):
     click(app, "analyze_corolla-1")
 
     images = [image.proto.imgs[0] for image in app.image]
-    assert [image.caption for image in images] == ["פגוע", "תקין", "תקין"]
-    assert len({image.url for image in images}) == 3
+    assert [image.caption for image in images] == ["פגוע", HEATMAP_CAPTION, "תקין", "תקין"]
+    assert len({image.url for image in images}) == 4
+
+
+def test_only_a_damaged_image_gets_a_heatmap(app):
+    click(app, "analyze_picanto-2")
+
+    captions = [image.proto.imgs[0].caption for image in app.image]
+    assert captions.count(HEATMAP_CAPTION) == 1
+    assert captions.index(HEATMAP_CAPTION) == captions.index("פגוע") + 1
+
+
+def test_failed_classifier_shows_a_strong_warning_next_to_the_score(app, monkeypatch):
+    monkeypatch.setattr("src.ui.listings.load_app_classifier", lambda: None)
+    click(app, "analyze_corolla-1")
+
+    assert len(app.metric) == 1
+    assert [error.value for error in app.error] == [ANALYSIS_FAILED]
+    assert len(app.image) == 0
+
+
+def test_listing_without_readable_images_shows_the_same_warning(app, monkeypatch):
+    monkeypatch.setattr(
+        "src.ui.listings.analyze_images",
+        lambda images, *args: analyze_images([Path("missing.jpg")], *args),
+    )
+    click(app, "analyze_corolla-1")
+
+    assert [error.value for error in app.error] == [ANALYSIS_FAILED]
+
+
+def test_some_unreadable_images_are_counted(app, monkeypatch):
+    monkeypatch.setattr(
+        "src.ui.listings.analyze_images",
+        lambda images, *args: analyze_images([*images, Path("missing.jpg")], *args),
+    )
+    click(app, "analyze_corolla-1")
+
+    assert "1 מתוך 4 תמונות לא נותחו" in shown_text(app)
+    assert "1 מתוך 3 תמונות סומנו כפגועות" in shown_text(app)
+    assert not app.error
+
+
+def test_when_every_image_was_analyzed_there_is_no_failure_notice(app):
+    click(app, "analyze_corolla-1")
+
+    assert not app.error
+    assert "לא נותחו" not in shown_text(app)
 
 
 def test_irrelevant_image_is_not_shown_and_not_counted(app, monkeypatch):
@@ -103,7 +150,7 @@ def test_irrelevant_image_is_not_shown_and_not_counted(app, monkeypatch):
     monkeypatch.setattr("src.ui.listings.analyze_images", analyze_with_irrelevant_last_image)
     click(app, "analyze_corolla-1")
 
-    assert len(app.image) == 2
+    assert len(app.image) == 3  # שתי תמונות, ומפת חום לתמונה הפגועה
     assert "1 מתוך 2 תמונות סומנו כפגועות" in shown_text(app)
 
 
@@ -114,7 +161,7 @@ def test_listing_without_images_still_gets_a_recommendation(app, monkeypatch):
     click(app, "analyze_corolla-1")
 
     assert len(app.image) == 0
-    assert "אין במודעה תמונות של חוץ הרכב" in shown_text(app)
+    assert [error.value for error in app.error] == [ANALYSIS_FAILED]
     assert len(app.metric) == 1
     assert [button.key for button in app.button] == ["back_from_recommendation"]
 

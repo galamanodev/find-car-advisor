@@ -25,12 +25,19 @@ def block_network(monkeypatch):
 
 
 class SampleClassifier:
-    """תחליף למסווג הנזק בבדיקות המסכים: תמונה שבשם שלה יש dented פגועה, והשאר תקינות."""
+    """תחליף למסווג הנזק בבדיקות המסכים: תמונה שבשם שלה יש broken או crushed פגועה.
+
+    כמו המסווג האמיתי, קובץ שלא קיים הוא תמונה שאי אפשר לקרוא.
+    """
 
     threshold = 0.5
 
     def damage_probability(self, image):
-        return 0.9 if "dented" in image.name else 0.1
+        from src.image_analysis.classifier import UnreadableImageError
+
+        if not image.exists():
+            raise UnreadableImageError(image)
+        return 0.9 if any(word in image.name for word in ("broken", "crushed")) else 0.1
 
     def save_heatmap(self, image, target):
         from PIL import Image
