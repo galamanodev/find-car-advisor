@@ -31,6 +31,7 @@ class SampleClassifier:
     """
 
     threshold = 0.5
+    model_id = "sample"
 
     def damage_probability(self, image):
         from src.image_analysis.classifier import UnreadableImageError

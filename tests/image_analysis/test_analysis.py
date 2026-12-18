@@ -13,8 +13,9 @@ class FakeClassifier:
 
     threshold = 0.5
 
-    def __init__(self, probabilities: dict[str, float]):
+    def __init__(self, probabilities: dict[str, float], model_id: str = "model-a"):
         self.probabilities = probabilities
+        self.model_id = model_id
 
     def damage_probability(self, image: Path) -> float:
         if image.name not in self.probabilities:
@@ -135,3 +136,33 @@ def test_existing_heatmap_is_reused(heatmap_dir):
 
     assert classifier.heatmaps_drawn == 1
     assert second.images[0].heatmap == first.images[0].heatmap
+
+
+def test_a_new_model_draws_new_heatmaps(heatmap_dir):
+    old = analyze_images([Path("dent.jpg")], FakeClassifier({"dent.jpg": 0.9}, "old"), heatmap_dir)
+    new = analyze_images([Path("dent.jpg")], FakeClassifier({"dent.jpg": 0.9}, "new"), heatmap_dir)
+
+    assert new.images[0].heatmap != old.images[0].heatmap
+    assert new.images[0].heatmap.exists()
+
+
+def test_heatmap_that_failed_halfway_is_drawn_again(heatmap_dir):
+    class CrashingClassifier(FakeClassifier):
+        attempts = 0
+
+        def save_heatmap(self, image, target):
+            self.attempts += 1
+            target.write_bytes(b"half")
+            if self.attempts == 1:
+                raise OSError("הדיסק מלא")
+            super().save_heatmap(image, target)
+
+    classifier = CrashingClassifier({"dent.jpg": 0.9})
+    try:
+        analyze_images([Path("dent.jpg")], classifier, heatmap_dir)
+    except OSError:
+        pass
+    analysis = analyze_images([Path("dent.jpg")], classifier, heatmap_dir)
+
+    assert classifier.attempts == 2
+    assert analysis.images[0].heatmap.read_bytes() == b"heatmap of dent.jpg"

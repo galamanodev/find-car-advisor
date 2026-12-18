@@ -3,6 +3,7 @@
 המודל, שם הרשת והסף שמורים יחד ב-Hugging Face Hub, ולכן הסף כאן זהה לסף שנבחר באימון.
 """
 
+import hashlib
 import json
 import threading
 from pathlib import Path
@@ -25,6 +26,7 @@ class DamageClassifier(Protocol):
     """מה שניתוח התמונות צריך ממסווג. בבדיקות יש תחליף קטן עם אותן פעולות."""
 
     threshold: float
+    model_id: str  # משתנה כשהמודל מתחלף, כדי שלא יוצגו מפות חום של מודל ישן
 
     def damage_probability(self, image: Path) -> float: ...
 
@@ -69,8 +71,9 @@ class TorchDamageClassifier:
     וסיווג של קונה אחר באותו רגע היה נתקל בו וקורס.
     """
 
-    def __init__(self, model: nn.Module, config: dict):
+    def __init__(self, model: nn.Module, config: dict, model_id: str | None = None):
         self.model = model.eval()
+        self.model_id = model_id or _fingerprint(json.dumps(config, sort_keys=True).encode())
         self._lock = threading.Lock()
         self.threshold = float(config["threshold"])
         size = config["image_size"]
@@ -108,7 +111,12 @@ def load_classifier(token: str | None, repo: str = MODEL_REPO) -> TorchDamageCla
     weights = hf_hub_download(repo, "model.pt", token=token)
     model = build_model(config["arch"])
     model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
-    return TorchDamageClassifier(model, config)
+    model_id = _fingerprint(Path(weights).read_bytes() + json.dumps(config).encode())
+    return TorchDamageClassifier(model, config, model_id)
+
+
+def _fingerprint(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:12]
 
 
 def _read(image: Path) -> Image.Image:

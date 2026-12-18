@@ -151,6 +151,7 @@ def test_load_classifier_builds_the_model_from_the_hub_files(monkeypatch, tmp_pa
         (MODEL_REPO, "model.pt", "test-token"),
     ]
     assert loaded.threshold == 0.3
+    assert loaded.model_id != TorchDamageClassifier(TinyNet(), CONFIG).model_id
     assert 0 <= loaded.damage_probability(car_jpg) <= 1
 
 

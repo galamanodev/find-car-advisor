@@ -4,6 +4,7 @@
 """
 
 import hashlib
+import os
 from pathlib import Path
 
 from src.entities import CarCondition, ImageAnalysis, ImageResult
@@ -45,10 +46,19 @@ def _analyze_one(image: Path, classifier: DamageClassifier, heatmap_dir: Path) -
             image=image, relevant=True, label="clean", damage_probability=probability
         )
 
-    heatmap = heatmap_dir / f"{hashlib.sha256(str(image.resolve()).encode()).hexdigest()[:16]}.png"
+    heatmap = _heatmap_path(image, classifier, heatmap_dir)
     if not heatmap.exists():
         heatmap_dir.mkdir(parents=True, exist_ok=True)
-        classifier.save_heatmap(image, heatmap)
+        # כותבים לקובץ זמני ורק בסוף מעבירים, כדי שקובץ חלקי לא יוצג אף פעם.
+        partial = heatmap.with_name(f"{heatmap.stem}.partial.png")
+        classifier.save_heatmap(image, partial)
+        os.replace(partial, heatmap)
     return ImageResult(
         image=image, relevant=True, label="damaged", damage_probability=probability, heatmap=heatmap
     )
+
+
+def _heatmap_path(image: Path, classifier: DamageClassifier, heatmap_dir: Path) -> Path:
+    """שם קבוע לכל תמונה ולכל מודל: אותה תמונה לא מצוירת פעמיים, ומודל חדש מצייר מחדש."""
+    key = f"{classifier.model_id}:{image.resolve()}"
+    return heatmap_dir / f"{hashlib.sha256(key.encode()).hexdigest()[:16]}.png"
