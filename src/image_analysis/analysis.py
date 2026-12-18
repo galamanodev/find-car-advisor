@@ -17,7 +17,10 @@ def analyze_images(
     """classifier הוא None כשהמודל לא נטען. אז אף תמונה לא מסווגת, והתוצאה אומרת את זה."""
     if classifier is None:
         return ImageAnalysis(
-            images=[ImageResult(image=image, relevant=False) for image in images],
+            images=[
+                ImageResult(image=image, relevant=False, skip_reason="classifier_failed")
+                for image in images
+            ],
             condition=CarCondition(damage=0, damaged_images=0),
             classifier_failed=True,
         )
@@ -31,7 +34,6 @@ def analyze_images(
             damage=max((result.damage_probability for result in analyzed), default=0),
             damaged_images=sum(result.label == "damaged" for result in analyzed),
         ),
-        unreadable_images=len(results) - len(analyzed),
     )
 
 
@@ -39,7 +41,7 @@ def _analyze_one(image: Path, classifier: DamageClassifier, heatmap_dir: Path) -
     try:
         probability = classifier.damage_probability(image)
     except UnreadableImageError:
-        return ImageResult(image=image, relevant=False)
+        return ImageResult(image=image, relevant=False, skip_reason="unreadable")
 
     if probability < classifier.threshold:
         return ImageResult(

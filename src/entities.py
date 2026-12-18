@@ -131,6 +131,7 @@ class ImageResult(BaseModel):
     """תוצאת תמונה. לתמונה לא רלוונטית אין תווית ואין הסתברות.
 
     מפת חום יש רק לתמונה פגועה: האזור שבו המודל ראה את הפגיעה.
+    skip_reason: למה תמונה לא נותחה. מסנן התמונות של פיצ'ר 8 יוסיף סיבה משלו.
     """
 
     image: Path
@@ -138,6 +139,7 @@ class ImageResult(BaseModel):
     label: Literal["damaged", "clean"] | None = None
     damage_probability: float | None = None
     heatmap: Path | None = None
+    skip_reason: Literal["unreadable", "classifier_failed"] | None = None
 
 
 class CarCondition(BaseModel):
@@ -157,7 +159,10 @@ class ImageAnalysis(BaseModel):
     images: list[ImageResult]
     condition: CarCondition
     classifier_failed: bool = False
-    unreadable_images: int = 0
+
+    @property
+    def unreadable_images(self) -> int:
+        return sum(result.skip_reason == "unreadable" for result in self.images)
 
     @property
     def nothing_analyzed(self) -> bool:

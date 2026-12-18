@@ -69,7 +69,9 @@ def test_unreadable_image_is_skipped_and_the_rest_are_analyzed(heatmap_dir):
 
     broken, dent = analysis.images
     assert (broken.relevant, broken.label, broken.damage_probability) == (False, None, None)
+    assert broken.skip_reason == "unreadable"
     assert dent.label == "damaged"
+    assert dent.skip_reason is None
     assert analysis.unreadable_images == 1
     assert not analysis.nothing_analyzed
 
@@ -78,6 +80,9 @@ def test_without_a_classifier_no_image_is_analyzed(heatmap_dir):
     analysis = analyze_images([Path("dent.jpg"), Path("clean.jpg")], None, heatmap_dir)
 
     assert all(result.label is None for result in analysis.images)
+    assert all(result.skip_reason == "classifier_failed" for result in analysis.images)
+    # התמונות לא נבדקו בכלל, אז אי אפשר לומר שהן לא נקראו.
+    assert analysis.unreadable_images == 0
     assert analysis.classifier_failed
     assert analysis.nothing_analyzed
     assert analysis.condition.damaged_images == 0
