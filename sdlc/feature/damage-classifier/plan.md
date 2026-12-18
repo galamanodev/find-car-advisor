@@ -113,7 +113,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-18 after 6 questions
 - [x] /sdlc:plan: 4 tasks
-- [ ] /sdlc:build
+- [x] /sdlc:build: task 1 done
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -125,3 +125,9 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 17:32 · task 1 GREEN · `pytest experiments/damage-classifier/tests -q` → 18 passed
 - 2026-12-18 17:40 · task 1 · כל תאי הקוד ב-`train.ipynb` עוברים `ast.parse` → המחברת תקינה תחבירית. עוד לא רצה ב-`Colab`
 - 2026-12-18 17:46 · task 1 · `pytest -q` ואז `ruff check .` → 86 passed, lint clean
+- 2026-12-18 18:15 · task 1 · גל הריץ את `train.ipynb` ב-`Colab` (`T4 GPU`) → 0 שגיאות. 15 כפולות נמחקו, חלוקה 1,599/343/343
+- 2026-12-18 18:15 · task 1 · בחירה על חלק האימות → שתי הרשתות עם `recall` 90.2%. נבחרה `mobilenet_v3_large`, הסף 0.236. גל החליט להשאיר את הכלל של "המהירה"
+- 2026-12-18 18:15 · task 1 · חלק הבדיקה, פעם אחת → `recall` 92.0%, `precision` 92.4%, `accuracy` 89.8% (206/18/17/102). עומד ביעד
+- 2026-12-18 18:15 · task 1 · המודל, שם הרשת והסף נשמרו ב-`galamano/find-car-advisor-damage`, מאגר פרטי
+- 2026-12-18 18:28 · task 1 · `pytest -q`, `pytest experiments/damage-classifier/tests -q` ואז `ruff check .` → 86 passed, 18 passed, lint clean
+- task 1 · אופציונלי, לא נעשה: מבחן על המאגר של `Kaggle`

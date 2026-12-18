@@ -1,0 +1,6 @@
+task,best_single,single_accuracy,single_recall,ensemble_accuracy,ensemble_recall
+"front, breakage vs undamaged",ViT,97.61,97.61,98.09,98.09
+"rear, breakage vs undamaged",DenseNet-169,95.65,95.65,91.3,91.3
+"front, crushed vs undamaged",DenseNet-169,97.58,97.58,95.15,95.15
+"rear, crushed vs undamaged",ResNet-50,98.39,98.39,95.97,95.97
+"damaged vs clean (one model, both sides)",ours: mobilenet_v3_large,89.8,91.96,,
