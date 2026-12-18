@@ -116,7 +116,7 @@ Spec: [spec.md](spec.md)
 - [x] /sdlc:build: tasks 1-4 done
 - [x] /sdlc:test: 12 criteria and 13 decisions mapped, 7 gaps closed, 1 bug fixed (quoted token in .env)
 - [x] /sdlc:review: 9 findings: 6 fixed, 3 won't fix for now
-- [ ] /sdlc:code-simplify
+- [x] /sdlc:code-simplify: nothing to simplify
 
 ## Test evidence
 
@@ -167,3 +167,5 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 22:33 · review 7 GREEN · `skip_reason` ב-`ImageResult`, ו-`unreadable_images` נגזר ממנו. `pytest -q` → 126 passed, `ruff` clean
 - 2026-12-18 22:40 · review 8 RED · `pytest -q tests/image_analysis/test_analysis.py` → 2 failed (expected: `RuntimeError` בתמונה אחת ושגיאה במפת החום הפילו את כל המודעה)
 - 2026-12-18 22:43 · review 8 GREEN · כל שגיאה בתמונה נתפסת ונרשמת ביומן. מפת חום שנכשלה משאירה את התווית. `pytest -q` → 128 passed, `ruff` clean
+- 2026-12-18 22:55 · /sdlc:code-simplify · עברנו על 8 הקבצים שהשתנו ב-`src/` וב-`damage_lib.py`. אין פישוט שמשאיר את ההתנהגות זהה ומקל על הקריאה. הערה לפיצ'ר 8: `ImageResult.relevant` שווה תמיד ל-`skip_reason is None`. כדאי לאחד אותם כשהמסנן יוסיף סיבה משלו, אבל זה משנה את הממשק ואת הבדיקות, ולכן זה לא פישוט
+- 2026-12-18 22:56 · /sdlc:code-simplify · `pytest -q` → 128 passed. `pytest experiments/damage-classifier/tests -q` → 19 passed. `ruff check .` ו-`ruff format --check .` → clean
