@@ -165,3 +165,5 @@ Spec: [spec.md](spec.md)
 - 2026-12-18 22:24 · review 4 GREEN · `model_id` במסווג, בשם של מפת החום, וכתיבה דרך קובץ זמני עם `os.replace`. `pytest -q` → 126 passed, `ruff` clean
 - 2026-12-18 22:30 · review 7 RED · `pytest -q tests/image_analysis/test_analysis.py` → 2 failed (expected: אין `skip_reason`, וכשהמסווג לא נטען כל התמונות נספרו כ"לא נקראו")
 - 2026-12-18 22:33 · review 7 GREEN · `skip_reason` ב-`ImageResult`, ו-`unreadable_images` נגזר ממנו. `pytest -q` → 126 passed, `ruff` clean
+- 2026-12-18 22:40 · review 8 RED · `pytest -q tests/image_analysis/test_analysis.py` → 2 failed (expected: `RuntimeError` בתמונה אחת ושגיאה במפת החום הפילו את כל המודעה)
+- 2026-12-18 22:43 · review 8 GREEN · כל שגיאה בתמונה נתפסת ונרשמת ביומן. מפת חום שנכשלה משאירה את התווית. `pytest -q` → 128 passed, `ruff` clean

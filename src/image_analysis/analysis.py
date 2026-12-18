@@ -4,11 +4,14 @@
 """
 
 import hashlib
+import logging
 import os
 from pathlib import Path
 
 from src.entities import CarCondition, ImageAnalysis, ImageResult
 from src.image_analysis.classifier import DamageClassifier, UnreadableImageError
+
+logger = logging.getLogger(__name__)
 
 
 def analyze_images(
@@ -42,22 +45,40 @@ def _analyze_one(image: Path, classifier: DamageClassifier, heatmap_dir: Path) -
         probability = classifier.damage_probability(image)
     except UnreadableImageError:
         return ImageResult(image=image, relevant=False, skip_reason="unreadable")
+    except Exception:
+        # שגיאה לא צפויה בתמונה אחת לא מפילה את כל המודעה. לקונה היא נראית כמו תמונה שלא נקראה.
+        logger.exception("שגיאה לא צפויה בסיווג של %s", image.name)
+        return ImageResult(image=image, relevant=False, skip_reason="unreadable")
 
     if probability < classifier.threshold:
         return ImageResult(
             image=image, relevant=True, label="clean", damage_probability=probability
         )
 
+    return ImageResult(
+        image=image,
+        relevant=True,
+        label="damaged",
+        damage_probability=probability,
+        heatmap=_draw_heatmap(image, classifier, heatmap_dir),
+    )
+
+
+def _draw_heatmap(image: Path, classifier: DamageClassifier, heatmap_dir: Path) -> Path | None:
+    """מפת החום של תמונה פגועה. אם הציור נכשל, התמונה נשארת פגועה, רק בלי מפת חום."""
     heatmap = _heatmap_path(image, classifier, heatmap_dir)
-    if not heatmap.exists():
+    if heatmap.exists():
+        return heatmap
+    # כותבים לקובץ זמני ורק בסוף מעבירים, כדי שקובץ חלקי לא יוצג אף פעם.
+    partial = heatmap.with_name(f"{heatmap.stem}.partial.png")
+    try:
         heatmap_dir.mkdir(parents=True, exist_ok=True)
-        # כותבים לקובץ זמני ורק בסוף מעבירים, כדי שקובץ חלקי לא יוצג אף פעם.
-        partial = heatmap.with_name(f"{heatmap.stem}.partial.png")
         classifier.save_heatmap(image, partial)
         os.replace(partial, heatmap)
-    return ImageResult(
-        image=image, relevant=True, label="damaged", damage_probability=probability, heatmap=heatmap
-    )
+    except Exception:
+        logger.exception("מפת החום של %s לא נוצרה", image.name)
+        return None
+    return heatmap
 
 
 def _heatmap_path(image: Path, classifier: DamageClassifier, heatmap_dir: Path) -> Path:

@@ -171,3 +171,31 @@ def test_heatmap_that_failed_halfway_is_drawn_again(heatmap_dir):
 
     assert classifier.attempts == 2
     assert analysis.images[0].heatmap.read_bytes() == b"heatmap of dent.jpg"
+
+
+def test_unexpected_error_in_one_image_does_not_stop_the_listing(heatmap_dir):
+    class BrokenOnOneImage(FakeClassifier):
+        def damage_probability(self, image):
+            if image.name == "boom.jpg":
+                raise RuntimeError("שגיאה לא צפויה ברשת")
+            return super().damage_probability(image)
+
+    classifier = BrokenOnOneImage({"dent.jpg": 0.9})
+
+    analysis = analyze_images([Path("boom.jpg"), Path("dent.jpg")], classifier, heatmap_dir)
+
+    boom, dent = analysis.images
+    assert boom.skip_reason == "unreadable"
+    assert dent.label == "damaged"
+    assert analysis.unreadable_images == 1
+
+
+def test_failed_heatmap_keeps_the_label(heatmap_dir):
+    class NoHeatmaps(FakeClassifier):
+        def save_heatmap(self, image, target):
+            raise OSError("הדיסק מלא")
+
+    analysis = analyze_images([Path("dent.jpg")], NoHeatmaps({"dent.jpg": 0.9}), heatmap_dir)
+
+    assert analysis.images[0].label == "damaged"
+    assert analysis.images[0].heatmap is None
