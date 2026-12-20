@@ -12,9 +12,9 @@ def test_app_opens_with_a_title():
     assert len(app.title) == 1
 
 
-def test_app_says_the_data_is_sample_data():
+def test_app_says_what_is_real_and_what_is_not_yet():
     app = AppTest.from_file(APP_FILE).run()
 
     notices = " ".join(notice.value for notice in app.info)
-    assert "נתוני דוגמה" in notices
-    assert "ההמלצה לא אמיתית" in notices
+    assert "הדגמים והמודעות כאן אמיתיים" in notices
+    assert "החיפוש, ניתוח התמונות וההמלצה עוד לא" in notices

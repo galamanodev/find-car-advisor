@@ -83,7 +83,7 @@ def test_recommendation_shows_one_score_explanation_images_and_the_fixed_sentenc
     assert "1 מתוך 3 תמונות סומנו כפגועות" in shown
     assert len(app.image) == 3
     assert "עלולה לטעות" in shown
-    assert "נתוני דוגמה" in shown
+    assert "הדגמים והמודעות כאן אמיתיים" in shown
 
 
 def test_recommendation_shows_the_images_of_the_listing_with_their_labels(app):

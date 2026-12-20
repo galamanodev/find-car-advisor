@@ -9,11 +9,9 @@ import json
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from pathlib import Path
 
+from src.data_loading.loader import REAL_DATA_DIR
 from src.entities import CarModel
-
-REAL_DATA_DIR = Path(__file__).parents[2] / "data" / "real"
 
 # שלושת המאגרים. בכולם כל שורה היא גרסה אחת בשנה אחת, והיא מזוהה בקוד יצרן, קוד דגם ושנה.
 COUNTS_RESOURCE = "5e87a7a1-2f6f-41c1-8aec-7216d52a6cf6"  # כמה רכבים מכל גרסה על הכביש

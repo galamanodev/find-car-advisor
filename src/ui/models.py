@@ -45,6 +45,12 @@ def _show_model(model: CarModel, result: ModelResult, chosen_model_ids: list[str
     st.session_state.setdefault(key, model.id in chosen_model_ids)
     with st.container(border=True):
         st.subheader(model.full_name)
-        st.caption(f"שנת {model.year}, {model.trim}. מחיר משוער: {model.estimated_price:,} ₪")
+        st.caption(model_caption(model))
         st.markdown(result.explanation)
         return st.checkbox(f"להציג מודעות של {model.full_name}", key=key)
+
+
+def model_caption(model: CarModel) -> str:
+    """שנה, רמת גימור ומחיר. לחלק מהדגמים אין רמת גימור במאגר."""
+    details = ", ".join(filter(None, [f"שנת {model.year}", model.trim.strip()]))
+    return f"{details}. מחיר משוער: {model.estimated_price:,} ₪"

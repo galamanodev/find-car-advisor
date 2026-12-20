@@ -55,13 +55,13 @@ def test_shows_all_listings_of_the_chosen_models_and_only_them(app):
     assert shown_listings(app) == ["corolla-1", "corolla-2", "tucson-1", "tucson-2"]
 
 
-def test_listings_screen_says_the_data_is_sample_data_and_has_no_percentages(app):
+def test_listings_screen_says_what_is_real_and_has_no_percentages(app):
     check_models(app, PICANTO)
     click(app, "continue")
 
     texts = [*app.header, *app.subheader, *app.caption, *app.text, *app.info]
     shown = " ".join(element.value for element in texts)
-    assert "נתוני דוגמה" in shown
+    assert "הדגמים והמודעות כאן אמיתיים" in shown
     assert "%" not in shown
 
 

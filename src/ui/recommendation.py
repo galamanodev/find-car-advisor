@@ -8,6 +8,7 @@ from src.ui.listing_details import show_listing_details
 from src.ui.startup import load_app_data
 
 IMAGE_LABELS = {"damaged": "פגוע", "clean": "תקין"}
+IMAGES_IN_ROW = 3
 
 
 def show_recommendation(journey: Journey) -> None:
@@ -35,5 +36,8 @@ def _show_images(analysis: ImageAnalysis) -> None:
         return
     damaged = analysis.condition.damaged_images
     st.markdown(f"{damaged} מתוך {len(images)} תמונות סומנו כפגועות:")
-    for image, column in zip(images, st.columns(len(images)), strict=True):
-        column.image(str(image.image), caption=IMAGE_LABELS[image.label])
+    # מודעה אמיתית יכולה להכיל יותר מ-10 תמונות. בשורה אחת הן קטנות מדי.
+    for start in range(0, len(images), IMAGES_IN_ROW):
+        row = images[start : start + IMAGES_IN_ROW]
+        for image, column in zip(row, st.columns(IMAGES_IN_ROW), strict=False):
+            column.image(str(image.image), caption=IMAGE_LABELS[image.label])

@@ -3,8 +3,8 @@
 import json
 from collections import defaultdict
 
-from src.data_loading.build_models import DISPLAY_NAMES, REAL_DATA_DIR, YEARS
-from src.data_loading.loader import PHONE, load_data
+from src.data_loading.build_models import DISPLAY_NAMES, YEARS
+from src.data_loading.loader import PHONE, REAL_DATA_DIR, load_data
 from src.entities import CarModel
 
 

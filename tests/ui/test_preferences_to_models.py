@@ -88,11 +88,11 @@ def test_models_and_their_order_do_not_depend_on_the_preferences(app):
     assert shown_models(app) == MODEL_NAMES
 
 
-def test_models_screen_says_the_data_is_sample_data_and_has_no_percentages(app):
+def test_models_screen_says_what_is_real_and_has_no_percentages(app):
     app.checkbox(key="tag_family").check()
     click_continue(app)
 
-    assert "נתוני דוגמה" in shown_text(app)
+    assert "הדגמים והמודעות כאן אמיתיים" in shown_text(app)
     assert "%" not in shown_text(app)
 
 

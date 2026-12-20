@@ -6,7 +6,10 @@ from pathlib import Path
 
 from src.entities import CarData
 
-SAMPLE_DATA_DIR = Path(__file__).parents[2] / "data" / "sample"
+DATA_DIR = Path(__file__).parents[2] / "data"
+REAL_DATA_DIR = DATA_DIR / "real"
+# נתוני הדוגמה המומצאים. הבדיקות של הקוד רצות עליהם.
+SAMPLE_DATA_DIR = DATA_DIR / "sample"
 
 # טלפון ישראלי: מתחיל ב-0 או ב-972+, ואחריו קידומת ושבע ספרות, עם או בלי מקפים ורווחים.
 PHONE = re.compile(r"(?:\+972[-\s]?|\b0)(?:5\d|7\d|[2-489])[-\s]?\d{3}[-\s]?\d{4}\b")

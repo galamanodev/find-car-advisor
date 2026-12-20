@@ -102,13 +102,14 @@ Spec: [spec.md](spec.md)
 
 - Acceptance criteria: (9, 11)
   - האפליקציה טוענת את `data/real/`, ומסעות 1 עד 5 עובדים עד הסוף.
-  - חיפוש הדגמים מחזיר את 3 הדגמים הראשונים שיש להם מודעות. שום רכיב לא תלוי במזהים של נתוני הדוגמה.
-  - בכל מסך כתוב שהנתונים אמיתיים, אבל החיפוש וההמלצה עוד לא.
+  - חיפוש הדגמים מחזיר את 3 הדגמים הראשונים שיש להם מודעות. כל דגם מופיע פעם אחת,
+    בשנה שיש לה הכי הרבה מודעות. אחרת היו מוצגות שלוש קורולות משנים שונות. שום רכיב לא תלוי במזהים של נתוני הדוגמה.
+  - בכל מסך כתוב שהנתונים אמיתיים, אבל החיפוש, ניתוח התמונות וההמלצה עוד לא.
   - כל הבדיקות עוברות בלי אינטרנט ובלי מפתחות.
 - Test that proves it: בדיקת יחידה לחיפוש הדגמים. בדיקות המסכים ובדיקת המסע השלם ממשיכות לעבור.
   ובדיקת מסע שלם נוספת, על `data/real/`.
-- Files: `src/ui/startup.py`, `src/ui/app.py`, `src/model_search/search.py`,
-  `tests/model_search/`, `tests/integration/`, `tests/ui/`
+- Files: `src/ui/`, `src/model_search/search.py`, `src/prebuild/builder.py`, `src/data_loading/loader.py`,
+  `tests/conftest.py`, `tests/model_search/`, `tests/prebuild/`, `tests/integration/`, `tests/ui/`
 - Depends on: 2, 3
 
 ### Task 5: מסמכים, בנייה מחדש, והקישור הציבורי
@@ -142,7 +143,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-16
 - [x] /sdlc:plan: 5 tasks
-- [x] /sdlc:build: tasks 1, 2, 3
+- [x] /sdlc:build: tasks 1, 2, 3, 4
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -177,3 +178,6 @@ Spec: [spec.md](spec.md)
 - 2026-12-20 13:48 · task 2 · `python -m src.data_loading.build_models` → same 293 records, only the names changed
 - 2026-12-20 13:48 · task 2 GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 121 passed, lint clean
 - 2026-12-20 · task 3 · manual: deleted `yad2-xgsd8yjx/06.jpg`, a name and phone were visible on a van. 447 images left
+- 2026-12-20 14:00 · task 4 RED · `.venv/bin/python -m pytest -q` → error, `startup.DATA_DIR` missing (expected)
+- 2026-12-20 14:02 · task 4 GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 126 passed, lint clean
+- 2026-12-20 · task 4 · manual: ran the app locally, preferences to recommendation on a real Corolla listing, all screens fine

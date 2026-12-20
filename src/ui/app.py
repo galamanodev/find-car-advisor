@@ -9,7 +9,7 @@ from src.ui.preferences import show_preferences
 from src.ui.recommendation import show_recommendation
 
 APP_TITLE = "יועץ לקניית רכב יד 2"
-SAMPLE_DATA_NOTICE = "הנתונים כאן הם נתוני דוגמה, וההמלצה לא אמיתית."
+DATA_NOTICE = "הדגמים והמודעות כאן אמיתיים. החיפוש, ניתוח התמונות וההמלצה עוד לא."
 
 # ב-Streamlit אין הגדרה של כיוון הכתיבה, ולכן קובעים אותו ב-CSS.
 # stElementContainer: שם Streamlit מצמיד כל רכיב לשמאל.
@@ -32,7 +32,7 @@ def show_app() -> None:
     st.set_page_config(page_title=APP_TITLE)
     st.html(RIGHT_TO_LEFT_STYLE)
     st.title(APP_TITLE)
-    st.info(SAMPLE_DATA_NOTICE)
+    st.info(DATA_NOTICE)
 
     journey = get_journey()
     SCREENS[journey.screen](journey)
