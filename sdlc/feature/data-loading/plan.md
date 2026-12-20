@@ -156,7 +156,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-16
 - [x] /sdlc:plan: 5 tasks
-- [x] /sdlc:build: tasks 1, 2, 3, 4, 6
+- [x] /sdlc:build: all 6 tasks
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -197,3 +197,5 @@ Spec: [spec.md](spec.md)
 - 2026-12-20 14:21 · task 6 RED · `.venv/bin/python -m pytest -q` → 3 failed: models have no image (expected)
 - 2026-12-20 14:22 · task 6 GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 128 passed, lint clean
 - 2026-12-20 · task 6 · manual: 30 photos from Wikimedia Commons checked by eye, models screen fine on desktop and phone size
+- 2026-12-20 14:24 · task 5 · README followed in an empty folder: install, `pytest -q` → 128 passed, `ruff check .` clean, `python -m src.data_loading.build_models` → `models.json` identical to the saved one
+- 2026-12-20 · task 5 · manual: app started from the clean folder, journeys 1 to 5 done on real data, no errors. The public link is checked after the merge (criterion 10)
