@@ -43,8 +43,10 @@ def _index_models(models: list[CarModel], listing_index: dict[str, list[str]]) -
     """לכל דגם, השנה שיש לה הכי הרבה מודעות. דגם בלי מודעות לא נכנס."""
     best = {}
     for model in models:
-        count = len(listing_index[model.id])
-        if count > len(listing_index.get(best.get(model.full_name), [])):
+        if not listing_index[model.id]:
+            continue
+        best_id = best.setdefault(model.full_name, model.id)
+        if len(listing_index[model.id]) > len(listing_index[best_id]):
             best[model.full_name] = model.id
     return list(best.values())
 
