@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from src.data_loading.loader import REAL_DATA_DIR
+from src.data_loading.loader import REAL_DATA_DIR, load_data
 from src.ui import startup
 
 APP_FILE = Path(__file__).parents[2] / "streamlit_app.py"
@@ -33,13 +33,13 @@ def test_buyer_gets_a_recommendation_for_a_real_listing_of_each_model(app):
 
     assert [title.value for title in app.subheader] == ["טויוטה קורולה", "קיה פיקנטו", "קיה ספורטז'"]
 
-    # לכל דגם יש תמונה, ומתחתיה מי צילם ומה הרישיון.
+    # לכל דגם יש תמונה, ומתחתיה מי צילם ומה הרישיון, עם קישורים.
+    image_of = {model.full_name: model.image for model in load_data(REAL_DATA_DIR).models}
+    images = [image_of[title.value] for title in app.subheader]
     assert len(app.image) == 3
-    credits = [caption.value for caption in app.caption if caption.value.startswith("צילום: ")]
-    assert len(credits) == 3
-    for credit in credits:
-        assert "](https://commons.wikimedia.org/wiki/File:" in credit
-        assert "](https://creativecommons.org/licenses/" in credit
+    assert [caption.value for caption in app.caption if caption.value.startswith("צילום: ")] == [
+        f"צילום: [{image.author}]({image.source}), [{image.license}]({image.license_url})" for image in images
+    ]
 
     for box in app.checkbox:
         box.check()
