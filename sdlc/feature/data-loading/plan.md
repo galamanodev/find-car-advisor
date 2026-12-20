@@ -158,7 +158,7 @@ Spec: [spec.md](spec.md)
 - [x] /sdlc:plan: 5 tasks
 - [x] /sdlc:build: all 6 tasks
 - [x] /sdlc:test: 12 criteria (5 moved to another feature), 4 gaps closed, 1 skipped as low value
-- [ ] /sdlc:review
+- [x] /sdlc:review: 13 findings: 12 fixed, 1 won't fix
 - [ ] /sdlc:code-simplify
 
 ## Test evidence
@@ -202,3 +202,7 @@ Spec: [spec.md](spec.md)
 - 2026-12-20 14:32 · /sdlc:test RED · `.venv/bin/python -m pytest -q` → 13 failed: phone formats the loader did not know (expected)
 - 2026-12-20 14:32 · /sdlc:test GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 147 passed, lint clean. No real listing text changed
 - 2026-12-20 14:32 · /sdlc:test · wrong year in one listing, and a credit without its link, each break the suite (checked, then restored)
+- 2026-12-20 · /sdlc:review · manual: 2 key-tag images deleted, phone numbers blurred in 4 images, checked by text recognition and by Omer. 445 images left
+- 2026-12-20 · /sdlc:review GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 147 passed, lint clean. Dropping the photo author, dropping the license, or rounding to 1,000 each break the suite (checked in a copy)
+- 2026-12-20 · /sdlc:review RED · finding 7 → 3 failed, finding 12 → 1 failed, finding 10 → 1 failed, finding 9 → 5 failed (expected). Findings 6, 8 and 13 are missing tests: each new test fails when the code is broken on purpose
+- 2026-12-20 · /sdlc:review GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 162 passed, lint clean. No real listing text changed by the new phone pattern
