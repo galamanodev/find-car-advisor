@@ -291,7 +291,9 @@ def _build_record(manufacturer, name, year, versions, catalog_by_key, price_by_k
     if price is None:
         return None
     most_common = max(versions, key=lambda row: row["mispar_rechavim_pailim"] or 0)
-    catalog_row = catalog_by_key[_key(most_common)]
+    catalog_row = catalog_by_key.get(_key(most_common))
+    if catalog_row is None:
+        raise ValueError(f"אין נתונים טכניים לדגם {manufacturer} {name} {year}, קוד דגם {most_common['degem_cd']}.")
     return CarModel(
         id=f"{manufacturer}-{name.lower().replace(' ', '-')}-{year}",
         manufacturer=manufacturer,

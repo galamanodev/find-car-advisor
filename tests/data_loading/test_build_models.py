@@ -126,6 +126,13 @@ def test_technical_data_comes_from_the_version_with_the_most_cars():
     assert models[0].trim == "SUN"
 
 
+def test_version_missing_from_the_catalog_stops_with_a_clear_message():
+    count, _, price = _version(77, 2019, "COROLLA", 100, 100_000)
+
+    with pytest.raises(ValueError, match="COROLLA 2019.*77"):
+        build_models([count], [], [price])
+
+
 def test_year_without_cars_on_the_road_has_no_record():
     models = _build([_version(1, 2019, "COROLLA", 100, 100_000), _version(2, 2020, "COROLLA", 0, 100_000)])
 
