@@ -34,7 +34,8 @@ def test_buyer_gets_a_recommendation_for_a_real_listing_of_each_model(app):
     assert [title.value for title in app.subheader] == ["טויוטה קורולה", "קיה פיקנטו", "קיה ספורטז'"]
 
     # לכל דגם יש תמונה, ומתחתיה מי צילם ומה הרישיון, עם קישורים.
-    image_of = {model.full_name: model.image for model in load_data(REAL_DATA_DIR).models}
+    data = load_data(REAL_DATA_DIR)
+    image_of = {model.full_name: model.image for model in data.models}
     images = [image_of[title.value] for title in app.subheader]
     assert len(app.image) == 3
     assert [caption.value for caption in app.caption if caption.value.startswith("צילום: ")] == [
@@ -47,8 +48,10 @@ def test_buyer_gets_a_recommendation_for_a_real_listing_of_each_model(app):
     analyze_buttons = [button.key for button in app.button if button.key.startswith("analyze_")]
     assert len(analyze_buttons) >= 3
 
+    images_of = {listing.id: listing.images for listing in data.listings}
     for key in analyze_buttons:
         click(app, key)
-        assert len(app.image) >= 1
+        # כל התמונות של המודעה מוצגות, ולא רק השורה הראשונה.
+        assert len(app.image) == len(images_of[key.removeprefix("analyze_")])
         assert len(app.metric) == 1
         click(app, "back_from_recommendation")
