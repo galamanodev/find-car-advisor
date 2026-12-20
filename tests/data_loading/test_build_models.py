@@ -1,6 +1,17 @@
+import json
+from pathlib import Path
+
 import pytest
 
-from src.data_loading.build_models import build_models, estimated_price, model_name, technical_data
+from src.data_loading.build_models import (
+    BODY_TO_BODY_TYPE,
+    build_models,
+    estimated_price,
+    model_name,
+    technical_data,
+)
+
+SCHEMA_FILE = Path(__file__).parents[2] / "experiments/midterm-llm/data/schema.json"
 
 CATALOG_ROW = {
     "ramat_gimur": "SUN",
@@ -73,6 +84,14 @@ def test_technical_data_is_translated_to_the_schema_values():
         "body_type": "suv",
         "drive_4x4": True,
     }
+
+
+def test_body_types_are_translated_like_in_the_experiment_schema():
+    # בסכמה התרגום כתוב כטקסט: "merkav: פנאי-שטח = suv, סדאן = sedan, ...".
+    mapping = json.loads(SCHEMA_FILE.read_text(encoding="utf-8"))["data_gov_il_mapping"]["body_type"]
+    pairs = mapping.removeprefix("merkav: ").split(", ")
+
+    assert dict(pair.split(" = ") for pair in pairs) == BODY_TO_BODY_TYPE
 
 
 def test_value_without_a_translation_stops_with_the_value_in_the_message():
