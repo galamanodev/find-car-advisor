@@ -10,7 +10,7 @@ from src.ui.recommendation import show_recommendation
 from src.ui.startup import load_app_classifier
 
 APP_TITLE = "יועץ לקניית רכב יד 2"
-SAMPLE_DATA_NOTICE = "הנתונים כאן הם נתוני דוגמה, וההמלצה לא אמיתית."
+DATA_NOTICE = "הדגמים, המודעות וסימון הנזק בתמונות כאן אמיתיים. החיפוש וההמלצה עוד לא."
 
 # ב-Streamlit אין הגדרה של כיוון הכתיבה, ולכן קובעים אותו ב-CSS.
 # stElementContainer: שם Streamlit מצמיד כל רכיב לשמאל.
@@ -33,7 +33,7 @@ def show_app() -> None:
     st.set_page_config(page_title=APP_TITLE)
     st.html(RIGHT_TO_LEFT_STYLE)
     st.title(APP_TITLE)
-    st.info(SAMPLE_DATA_NOTICE)
+    st.info(DATA_NOTICE)
     _load_classifier_once_per_visit()
 
     journey = get_journey()

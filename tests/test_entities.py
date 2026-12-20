@@ -2,8 +2,10 @@ import json
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
-from src.entities import TAGS, BuyerRequest, BuyerToModelProfile
+from src.data_loading.loader import SAMPLE_DATA_DIR
+from src.entities import TAGS, BuyerRequest, BuyerToModelProfile, CarModel
 
 SCHEMA_FILE = Path(__file__).parents[1] / "experiments/midterm-llm/data/schema.json"
 
@@ -13,6 +15,18 @@ def test_buyer_to_model_profile_matches_the_experiment_schema():
 
     assert list(BuyerToModelProfile.model_fields) == [*schema["params_order"], "tags"]
     assert list(TAGS) == schema["tags"]
+
+
+@pytest.mark.parametrize("field", ["fuel", "gearbox", "body_type"])
+def test_car_model_accepts_exactly_the_values_of_the_experiment_schema(field):
+    schema = json.loads(SCHEMA_FILE.read_text(encoding="utf-8"))
+    allowed = {**schema["list_enums"], **schema["single_enums"]}[field]
+    model = json.loads((SAMPLE_DATA_DIR / "models.json").read_text(encoding="utf-8"))[0]
+
+    for value in allowed:
+        assert getattr(CarModel(**{**model, field: value}), field) == value
+    with pytest.raises(ValidationError, match=field):
+        CarModel(**{**model, field: "banana"})
 
 
 def test_request_with_only_text_is_valid():

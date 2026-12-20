@@ -8,6 +8,12 @@ from src.ui.listing_details import show_listing_details
 from src.ui.startup import load_app_data
 
 IMAGE_LABELS = {"damaged": "פגוע", "clean": "תקין"}
+IMAGES_IN_ROW = 3
+# החלק השני נמחק כשמסנן התמונות של פיצ'ר 8 נבנה.
+CLASSIFIER_NOTICE = (
+    "את הסימון עשה מודל שמזהה נזק בתמונות, והוא עלול לטעות. "
+    "הוא עוד בודק כל תמונה, גם תמונות של פנים הרכב."
+)
 HEATMAP_CAPTION = "באדום: איפה המודל ראה נזק"
 ANALYSIS_FAILED = (
     "ניתוח התמונות נכשל, ואף תמונה של הרכב לא נבדקה. "
@@ -39,6 +45,7 @@ def show_recommendation(journey: Journey) -> None:
 def _show_images(analysis: ImageAnalysis) -> None:
     """מציג את התמונות שנותחו, ומתחת לכל תמונה פגועה את מפת החום שלה."""
     images = [image for image in analysis.images if image.relevant]
+    st.caption(CLASSIFIER_NOTICE)
     damaged = analysis.condition.damaged_images
     st.markdown(f"{damaged} מתוך {len(images)} תמונות סומנו כפגועות:")
     if analysis.unreadable_images:
@@ -46,7 +53,10 @@ def _show_images(analysis: ImageAnalysis) -> None:
             f"{analysis.unreadable_images} מתוך {len(analysis.images)} תמונות לא נותחו, "
             "כי לא הצלחנו לקרוא אותן."
         )
-    for image, column in zip(images, st.columns(len(images)), strict=True):
-        column.image(str(image.image), caption=IMAGE_LABELS[image.label])
-        if image.heatmap:
-            column.image(str(image.heatmap), caption=HEATMAP_CAPTION)
+    # מודעה אמיתית יכולה להכיל יותר מ-10 תמונות. בשורה אחת הן קטנות מדי.
+    for start in range(0, len(images), IMAGES_IN_ROW):
+        row = images[start : start + IMAGES_IN_ROW]
+        for image, column in zip(row, st.columns(IMAGES_IN_ROW), strict=False):
+            column.image(str(image.image), caption=IMAGE_LABELS[image.label])
+            if image.heatmap:
+                column.image(str(image.heatmap), caption=HEATMAP_CAPTION)

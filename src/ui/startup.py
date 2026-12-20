@@ -7,11 +7,12 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.data_loading.loader import SAMPLE_DATA_DIR, load_data
+from src.data_loading.loader import REAL_DATA_DIR, load_data
 from src.entities import CarModel, Listing, ListingProfile, ModelProfile
 from src.image_analysis.classifier import DamageClassifier, load_classifier
 from src.prebuild.builder import load_build, save_build
 
+DATA_DIR = REAL_DATA_DIR
 PROJECT_DIR = Path(__file__).parents[2]
 BUILD_DIR = PROJECT_DIR / "build"
 HEATMAP_DIR = BUILD_DIR / "heatmaps"
@@ -33,7 +34,7 @@ class AppData:
 
 @st.cache_resource(show_spinner=False)
 def load_app_data() -> AppData:
-    data = load_data(SAMPLE_DATA_DIR)
+    data = load_data(DATA_DIR)
     save_build(data, BUILD_DIR)
     build = load_build(BUILD_DIR)
     return AppData(
