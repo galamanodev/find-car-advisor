@@ -164,6 +164,41 @@ MODEL_NAME_MERGES = {
     },
 }
 
+# השם שהקונה רואה, לכל אחד מ-30 הדגמים.
+# שם שבישראל כותבים באנגלית, כמו i10, נשאר באנגלית. ב"מזדה 3" השם הוא רק "3", כי היצרן מוצג לפניו.
+DISPLAY_NAMES = {
+    ("טויוטה", "COROLLA"): "קורולה",
+    ("טויוטה", "YARIS"): "יאריס",
+    ("טויוטה", "RAV 4"): "RAV4",
+    ("טויוטה", "C-HR"): "C-HR",
+    ("טויוטה", "AURIS"): "אוריס",
+    ("קיה", "PICANTO"): "פיקנטו",
+    ("קיה", "SPORTAGE"): "ספורטז'",
+    ("קיה", "NIRO"): "נירו",
+    ("סקודה", "OCTAVIA"): "אוקטביה",
+    ("סקודה", "KODIAQ"): "קודיאק",
+    ("יונדאי", "I10"): "i10",
+    ("יונדאי", "I20"): "i20",
+    ("יונדאי", "I25"): "i25",
+    ("יונדאי", "I30"): "i30",
+    ("יונדאי", "I35"): "i35",
+    ("יונדאי", "TUCSON"): "טוסון",
+    ("יונדאי", "IONIQ"): "איוניק",
+    ("מיצובישי", "OUTLANDER"): "אאוטלנדר",
+    ("מיצובישי", "SPACE STAR"): "ספייס סטאר",
+    ("מזדה", "MAZDA 2"): "2",
+    ("מזדה", "MAZDA 3"): "3",
+    ("מזדה", "CX-5"): "CX-5",
+    ("סיאט", "IBIZA"): "איביזה",
+    ("סוזוקי", "SX4"): "SX4",
+    ("ניסאן", "QASHQAI"): "קשקאי",
+    ("ניסאן", "MICRA"): "מיקרה",
+    ("שברולט", "SPARK"): "ספארק",
+    ("סובארו", "XV"): "XV",
+    ("הונדה", "CIVIC"): "סיוויק",
+    ("פורד", "FOCUS"): "פוקוס",
+}
+
 # התרגום מהערכים של data.gov.il לערכים של הפרופיל: data_gov_il_mapping ב-schema.json.
 DRIVE_TECHNOLOGY_TO_FUEL = {
     "היברידי רגיל": "hybrid",
@@ -240,6 +275,8 @@ def build_models(
     top_models = sorted(cars_per_model, key=cars_per_model.get, reverse=True)[:top]
     records = []
     for manufacturer, name in top_models:
+        if (manufacturer, name) not in DISPLAY_NAMES:
+            raise ValueError(f"אין שם לתצוגה לדגם {manufacturer} {name}. צריך להוסיף ל-DISPLAY_NAMES.")
         for year in YEARS:
             record = _build_record(
                 manufacturer, name, year, versions[(manufacturer, name, year)], catalog_by_key, price_by_key
@@ -260,7 +297,7 @@ def _build_record(manufacturer, name, year, versions, catalog_by_key, price_by_k
     return CarModel(
         id=f"{manufacturer}-{name.lower().replace(' ', '-')}-{year}",
         manufacturer=manufacturer,
-        name=name,
+        name=DISPLAY_NAMES[(manufacturer, name)],
         year=year,
         trim=catalog_row["ramat_gimur"],
         estimated_price=price,

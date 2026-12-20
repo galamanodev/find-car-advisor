@@ -89,7 +89,7 @@ def test_one_record_for_each_model_and_year_with_the_versions_merged():
 
     assert len(models) == 1
     assert models[0].manufacturer == "טויוטה"
-    assert models[0].name == "COROLLA"
+    assert models[0].name == "קורולה"
     assert models[0].year == 2019
     assert models[0].estimated_price == estimated_price([100_000, 120_000], 2019)
 
@@ -130,9 +130,9 @@ def test_only_the_models_with_the_most_cars_are_kept_most_common_first():
     )
 
     assert [(model.name, model.year) for model in models] == [
-        ("COROLLA", 2018),
-        ("COROLLA", 2019),
-        ("YARIS", 2019),
+        ("קורולה", 2018),
+        ("קורולה", 2019),
+        ("יאריס", 2019),
     ]
 
 
@@ -140,3 +140,8 @@ def test_model_id_is_made_of_the_manufacturer_the_name_and_the_year():
     models = _build([_version(1, 2019, "RAV 4 HYBRID", 100, 150_000)])
 
     assert models[0].id == "טויוטה-rav-4-2019"
+
+
+def test_model_without_a_display_name_stops_with_the_name_in_the_message():
+    with pytest.raises(ValueError, match="HILUX"):
+        _build([_version(1, 2019, "HILUX", 100, 150_000)])

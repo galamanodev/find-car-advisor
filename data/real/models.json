@@ -2,7 +2,7 @@
  {
   "id": "טויוטה-corolla-2012",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2012,
   "trim": "SUN PLUS 4",
   "estimated_price": 20800,
@@ -15,7 +15,7 @@
  {
   "id": "טויוטה-corolla-2013",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2013,
   "trim": "SUN",
   "estimated_price": 24000,
@@ -28,7 +28,7 @@
  {
   "id": "טויוטה-corolla-2014",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2014,
   "trim": "SUN",
   "estimated_price": 27500,
@@ -41,7 +41,7 @@
  {
   "id": "טויוטה-corolla-2015",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2015,
   "trim": "SUN FL6",
   "estimated_price": 31500,
@@ -54,7 +54,7 @@
  {
   "id": "טויוטה-corolla-2016",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2016,
   "trim": "SUN",
   "estimated_price": 35700,
@@ -67,7 +67,7 @@
  {
   "id": "טויוטה-corolla-2017",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2017,
   "trim": "SUN",
   "estimated_price": 42000,
@@ -80,7 +80,7 @@
  {
   "id": "טויוטה-corolla-2018",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2018,
   "trim": "SUN",
   "estimated_price": 47500,
@@ -93,7 +93,7 @@
  {
   "id": "טויוטה-corolla-2019",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2019,
   "trim": "SUN",
   "estimated_price": 56600,
@@ -106,7 +106,7 @@
  {
   "id": "טויוטה-corolla-2020",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2020,
   "trim": "SUN",
   "estimated_price": 65100,
@@ -119,7 +119,7 @@
  {
   "id": "טויוטה-corolla-2021",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2021,
   "trim": "SUN",
   "estimated_price": 74300,
@@ -132,7 +132,7 @@
  {
   "id": "טויוטה-corolla-2022",
   "manufacturer": "טויוטה",
-  "name": "COROLLA",
+  "name": "קורולה",
   "year": 2022,
   "trim": "SUN",
   "estimated_price": 87000,
@@ -145,7 +145,7 @@
  {
   "id": "קיה-picanto-2012",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2012,
   "trim": "EX",
   "estimated_price": 11300,
@@ -158,7 +158,7 @@
  {
   "id": "קיה-picanto-2013",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2013,
   "trim": "EX",
   "estimated_price": 14000,
@@ -171,7 +171,7 @@
  {
   "id": "קיה-picanto-2014",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2014,
   "trim": "LX",
   "estimated_price": 16300,
@@ -184,7 +184,7 @@
  {
   "id": "קיה-picanto-2015",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2015,
   "trim": "LX",
   "estimated_price": 18500,
@@ -197,7 +197,7 @@
  {
   "id": "קיה-picanto-2016",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2016,
   "trim": "LX",
   "estimated_price": 20800,
@@ -210,7 +210,7 @@
  {
   "id": "קיה-picanto-2017",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2017,
   "trim": "LX",
   "estimated_price": 24100,
@@ -223,7 +223,7 @@
  {
   "id": "קיה-picanto-2018",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2018,
   "trim": "LX",
   "estimated_price": 27600,
@@ -236,7 +236,7 @@
  {
   "id": "קיה-picanto-2019",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2019,
   "trim": "LX",
   "estimated_price": 31600,
@@ -249,7 +249,7 @@
  {
   "id": "קיה-picanto-2020",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2020,
   "trim": "LX",
   "estimated_price": 37400,
@@ -262,7 +262,7 @@
  {
   "id": "קיה-picanto-2021",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2021,
   "trim": "LX",
   "estimated_price": 44300,
@@ -275,7 +275,7 @@
  {
   "id": "קיה-picanto-2022",
   "manufacturer": "קיה",
-  "name": "PICANTO",
+  "name": "פיקנטו",
   "year": 2022,
   "trim": "LX",
   "estimated_price": 51400,
@@ -288,7 +288,7 @@
  {
   "id": "קיה-sportage-2012",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2012,
   "trim": "EX",
   "estimated_price": 28900,
@@ -301,7 +301,7 @@
  {
   "id": "קיה-sportage-2013",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2013,
   "trim": "EX",
   "estimated_price": 33100,
@@ -314,7 +314,7 @@
  {
   "id": "קיה-sportage-2014",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2014,
   "trim": "URBAN",
   "estimated_price": 36500,
@@ -327,7 +327,7 @@
  {
   "id": "קיה-sportage-2015",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2015,
   "trim": "URBAN",
   "estimated_price": 40100,
@@ -340,7 +340,7 @@
  {
   "id": "קיה-sportage-2016",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2016,
   "trim": "URBAN",
   "estimated_price": 45300,
@@ -353,7 +353,7 @@
  {
   "id": "קיה-sportage-2017",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2017,
   "trim": "URBAN",
   "estimated_price": 51900,
@@ -366,7 +366,7 @@
  {
   "id": "קיה-sportage-2018",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2018,
   "trim": "URBAN",
   "estimated_price": 57400,
@@ -379,7 +379,7 @@
  {
   "id": "קיה-sportage-2019",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2019,
   "trim": "URBAN",
   "estimated_price": 64900,
@@ -392,7 +392,7 @@
  {
   "id": "קיה-sportage-2020",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2020,
   "trim": "URBAN",
   "estimated_price": 73400,
@@ -405,7 +405,7 @@
  {
   "id": "קיה-sportage-2021",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2021,
   "trim": "URBAN",
   "estimated_price": 84800,
@@ -418,7 +418,7 @@
  {
   "id": "קיה-sportage-2022",
   "manufacturer": "קיה",
-  "name": "SPORTAGE",
+  "name": "ספורטז'",
   "year": 2022,
   "trim": "URBAN",
   "estimated_price": 112200,
@@ -431,7 +431,7 @@
  {
   "id": "סקודה-octavia-2012",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2012,
   "trim": "AMBIENTE",
   "estimated_price": 24600,
@@ -444,7 +444,7 @@
  {
   "id": "סקודה-octavia-2013",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2013,
   "trim": "AMBITION",
   "estimated_price": 29200,
@@ -457,7 +457,7 @@
  {
   "id": "סקודה-octavia-2014",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2014,
   "trim": "AMBITION",
   "estimated_price": 33400,
@@ -470,7 +470,7 @@
  {
   "id": "סקודה-octavia-2015",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2015,
   "trim": "AMBITION",
   "estimated_price": 37700,
@@ -483,7 +483,7 @@
  {
   "id": "סקודה-octavia-2016",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2016,
   "trim": "AMBITION",
   "estimated_price": 41000,
@@ -496,7 +496,7 @@
  {
   "id": "סקודה-octavia-2017",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2017,
   "trim": "AMBITION",
   "estimated_price": 50100,
@@ -509,7 +509,7 @@
  {
   "id": "סקודה-octavia-2018",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2018,
   "trim": "AMBITION",
   "estimated_price": 55900,
@@ -522,7 +522,7 @@
  {
   "id": "סקודה-octavia-2019",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2019,
   "trim": "AMBITION",
   "estimated_price": 63600,
@@ -535,7 +535,7 @@
  {
   "id": "סקודה-octavia-2020",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2020,
   "trim": "AMBITION",
   "estimated_price": 74600,
@@ -548,7 +548,7 @@
  {
   "id": "סקודה-octavia-2021",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2021,
   "trim": "AMBITION",
   "estimated_price": 88400,
@@ -561,7 +561,7 @@
  {
   "id": "סקודה-octavia-2022",
   "manufacturer": "סקודה",
-  "name": "OCTAVIA",
+  "name": "אוקטביה",
   "year": 2022,
   "trim": "AMBITION",
   "estimated_price": 103900,
@@ -574,7 +574,7 @@
  {
   "id": "יונדאי-i10-2012",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2012,
   "trim": "INSPIRE",
   "estimated_price": 13400,
@@ -587,7 +587,7 @@
  {
   "id": "יונדאי-i10-2013",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2013,
   "trim": "INSPIRE",
   "estimated_price": 13000,
@@ -600,7 +600,7 @@
  {
   "id": "יונדאי-i10-2014",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2014,
   "trim": "INSIGHT",
   "estimated_price": 15100,
@@ -613,7 +613,7 @@
  {
   "id": "יונדאי-i10-2015",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2015,
   "trim": "SUPREME",
   "estimated_price": 17200,
@@ -626,7 +626,7 @@
  {
   "id": "יונדאי-i10-2016",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2016,
   "trim": "SUPREME",
   "estimated_price": 20300,
@@ -639,7 +639,7 @@
  {
   "id": "יונדאי-i10-2017",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2017,
   "trim": "INSPIRE",
   "estimated_price": 23400,
@@ -652,7 +652,7 @@
  {
   "id": "יונדאי-i10-2018",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2018,
   "trim": "PRIME",
   "estimated_price": 27200,
@@ -665,7 +665,7 @@
  {
   "id": "יונדאי-i10-2019",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2019,
   "trim": "PRIME",
   "estimated_price": 31800,
@@ -678,7 +678,7 @@
  {
   "id": "יונדאי-i10-2020",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2020,
   "trim": "PRIME",
   "estimated_price": 37500,
@@ -691,7 +691,7 @@
  {
   "id": "יונדאי-i10-2021",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2021,
   "trim": "PRIME",
   "estimated_price": 42300,
@@ -704,7 +704,7 @@
  {
   "id": "יונדאי-i10-2022",
   "manufacturer": "יונדאי",
-  "name": "I10",
+  "name": "i10",
   "year": 2022,
   "trim": "PRIME",
   "estimated_price": 49400,
@@ -717,7 +717,7 @@
  {
   "id": "מיצובישי-outlander-2012",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2012,
   "trim": "INVITE",
   "estimated_price": 31500,
@@ -730,7 +730,7 @@
  {
   "id": "מיצובישי-outlander-2013",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2013,
   "trim": "INSTYLE",
   "estimated_price": 35200,
@@ -743,7 +743,7 @@
  {
   "id": "מיצובישי-outlander-2014",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2014,
   "trim": "INSTYLE",
   "estimated_price": 39000,
@@ -756,7 +756,7 @@
  {
   "id": "מיצובישי-outlander-2015",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2015,
   "trim": "INSTYLE",
   "estimated_price": 44600,
@@ -769,7 +769,7 @@
  {
   "id": "מיצובישי-outlander-2016",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2016,
   "trim": "INSTYLE",
   "estimated_price": 50100,
@@ -782,7 +782,7 @@
  {
   "id": "מיצובישי-outlander-2017",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2017,
   "trim": "INSTYLE",
   "estimated_price": 59700,
@@ -795,7 +795,7 @@
  {
   "id": "מיצובישי-outlander-2018",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2018,
   "trim": "INSTYLE",
   "estimated_price": 65100,
@@ -808,7 +808,7 @@
  {
   "id": "מיצובישי-outlander-2019",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2019,
   "trim": "INSTYLE",
   "estimated_price": 76300,
@@ -821,7 +821,7 @@
  {
   "id": "מיצובישי-outlander-2020",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2020,
   "trim": "INSTYLE",
   "estimated_price": 88800,
@@ -834,7 +834,7 @@
  {
   "id": "מיצובישי-outlander-2021",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2021,
   "trim": "INSTYLE",
   "estimated_price": 106200,
@@ -847,7 +847,7 @@
  {
   "id": "מיצובישי-outlander-2022",
   "manufacturer": "מיצובישי",
-  "name": "OUTLANDER",
+  "name": "אאוטלנדר",
   "year": 2022,
   "trim": "INSTYLE",
   "estimated_price": 137300,
@@ -860,7 +860,7 @@
  {
   "id": "יונדאי-tucson-2015",
   "manufacturer": "יונדאי",
-  "name": "TUCSON",
+  "name": "טוסון",
   "year": 2015,
   "trim": "PRIME",
   "estimated_price": 38300,
@@ -873,7 +873,7 @@
  {
   "id": "יונדאי-tucson-2016",
   "manufacturer": "יונדאי",
-  "name": "TUCSON",
+  "name": "טוסון",
   "year": 2016,
   "trim": "OPEN SKY",
   "estimated_price": 44200,
@@ -886,7 +886,7 @@
  {
   "id": "יונדאי-tucson-2017",
   "manufacturer": "יונדאי",
-  "name": "TUCSON",
+  "name": "טוסון",
   "year": 2017,
   "trim": "OPEN SKY",
   "estimated_price": 52900,
@@ -899,7 +899,7 @@
  {
   "id": "יונדאי-tucson-2018",
   "manufacturer": "יונדאי",
-  "name": "TUCSON",
+  "name": "טוסון",
   "year": 2018,
   "trim": "PRIME PLUS",
   "estimated_price": 59100,
@@ -912,7 +912,7 @@
  {
   "id": "יונדאי-tucson-2019",
   "manufacturer": "יונדאי",
-  "name": "TUCSON",
+  "name": "טוסון",
   "year": 2019,
   "trim": "PRIME PLUS",
   "estimated_price": 67600,
@@ -925,7 +925,7 @@
  {
   "id": "יונדאי-tucson-2020",
   "manufacturer": "יונדאי",
-  "name": "TUCSON",
+  "name": "טוסון",
   "year": 2020,
   "trim": "PRIME PLUS",
   "estimated_price": 79700,
@@ -938,7 +938,7 @@
  {
   "id": "יונדאי-tucson-2021",
   "manufacturer": "יונדאי",
-  "name": "TUCSON",
+  "name": "טוסון",
   "year": 2021,
   "trim": "PREMIUM",
   "estimated_price": 103100,
@@ -951,7 +951,7 @@
  {
   "id": "יונדאי-tucson-2022",
   "manufacturer": "יונדאי",
-  "name": "TUCSON",
+  "name": "טוסון",
   "year": 2022,
   "trim": "ELITE",
   "estimated_price": 131400,
@@ -964,7 +964,7 @@
  {
   "id": "יונדאי-ioniq-2016",
   "manufacturer": "יונדאי",
-  "name": "IONIQ",
+  "name": "איוניק",
   "year": 2016,
   "trim": "SUPREME",
   "estimated_price": 38100,
@@ -977,7 +977,7 @@
  {
   "id": "יונדאי-ioniq-2017",
   "manufacturer": "יונדאי",
-  "name": "IONIQ",
+  "name": "איוניק",
   "year": 2017,
   "trim": "PREMIUM",
   "estimated_price": 44400,
@@ -990,7 +990,7 @@
  {
   "id": "יונדאי-ioniq-2018",
   "manufacturer": "יונדאי",
-  "name": "IONIQ",
+  "name": "איוניק",
   "year": 2018,
   "trim": "PREMIUM",
   "estimated_price": 49800,
@@ -1003,7 +1003,7 @@
  {
   "id": "יונדאי-ioniq-2019",
   "manufacturer": "יונדאי",
-  "name": "IONIQ",
+  "name": "איוניק",
   "year": 2019,
   "trim": "PREMIUM",
   "estimated_price": 56600,
@@ -1016,7 +1016,7 @@
  {
   "id": "יונדאי-ioniq-2020",
   "manufacturer": "יונדאי",
-  "name": "IONIQ",
+  "name": "איוניק",
   "year": 2020,
   "trim": "PREMIUM FL",
   "estimated_price": 69400,
@@ -1029,7 +1029,7 @@
  {
   "id": "יונדאי-ioniq-2021",
   "manufacturer": "יונדאי",
-  "name": "IONIQ",
+  "name": "איוניק",
   "year": 2021,
   "trim": "PREMIUM FL",
   "estimated_price": 78100,
@@ -1042,7 +1042,7 @@
  {
   "id": "יונדאי-ioniq-2022",
   "manufacturer": "יונדאי",
-  "name": "IONIQ",
+  "name": "איוניק",
   "year": 2022,
   "trim": "PREMIUM FL",
   "estimated_price": 101900,
@@ -1055,7 +1055,7 @@
  {
   "id": "יונדאי-i20-2012",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2012,
   "trim": "INSPIRE",
   "estimated_price": 17000,
@@ -1068,7 +1068,7 @@
  {
   "id": "יונדאי-i20-2013",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2013,
   "trim": "INSIGHT",
   "estimated_price": 18800,
@@ -1081,7 +1081,7 @@
  {
   "id": "יונדאי-i20-2014",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2014,
   "trim": "INSIGHT",
   "estimated_price": 20700,
@@ -1094,7 +1094,7 @@
  {
   "id": "יונדאי-i20-2015",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2015,
   "trim": "INSPIRE",
   "estimated_price": 24300,
@@ -1107,7 +1107,7 @@
  {
   "id": "יונדאי-i20-2016",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2016,
   "trim": "INSPIRE",
   "estimated_price": 29200,
@@ -1120,7 +1120,7 @@
  {
   "id": "יונדאי-i20-2017",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2017,
   "trim": "INSPIRE",
   "estimated_price": 32300,
@@ -1133,7 +1133,7 @@
  {
   "id": "יונדאי-i20-2018",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2018,
   "trim": "INSPIRE",
   "estimated_price": 37200,
@@ -1146,7 +1146,7 @@
  {
   "id": "יונדאי-i20-2019",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2019,
   "trim": "PRIME",
   "estimated_price": 40600,
@@ -1159,7 +1159,7 @@
  {
   "id": "יונדאי-i20-2020",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2020,
   "trim": "INTENSE",
   "estimated_price": 47800,
@@ -1172,7 +1172,7 @@
  {
   "id": "יונדאי-i20-2021",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2021,
   "trim": "INTENSE",
   "estimated_price": 55900,
@@ -1185,7 +1185,7 @@
  {
   "id": "יונדאי-i20-2022",
   "manufacturer": "יונדאי",
-  "name": "I20",
+  "name": "i20",
   "year": 2022,
   "trim": "PRIME",
   "estimated_price": 65400,
@@ -1198,7 +1198,7 @@
  {
   "id": "טויוטה-yaris-2012",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2012,
   "trim": "STYLE",
   "estimated_price": 16700,
@@ -1211,7 +1211,7 @@
  {
   "id": "טויוטה-yaris-2013",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2013,
   "trim": "STYLE",
   "estimated_price": 19600,
@@ -1224,7 +1224,7 @@
  {
   "id": "טויוטה-yaris-2014",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2014,
   "trim": "STYLE",
   "estimated_price": 22500,
@@ -1237,7 +1237,7 @@
  {
   "id": "טויוטה-yaris-2015",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2015,
   "trim": "SOL",
   "estimated_price": 25600,
@@ -1250,7 +1250,7 @@
  {
   "id": "טויוטה-yaris-2016",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2016,
   "trim": "STYLE",
   "estimated_price": 29300,
@@ -1263,7 +1263,7 @@
  {
   "id": "טויוטה-yaris-2017",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2017,
   "trim": "STYLE",
   "estimated_price": 33400,
@@ -1276,7 +1276,7 @@
  {
   "id": "טויוטה-yaris-2018",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2018,
   "trim": "BLACKTOP",
   "estimated_price": 38100,
@@ -1289,7 +1289,7 @@
  {
   "id": "טויוטה-yaris-2019",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2019,
   "trim": "SOL",
   "estimated_price": 44400,
@@ -1302,7 +1302,7 @@
  {
   "id": "טויוטה-yaris-2020",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2020,
   "trim": "STYLE",
   "estimated_price": 51200,
@@ -1315,7 +1315,7 @@
  {
   "id": "טויוטה-yaris-2021",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2021,
   "trim": "STYLE",
   "estimated_price": 61600,
@@ -1328,7 +1328,7 @@
  {
   "id": "טויוטה-yaris-2022",
   "manufacturer": "טויוטה",
-  "name": "YARIS",
+  "name": "יאריס",
   "year": 2022,
   "trim": "STYLE",
   "estimated_price": 75800,
@@ -1341,7 +1341,7 @@
  {
   "id": "מזדה-mazda-3-2012",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2012,
   "trim": "ACTIVE",
   "estimated_price": 22200,
@@ -1354,7 +1354,7 @@
  {
   "id": "מזדה-mazda-3-2013",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2013,
   "trim": "ACTIVE",
   "estimated_price": 24500,
@@ -1367,7 +1367,7 @@
  {
   "id": "מזדה-mazda-3-2014",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2014,
   "trim": "ACTIVE",
   "estimated_price": 28600,
@@ -1380,7 +1380,7 @@
  {
   "id": "מזדה-mazda-3-2015",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2015,
   "trim": "ACTIVE",
   "estimated_price": 33100,
@@ -1393,7 +1393,7 @@
  {
   "id": "מזדה-mazda-3-2016",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2016,
   "trim": "ACTIVE",
   "estimated_price": 37200,
@@ -1406,7 +1406,7 @@
  {
   "id": "מזדה-mazda-3-2017",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2017,
   "trim": "SPORT",
   "estimated_price": 42900,
@@ -1419,7 +1419,7 @@
  {
   "id": "מזדה-mazda-3-2018",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2018,
   "trim": "SPORT",
   "estimated_price": 48800,
@@ -1432,7 +1432,7 @@
  {
   "id": "מזדה-mazda-3-2019",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2019,
   "trim": "SPORT",
   "estimated_price": 57400,
@@ -1445,7 +1445,7 @@
  {
   "id": "מזדה-mazda-3-2020",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2020,
   "trim": "COMFORT",
   "estimated_price": 67300,
@@ -1458,7 +1458,7 @@
  {
   "id": "מזדה-mazda-3-2021",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2021,
   "trim": "SPIRIT",
   "estimated_price": 78600,
@@ -1471,7 +1471,7 @@
  {
   "id": "מזדה-mazda-3-2022",
   "manufacturer": "מזדה",
-  "name": "MAZDA 3",
+  "name": "3",
   "year": 2022,
   "trim": "COMFORT",
   "estimated_price": 95600,
@@ -1484,7 +1484,7 @@
  {
   "id": "סיאט-ibiza-2012",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2012,
   "trim": "IE REFERENCE",
   "estimated_price": 19100,
@@ -1497,7 +1497,7 @@
  {
   "id": "סיאט-ibiza-2013",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2013,
   "trim": "REFERENCE",
   "estimated_price": 21400,
@@ -1510,7 +1510,7 @@
  {
   "id": "סיאט-ibiza-2014",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2014,
   "trim": "AM5",
   "estimated_price": 23400,
@@ -1523,7 +1523,7 @@
  {
   "id": "סיאט-ibiza-2015",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2015,
   "trim": "AM5",
   "estimated_price": 24000,
@@ -1536,7 +1536,7 @@
  {
   "id": "סיאט-ibiza-2016",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2016,
   "trim": "STYLE",
   "estimated_price": 28300,
@@ -1549,7 +1549,7 @@
  {
   "id": "סיאט-ibiza-2017",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2017,
   "trim": "STYLE",
   "estimated_price": 31600,
@@ -1562,7 +1562,7 @@
  {
   "id": "סיאט-ibiza-2018",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2018,
   "trim": "STYLE",
   "estimated_price": 37500,
@@ -1575,7 +1575,7 @@
  {
   "id": "סיאט-ibiza-2019",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2019,
   "trim": "STYLE",
   "estimated_price": 42500,
@@ -1588,7 +1588,7 @@
  {
   "id": "סיאט-ibiza-2020",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2020,
   "trim": "REFERENCE",
   "estimated_price": 46800,
@@ -1601,7 +1601,7 @@
  {
   "id": "סיאט-ibiza-2021",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2021,
   "trim": "REFERENCE",
   "estimated_price": 58600,
@@ -1614,7 +1614,7 @@
  {
   "id": "סיאט-ibiza-2022",
   "manufacturer": "סיאט",
-  "name": "IBIZA",
+  "name": "איביזה",
   "year": 2022,
   "trim": "FR",
   "estimated_price": 69300,
@@ -1913,7 +1913,7 @@
  {
   "id": "קיה-niro-2016",
   "manufacturer": "קיה",
-  "name": "NIRO",
+  "name": "נירו",
   "year": 2016,
   "trim": "EX",
   "estimated_price": 39000,
@@ -1926,7 +1926,7 @@
  {
   "id": "קיה-niro-2017",
   "manufacturer": "קיה",
-  "name": "NIRO",
+  "name": "נירו",
   "year": 2017,
   "trim": "EX",
   "estimated_price": 43300,
@@ -1939,7 +1939,7 @@
  {
   "id": "קיה-niro-2018",
   "manufacturer": "קיה",
-  "name": "NIRO",
+  "name": "נירו",
   "year": 2018,
   "trim": "EX",
   "estimated_price": 50500,
@@ -1952,7 +1952,7 @@
  {
   "id": "קיה-niro-2019",
   "manufacturer": "קיה",
-  "name": "NIRO",
+  "name": "נירו",
   "year": 2019,
   "trim": "EX",
   "estimated_price": 64100,
@@ -1965,7 +1965,7 @@
  {
   "id": "קיה-niro-2020",
   "manufacturer": "קיה",
-  "name": "NIRO",
+  "name": "נירו",
   "year": 2020,
   "trim": "LX",
   "estimated_price": 72500,
@@ -1978,7 +1978,7 @@
  {
   "id": "קיה-niro-2021",
   "manufacturer": "קיה",
-  "name": "NIRO",
+  "name": "נירו",
   "year": 2021,
   "trim": "LX",
   "estimated_price": 84500,
@@ -1991,7 +1991,7 @@
  {
   "id": "קיה-niro-2022",
   "manufacturer": "קיה",
-  "name": "NIRO",
+  "name": "נירו",
   "year": 2022,
   "trim": "LX",
   "estimated_price": 111200,
@@ -2004,7 +2004,7 @@
  {
   "id": "טויוטה-rav-4-2012",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2012,
   "trim": "GLI",
   "estimated_price": 31800,
@@ -2017,7 +2017,7 @@
  {
   "id": "טויוטה-rav-4-2013",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2013,
   "trim": "PREMIUM",
   "estimated_price": 35700,
@@ -2030,7 +2030,7 @@
  {
   "id": "טויוטה-rav-4-2014",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2014,
   "trim": "GLI",
   "estimated_price": 38600,
@@ -2043,7 +2043,7 @@
  {
   "id": "טויוטה-rav-4-2015",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2015,
   "trim": "GLI E6",
   "estimated_price": 43300,
@@ -2056,7 +2056,7 @@
  {
   "id": "טויוטה-rav-4-2016",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2016,
   "trim": "GLI MC",
   "estimated_price": 50200,
@@ -2069,7 +2069,7 @@
  {
   "id": "טויוטה-rav-4-2017",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2017,
   "trim": "GLI MC",
   "estimated_price": 59500,
@@ -2082,7 +2082,7 @@
  {
   "id": "טויוטה-rav-4-2018",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2018,
   "trim": "PREMIUM TSS",
   "estimated_price": 65500,
@@ -2095,7 +2095,7 @@
  {
   "id": "טויוטה-rav-4-2019",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2019,
   "trim": "E-MOTION",
   "estimated_price": 77700,
@@ -2108,7 +2108,7 @@
  {
   "id": "טויוטה-rav-4-2020",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2020,
   "trim": "E-MOTION",
   "estimated_price": 94600,
@@ -2121,7 +2121,7 @@
  {
   "id": "טויוטה-rav-4-2021",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2021,
   "trim": "E-XPERIENCE",
   "estimated_price": 121100,
@@ -2134,7 +2134,7 @@
  {
   "id": "טויוטה-rav-4-2022",
   "manufacturer": "טויוטה",
-  "name": "RAV 4",
+  "name": "RAV4",
   "year": 2022,
   "trim": "E-XPERIENCE",
   "estimated_price": 138900,
@@ -2147,7 +2147,7 @@
  {
   "id": "מזדה-mazda-2-2012",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2012,
   "trim": "ACTIVE",
   "estimated_price": 18000,
@@ -2160,7 +2160,7 @@
  {
   "id": "מזדה-mazda-2-2013",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2013,
   "trim": "DYNAMIC",
   "estimated_price": 20500,
@@ -2173,7 +2173,7 @@
  {
   "id": "מזדה-mazda-2-2014",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2014,
   "trim": "DYNAMIC",
   "estimated_price": 23800,
@@ -2186,7 +2186,7 @@
  {
   "id": "מזדה-mazda-2-2015",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2015,
   "trim": "DYNAMIC",
   "estimated_price": 27100,
@@ -2199,7 +2199,7 @@
  {
   "id": "מזדה-mazda-2-2016",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2016,
   "trim": "DYNAMIC",
   "estimated_price": 30600,
@@ -2212,7 +2212,7 @@
  {
   "id": "מזדה-mazda-2-2017",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2017,
   "trim": "DYNAMIC",
   "estimated_price": 34500,
@@ -2225,7 +2225,7 @@
  {
   "id": "מזדה-mazda-2-2018",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2018,
   "trim": "DYNAMIC",
   "estimated_price": 39000,
@@ -2238,7 +2238,7 @@
  {
   "id": "מזדה-mazda-2-2019",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2019,
   "trim": "DYNAMIC",
   "estimated_price": 45600,
@@ -2251,7 +2251,7 @@
  {
   "id": "מזדה-mazda-2-2020",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2020,
   "trim": "DYNAMIC",
   "estimated_price": 52300,
@@ -2264,7 +2264,7 @@
  {
   "id": "מזדה-mazda-2-2021",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2021,
   "trim": "DYNAMIC",
   "estimated_price": 58500,
@@ -2277,7 +2277,7 @@
  {
   "id": "מזדה-mazda-2-2022",
   "manufacturer": "מזדה",
-  "name": "MAZDA 2",
+  "name": "2",
   "year": 2022,
   "trim": "DYNAMIC",
   "estimated_price": 67500,
@@ -2290,7 +2290,7 @@
  {
   "id": "ניסאן-qashqai-2012",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2012,
   "trim": "VISIA",
   "estimated_price": 30200,
@@ -2303,7 +2303,7 @@
  {
   "id": "ניסאן-qashqai-2013",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2013,
   "trim": "VISIA",
   "estimated_price": 33400,
@@ -2316,7 +2316,7 @@
  {
   "id": "ניסאן-qashqai-2014",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2014,
   "trim": "VISIA",
   "estimated_price": 35600,
@@ -2329,7 +2329,7 @@
  {
   "id": "ניסאן-qashqai-2015",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2015,
   "trim": "ACENTA SV",
   "estimated_price": 41800,
@@ -2342,7 +2342,7 @@
  {
   "id": "ניסאן-qashqai-2016",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2016,
   "trim": "VISIA",
   "estimated_price": 45700,
@@ -2355,7 +2355,7 @@
  {
   "id": "ניסאן-qashqai-2017",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2017,
   "trim": "VISIA",
   "estimated_price": 49200,
@@ -2368,7 +2368,7 @@
  {
   "id": "ניסאן-qashqai-2018",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2018,
   "trim": "ACENTA",
   "estimated_price": 53900,
@@ -2381,7 +2381,7 @@
  {
   "id": "ניסאן-qashqai-2019",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2019,
   "trim": "ACENTA",
   "estimated_price": 62100,
@@ -2394,7 +2394,7 @@
  {
   "id": "ניסאן-qashqai-2020",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2020,
   "trim": "ACENTA",
   "estimated_price": 72200,
@@ -2407,7 +2407,7 @@
  {
   "id": "ניסאן-qashqai-2021",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2021,
   "trim": "ACENTA TOP",
   "estimated_price": 84900,
@@ -2420,7 +2420,7 @@
  {
   "id": "ניסאן-qashqai-2022",
   "manufacturer": "ניסאן",
-  "name": "QASHQAI",
+  "name": "קשקאי",
   "year": 2022,
   "trim": "TEKNA",
   "estimated_price": 107200,
@@ -2511,7 +2511,7 @@
  {
   "id": "יונדאי-i25-2012",
   "manufacturer": "יונדאי",
-  "name": "I25",
+  "name": "i25",
   "year": 2012,
   "trim": "INSPIRE",
   "estimated_price": 17800,
@@ -2524,7 +2524,7 @@
  {
   "id": "יונדאי-i25-2013",
   "manufacturer": "יונדאי",
-  "name": "I25",
+  "name": "i25",
   "year": 2013,
   "trim": "INSPIRE",
   "estimated_price": 20900,
@@ -2537,7 +2537,7 @@
  {
   "id": "יונדאי-i25-2014",
   "manufacturer": "יונדאי",
-  "name": "I25",
+  "name": "i25",
   "year": 2014,
   "trim": "INSPIRE",
   "estimated_price": 24000,
@@ -2550,7 +2550,7 @@
  {
   "id": "יונדאי-i25-2015",
   "manufacturer": "יונדאי",
-  "name": "I25",
+  "name": "i25",
   "year": 2015,
   "trim": "INSPIRE",
   "estimated_price": 28100,
@@ -2563,7 +2563,7 @@
  {
   "id": "יונדאי-i25-2016",
   "manufacturer": "יונדאי",
-  "name": "I25",
+  "name": "i25",
   "year": 2016,
   "trim": "INSPIRE",
   "estimated_price": 31600,
@@ -2576,7 +2576,7 @@
  {
   "id": "יונדאי-i25-2017",
   "manufacturer": "יונדאי",
-  "name": "I25",
+  "name": "i25",
   "year": 2017,
   "trim": "INSPIRE",
   "estimated_price": 36800,
@@ -2589,7 +2589,7 @@
  {
   "id": "יונדאי-i25-2018",
   "manufacturer": "יונדאי",
-  "name": "I25",
+  "name": "i25",
   "year": 2018,
   "trim": "INSPIRE",
   "estimated_price": 41900,
@@ -2602,7 +2602,7 @@
  {
   "id": "יונדאי-i25-2019",
   "manufacturer": "יונדאי",
-  "name": "I25",
+  "name": "i25",
   "year": 2019,
   "trim": "PREMIUM",
   "estimated_price": 48000,
@@ -2615,7 +2615,7 @@
  {
   "id": "שברולט-spark-2012",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2012,
   "trim": "LS",
   "estimated_price": 11300,
@@ -2628,7 +2628,7 @@
  {
   "id": "שברולט-spark-2013",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2013,
   "trim": "LT",
   "estimated_price": 12100,
@@ -2641,7 +2641,7 @@
  {
   "id": "שברולט-spark-2014",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2014,
   "trim": "LS",
   "estimated_price": 13600,
@@ -2654,7 +2654,7 @@
  {
   "id": "שברולט-spark-2015",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2015,
   "trim": "LS",
   "estimated_price": 15700,
@@ -2667,7 +2667,7 @@
  {
   "id": "שברולט-spark-2016",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2016,
   "trim": "LT",
   "estimated_price": 20200,
@@ -2680,7 +2680,7 @@
  {
   "id": "שברולט-spark-2017",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2017,
   "trim": "LT",
   "estimated_price": 24300,
@@ -2693,7 +2693,7 @@
  {
   "id": "שברולט-spark-2018",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2018,
   "trim": "LT",
   "estimated_price": 27500,
@@ -2706,7 +2706,7 @@
  {
   "id": "שברולט-spark-2019",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2019,
   "trim": "LT PLUS",
   "estimated_price": 33800,
@@ -2719,7 +2719,7 @@
  {
   "id": "שברולט-spark-2020",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2020,
   "trim": "LT PLUS",
   "estimated_price": 38700,
@@ -2732,7 +2732,7 @@
  {
   "id": "שברולט-spark-2021",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2021,
   "trim": "LT PLUS",
   "estimated_price": 44100,
@@ -2745,7 +2745,7 @@
  {
   "id": "שברולט-spark-2022",
   "manufacturer": "שברולט",
-  "name": "SPARK",
+  "name": "ספארק",
   "year": 2022,
   "trim": "LT PLUS",
   "estimated_price": 54600,
@@ -2758,7 +2758,7 @@
  {
   "id": "ניסאן-micra-2012",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2012,
   "trim": "VISIA",
   "estimated_price": 15200,
@@ -2771,7 +2771,7 @@
  {
   "id": "ניסאן-micra-2013",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2013,
   "trim": "VISIA",
   "estimated_price": 17900,
@@ -2784,7 +2784,7 @@
  {
   "id": "ניסאן-micra-2014",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2014,
   "trim": "VISIA",
   "estimated_price": 19800,
@@ -2797,7 +2797,7 @@
  {
   "id": "ניסאן-micra-2015",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2015,
   "trim": "VISIA",
   "estimated_price": 22800,
@@ -2810,7 +2810,7 @@
  {
   "id": "ניסאן-micra-2016",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2016,
   "trim": "VISIA",
   "estimated_price": 25000,
@@ -2823,7 +2823,7 @@
  {
   "id": "ניסאן-micra-2017",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2017,
   "trim": "VISIA",
   "estimated_price": 27800,
@@ -2836,7 +2836,7 @@
  {
   "id": "ניסאן-micra-2018",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2018,
   "trim": "VISIA",
   "estimated_price": 31600,
@@ -2849,7 +2849,7 @@
  {
   "id": "ניסאן-micra-2019",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2019,
   "trim": "VISIA",
   "estimated_price": 37100,
@@ -2862,7 +2862,7 @@
  {
   "id": "ניסאן-micra-2020",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2020,
   "trim": "ACENTA",
   "estimated_price": 45500,
@@ -2875,7 +2875,7 @@
  {
   "id": "ניסאן-micra-2021",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2021,
   "trim": "ACENTA",
   "estimated_price": 53000,
@@ -2888,7 +2888,7 @@
  {
   "id": "ניסאן-micra-2022",
   "manufacturer": "ניסאן",
-  "name": "MICRA",
+  "name": "מיקרה",
   "year": 2022,
   "trim": "ACENTA PLUS",
   "estimated_price": 63900,
@@ -2901,7 +2901,7 @@
  {
   "id": "יונדאי-i35-2012",
   "manufacturer": "יונדאי",
-  "name": "I35",
+  "name": "i35",
   "year": 2012,
   "trim": "INSPIRE",
   "estimated_price": 20600,
@@ -2914,7 +2914,7 @@
  {
   "id": "יונדאי-i35-2013",
   "manufacturer": "יונדאי",
-  "name": "I35",
+  "name": "i35",
   "year": 2013,
   "trim": "INSPIRE",
   "estimated_price": 24400,
@@ -2927,7 +2927,7 @@
  {
   "id": "יונדאי-i35-2014",
   "manufacturer": "יונדאי",
-  "name": "I35",
+  "name": "i35",
   "year": 2014,
   "trim": "INSPIRE",
   "estimated_price": 27800,
@@ -2940,7 +2940,7 @@
  {
   "id": "יונדאי-i35-2015",
   "manufacturer": "יונדאי",
-  "name": "I35",
+  "name": "i35",
   "year": 2015,
   "trim": "INSPIRE",
   "estimated_price": 32600,
@@ -2953,7 +2953,7 @@
  {
   "id": "יונדאי-i35-2016",
   "manufacturer": "יונדאי",
-  "name": "I35",
+  "name": "i35",
   "year": 2016,
   "trim": "INSPIRE",
   "estimated_price": 36800,
@@ -3109,7 +3109,7 @@
  {
   "id": "הונדה-civic-2012",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2012,
   "trim": "COMFORT",
   "estimated_price": 24100,
@@ -3122,7 +3122,7 @@
  {
   "id": "הונדה-civic-2013",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2013,
   "trim": "COMFORT",
   "estimated_price": 27200,
@@ -3135,7 +3135,7 @@
  {
   "id": "הונדה-civic-2014",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2014,
   "trim": "COMFORT",
   "estimated_price": 31600,
@@ -3148,7 +3148,7 @@
  {
   "id": "הונדה-civic-2015",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2015,
   "trim": "COMFORT",
   "estimated_price": 34900,
@@ -3161,7 +3161,7 @@
  {
   "id": "הונדה-civic-2016",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2016,
   "trim": "COMFORT",
   "estimated_price": 40800,
@@ -3174,7 +3174,7 @@
  {
   "id": "הונדה-civic-2017",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2017,
   "trim": "COMFORT",
   "estimated_price": 47800,
@@ -3187,7 +3187,7 @@
  {
   "id": "הונדה-civic-2018",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2018,
   "trim": "ELEGANCE",
   "estimated_price": 53300,
@@ -3200,7 +3200,7 @@
  {
   "id": "הונדה-civic-2019",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2019,
   "trim": "ELEGANCE",
   "estimated_price": 63000,
@@ -3213,7 +3213,7 @@
  {
   "id": "הונדה-civic-2020",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2020,
   "trim": "SPORT",
   "estimated_price": 73100,
@@ -3226,7 +3226,7 @@
  {
   "id": "הונדה-civic-2021",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2021,
   "trim": "SPORT",
   "estimated_price": 101300,
@@ -3239,7 +3239,7 @@
  {
   "id": "הונדה-civic-2022",
   "manufacturer": "הונדה",
-  "name": "CIVIC",
+  "name": "סיוויק",
   "year": 2022,
   "trim": "SPORT",
   "estimated_price": 111800,
@@ -3252,7 +3252,7 @@
  {
   "id": "סקודה-kodiaq-2017",
   "manufacturer": "סקודה",
-  "name": "KODIAQ",
+  "name": "קודיאק",
   "year": 2017,
   "trim": "STYLE",
   "estimated_price": 66300,
@@ -3265,7 +3265,7 @@
  {
   "id": "סקודה-kodiaq-2018",
   "manufacturer": "סקודה",
-  "name": "KODIAQ",
+  "name": "קודיאק",
   "year": 2018,
   "trim": "STYLE",
   "estimated_price": 76300,
@@ -3278,7 +3278,7 @@
  {
   "id": "סקודה-kodiaq-2019",
   "manufacturer": "סקודה",
-  "name": "KODIAQ",
+  "name": "קודיאק",
   "year": 2019,
   "trim": "STYLE",
   "estimated_price": 86800,
@@ -3291,7 +3291,7 @@
  {
   "id": "סקודה-kodiaq-2020",
   "manufacturer": "סקודה",
-  "name": "KODIAQ",
+  "name": "קודיאק",
   "year": 2020,
   "trim": "STYLE",
   "estimated_price": 101700,
@@ -3304,7 +3304,7 @@
  {
   "id": "סקודה-kodiaq-2021",
   "manufacturer": "סקודה",
-  "name": "KODIAQ",
+  "name": "קודיאק",
   "year": 2021,
   "trim": "STYLE",
   "estimated_price": 119100,
@@ -3317,7 +3317,7 @@
  {
   "id": "סקודה-kodiaq-2022",
   "manufacturer": "סקודה",
-  "name": "KODIAQ",
+  "name": "קודיאק",
   "year": 2022,
   "trim": "STYLE",
   "estimated_price": 137300,
@@ -3330,7 +3330,7 @@
  {
   "id": "טויוטה-auris-2012",
   "manufacturer": "טויוטה",
-  "name": "AURIS",
+  "name": "אוריס",
   "year": 2012,
   "trim": "",
   "estimated_price": 21400,
@@ -3343,7 +3343,7 @@
  {
   "id": "טויוטה-auris-2013",
   "manufacturer": "טויוטה",
-  "name": "AURIS",
+  "name": "אוריס",
   "year": 2013,
   "trim": "",
   "estimated_price": 25700,
@@ -3356,7 +3356,7 @@
  {
   "id": "טויוטה-auris-2014",
   "manufacturer": "טויוטה",
-  "name": "AURIS",
+  "name": "אוריס",
   "year": 2014,
   "trim": "TS",
   "estimated_price": 29200,
@@ -3369,7 +3369,7 @@
  {
   "id": "טויוטה-auris-2015",
   "manufacturer": "טויוטה",
-  "name": "AURIS",
+  "name": "אוריס",
   "year": 2015,
   "trim": "TS",
   "estimated_price": 33200,
@@ -3382,7 +3382,7 @@
  {
   "id": "טויוטה-auris-2016",
   "manufacturer": "טויוטה",
-  "name": "AURIS",
+  "name": "אוריס",
   "year": 2016,
   "trim": "TS",
   "estimated_price": 37200,
@@ -3395,7 +3395,7 @@
  {
   "id": "טויוטה-auris-2017",
   "manufacturer": "טויוטה",
-  "name": "AURIS",
+  "name": "אוריס",
   "year": 2017,
   "trim": "TS TSS",
   "estimated_price": 43300,
@@ -3408,7 +3408,7 @@
  {
   "id": "טויוטה-auris-2018",
   "manufacturer": "טויוטה",
-  "name": "AURIS",
+  "name": "אוריס",
   "year": 2018,
   "trim": "TS",
   "estimated_price": 49300,
@@ -3421,7 +3421,7 @@
  {
   "id": "טויוטה-auris-2019",
   "manufacturer": "טויוטה",
-  "name": "AURIS",
+  "name": "אוריס",
   "year": 2019,
   "trim": "TS",
   "estimated_price": 56300,
@@ -3434,7 +3434,7 @@
  {
   "id": "מיצובישי-space-star-2013",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2013,
   "trim": "INSTYLE",
   "estimated_price": 14200,
@@ -3447,7 +3447,7 @@
  {
   "id": "מיצובישי-space-star-2014",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2014,
   "trim": "INSTYLE",
   "estimated_price": 15800,
@@ -3460,7 +3460,7 @@
  {
   "id": "מיצובישי-space-star-2015",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2015,
   "trim": "INSTYLE",
   "estimated_price": 18300,
@@ -3473,7 +3473,7 @@
  {
   "id": "מיצובישי-space-star-2016",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2016,
   "trim": "INSTYLE",
   "estimated_price": 20800,
@@ -3486,7 +3486,7 @@
  {
   "id": "מיצובישי-space-star-2017",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2017,
   "trim": "INSTYLE",
   "estimated_price": 22600,
@@ -3499,7 +3499,7 @@
  {
   "id": "מיצובישי-space-star-2018",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2018,
   "trim": "INSTYLE",
   "estimated_price": 27900,
@@ -3512,7 +3512,7 @@
  {
   "id": "מיצובישי-space-star-2019",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2019,
   "trim": "INSTYLE",
   "estimated_price": 33000,
@@ -3525,7 +3525,7 @@
  {
   "id": "מיצובישי-space-star-2020",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2020,
   "trim": "SUPREME",
   "estimated_price": 38000,
@@ -3538,7 +3538,7 @@
  {
   "id": "מיצובישי-space-star-2021",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2021,
   "trim": "SUPREME",
   "estimated_price": 43700,
@@ -3551,7 +3551,7 @@
  {
   "id": "מיצובישי-space-star-2022",
   "manufacturer": "מיצובישי",
-  "name": "SPACE STAR",
+  "name": "ספייס סטאר",
   "year": 2022,
   "trim": "SUPREME",
   "estimated_price": 50600,
@@ -3564,7 +3564,7 @@
  {
   "id": "יונדאי-i30-2012",
   "manufacturer": "יונדאי",
-  "name": "I30",
+  "name": "i30",
   "year": 2012,
   "trim": "INSPIRE",
   "estimated_price": 19600,
@@ -3577,7 +3577,7 @@
  {
   "id": "יונדאי-i30-2013",
   "manufacturer": "יונדאי",
-  "name": "I30",
+  "name": "i30",
   "year": 2013,
   "trim": "INSPIRE",
   "estimated_price": 22900,
@@ -3590,7 +3590,7 @@
  {
   "id": "יונדאי-i30-2014",
   "manufacturer": "יונדאי",
-  "name": "I30",
+  "name": "i30",
   "year": 2014,
   "trim": "INSPIRE",
   "estimated_price": 26200,
@@ -3603,7 +3603,7 @@
  {
   "id": "יונדאי-i30-2015",
   "manufacturer": "יונדאי",
-  "name": "I30",
+  "name": "i30",
   "year": 2015,
   "trim": "INSPIRE",
   "estimated_price": 30200,
@@ -3616,7 +3616,7 @@
  {
   "id": "יונדאי-i30-2016",
   "manufacturer": "יונדאי",
-  "name": "I30",
+  "name": "i30",
   "year": 2016,
   "trim": "INSPIRE",
   "estimated_price": 33000,
@@ -3629,7 +3629,7 @@
  {
   "id": "יונדאי-i30-2017",
   "manufacturer": "יונדאי",
-  "name": "I30",
+  "name": "i30",
   "year": 2017,
   "trim": "PREMIUM",
   "estimated_price": 40000,
@@ -3642,7 +3642,7 @@
  {
   "id": "יונדאי-i30-2018",
   "manufacturer": "יונדאי",
-  "name": "I30",
+  "name": "i30",
   "year": 2018,
   "trim": "LUXURY",
   "estimated_price": 62100,
@@ -3655,7 +3655,7 @@
  {
   "id": "יונדאי-i30-2019",
   "manufacturer": "יונדאי",
-  "name": "I30",
+  "name": "i30",
   "year": 2019,
   "trim": "LUXURY",
   "estimated_price": 70800,
@@ -3668,7 +3668,7 @@
  {
   "id": "יונדאי-i30-2020",
   "manufacturer": "יונדאי",
-  "name": "I30",
+  "name": "i30",
   "year": 2020,
   "trim": "LUXURY",
   "estimated_price": 79700,
@@ -3681,7 +3681,7 @@
  {
   "id": "פורד-focus-2012",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2012,
   "trim": "TREND",
   "estimated_price": 22000,
@@ -3694,7 +3694,7 @@
  {
   "id": "פורד-focus-2013",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2013,
   "trim": "TREND",
   "estimated_price": 24800,
@@ -3707,7 +3707,7 @@
  {
   "id": "פורד-focus-2014",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2014,
   "trim": "TREND",
   "estimated_price": 29800,
@@ -3720,7 +3720,7 @@
  {
   "id": "פורד-focus-2015",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2015,
   "trim": "TITANIUM",
   "estimated_price": 32400,
@@ -3733,7 +3733,7 @@
  {
   "id": "פורד-focus-2016",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2016,
   "trim": "TREND",
   "estimated_price": 36800,
@@ -3746,7 +3746,7 @@
  {
   "id": "פורד-focus-2017",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2017,
   "trim": "TREND",
   "estimated_price": 41800,
@@ -3759,7 +3759,7 @@
  {
   "id": "פורד-focus-2018",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2018,
   "trim": "TREND",
   "estimated_price": 46700,
@@ -3772,7 +3772,7 @@
  {
   "id": "פורד-focus-2020",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2020,
   "trim": "ACTIVE TOURE",
   "estimated_price": 61600,
@@ -3785,7 +3785,7 @@
  {
   "id": "פורד-focus-2021",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2021,
   "trim": "ACTIVE TOURE",
   "estimated_price": 70800,
@@ -3798,7 +3798,7 @@
  {
   "id": "פורד-focus-2022",
   "manufacturer": "פורד",
-  "name": "FOCUS",
+  "name": "פוקוס",
   "year": 2022,
   "trim": "ACTIVE TOURE",
   "estimated_price": 81600,

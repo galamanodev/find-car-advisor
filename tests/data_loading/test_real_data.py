@@ -3,7 +3,7 @@
 import json
 from collections import defaultdict
 
-from src.data_loading.build_models import REAL_DATA_DIR, YEARS
+from src.data_loading.build_models import DISPLAY_NAMES, REAL_DATA_DIR, YEARS
 from src.data_loading.loader import PHONE, load_data
 from src.entities import CarModel
 
@@ -30,6 +30,13 @@ def test_real_models_have_one_record_for_each_model_and_year():
     assert len({(model.manufacturer, model.name, model.year) for model in models}) == len(models)
     assert all(model.year in YEARS for model in models)
     assert all(model.estimated_price > 0 for model in models)
+
+
+def test_real_models_have_the_names_that_buyers_know():
+    # השמות של משרד התחבורה, כמו COROLLA, הוחלפו בטבלה DISPLAY_NAMES.
+    names = {(model.manufacturer, model.name) for model in _real_models()}
+
+    assert names == {(maker, name) for (maker, _), name in DISPLAY_NAMES.items()}
 
 
 def test_real_data_loads_and_every_listing_belongs_to_a_model_record():
