@@ -7,7 +7,7 @@ from src.image_analysis.analysis import analyze_images
 from src.recommendation.recommendation import recommend
 from src.ui.journey import Journey, ListingResult, go_to
 from src.ui.listing_details import show_listing_details
-from src.ui.startup import load_app_data
+from src.ui.startup import HEATMAP_DIR, load_app_classifier, load_app_data
 
 
 def show_listings(journey: Journey) -> None:
@@ -30,6 +30,7 @@ def show_listings(journey: Journey) -> None:
 
 def _analyze_listing(journey: Journey, listing: Listing) -> ListingResult:
     listing_profile = load_app_data().listing_profiles[listing.id]
-    analysis = analyze_images(listing.images)
+    with st.spinner("מנתח את התמונות..."):
+        analysis = analyze_images(listing.images, load_app_classifier(), HEATMAP_DIR)
     recommendation = recommend(analysis.condition, journey.listing_profile, listing_profile)
     return ListingResult(listing.id, analysis, recommendation)

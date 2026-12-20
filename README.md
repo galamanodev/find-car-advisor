@@ -15,6 +15,7 @@ https://find-car-advisor.streamlit.app/
 בלחיצה על הכפתור `Yes, get this app back up!`.
 
 כרגע יש בה רק השלד הדק: הנתונים מומצאים, והתשובות קבועות.
+החלק היחיד שכבר אמיתי הוא מסווג הנזק, שמסווג את תמונות המודעה כפגועות או תקינות.
 
 ### במחשב
 צריך להתקין קודם את `git`, מהאתר `git-scm.com`, ואת פייתון 3.13, מהאתר `python.org`.
@@ -50,7 +51,21 @@ setx PYTHONUTF8 1
 
 במק ובלינוקס, במקום `py -3.13` כותבים `python3.13`, ובמקום `.venv\Scripts\python` כותבים `.venv/bin/python`.
 
-האפליקציה והבדיקות עובדות בלי מפתחות סודיים, ולכן עוד אין צורך בקובץ `.env`.
+### המפתח של מסווג הנזק
+מסווג הנזק נשמר במאגר פרטי ב-`Hugging Face`:
+```
+galamano/find-car-advisor-damage
+```
+כדי שהאפליקציה תוריד אותו, צריך מפתח של `Hugging Face` עם הרשאת קריאה למאגר הזה.
+
+1. מעתיקים את `.env.example` לקובץ חדש בשם `.env`, באותה תיקייה.
+2. כותבים בו את המפתח, אחרי `HF_TOKEN=`. את המפתח מבקשים מגל.
+
+בלי מפתח האפליקציה עדיין עולה, אבל במסך ההמלצה מופיעה אזהרה שניתוח התמונות נכשל.
+הבדיקות לא צריכות מפתח, וגם לא אינטרנט.
+
+### אימון מחדש של מסווג הנזק
+ההוראות המלאות: `experiments/damage-classifier/README.md`.
 
 ### כשהקישור מציג גרסה ישנה
 אחרי ששולחים קוד חדש לגיטהאב, השרת לפעמים ממשיך להריץ את הקוד הישן.
@@ -69,7 +84,14 @@ setx PYTHONUTF8 1
    Main file path:  streamlit_app.py
    App URL:         find-car-advisor
    ```
-3. ב-`Advanced settings` בוחרים פייתון 3.13, ולוחצים על `Deploy`.
+3. ב-`Advanced settings` בוחרים פייתון 3.13.
+4. באותו חלון, בשדה `Secrets`, כותבים את המפתח של מסווג הנזק:
+   ```
+   HF_TOKEN = "המפתח"
+   ```
+   לוחצים על `Deploy`.
+
+כדי להחליף את המפתח באפליקציה שכבר קיימת: שלוש הנקודות ליד האפליקציה, `Settings`, ואז `Secrets`.
 
 ## מבנה הפרויקט
 
@@ -82,7 +104,7 @@ setx PYTHONUTF8 1
 | `streamlit_app.py` | מפעיל את האפליקציה |
 | `src/` | הקוד של המערכת. איזו תיקייה שייכת לכל רכיב: `docs/architecture.md` |
 | `tests/` | הבדיקות. איך הן מסודרות: `docs/architecture.md` |
-| `data/sample/` | נתוני הדוגמה של השלד הדק. מומצאים |
+| `data/sample/` | נתוני הדוגמה של השלד הדק. מומצאים, חוץ מהתמונות. המקור שלהן: `data/sample/images/SOURCES.md` |
 | `requirements.txt` | הספריות שהאפליקציה צריכה |
 | `requirements-dev.txt` | כל הספריות לפיתוח: של האפליקציה ושל הבדיקות |
 | `pyproject.toml` | הגדרות של `pytest` ושל `ruff` |
@@ -97,6 +119,7 @@ setx PYTHONUTF8 1
 | `docs/architecture.md` | איך המערכת בנויה: הרכיבים, הטכנולוגיות, איפה שומרים מה, ואיך בודקים |
 | `docs/courses.md` | הדרישות של שלושת הקורסים |
 | `docs/decisions/` | קובץ לכל החלטה. איך ומתי כותבים: `docs/decisions/README.md` |
+| `experiments/damage-classifier/` | האימון של מסווג הנזק (קורס למידה עמוקה): המחברת, התוצאות והגרפים. איך מאמנים מחדש: `experiments/damage-classifier/README.md` |
 | `experiments/midterm-llm/` | הניסוי של קורס LLM: הנתונים, המחברות והתוצאות. איך מריצים אותו: `experiments/midterm-llm/README.md` |
 | `.claude/kit/` | העותק שלנו של הערכה של הראל. לא מתעדכן מהמקור. השינויים שלנו בו נמצאים בהיסטוריה של גיט |
 | `.claude/settings.json` | הגדרות של `Claude Code` לפרויקט: טוען את הערכה מ-`.claude/kit/` |

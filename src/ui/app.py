@@ -7,6 +7,7 @@ from src.ui.listings import show_listings
 from src.ui.models import show_models
 from src.ui.preferences import show_preferences
 from src.ui.recommendation import show_recommendation
+from src.ui.startup import load_app_classifier
 
 APP_TITLE = "יועץ לקניית רכב יד 2"
 SAMPLE_DATA_NOTICE = "הנתונים כאן הם נתוני דוגמה, וההמלצה לא אמיתית."
@@ -33,6 +34,18 @@ def show_app() -> None:
     st.html(RIGHT_TO_LEFT_STYLE)
     st.title(APP_TITLE)
     st.info(SAMPLE_DATA_NOTICE)
+    _load_classifier_once_per_visit()
 
     journey = get_journey()
     SCREENS[journey.screen](journey)
+
+
+def _load_classifier_once_per_visit() -> None:
+    """טוען את מסווג הנזק כשהקונה נכנס, ולא בלחיצה הראשונה על "נתח את המודעה".
+
+    פעם אחת לכל ביקור: אם הטעינה נכשלה, הניתוח עצמו ינסה שוב, ולא כל לחיצה באפליקציה.
+    """
+    if "classifier_loaded" not in st.session_state:
+        with st.spinner("טוען את מסווג הנזק..."):
+            load_app_classifier()
+        st.session_state["classifier_loaded"] = True
