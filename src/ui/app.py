@@ -10,7 +10,7 @@ from src.ui.recommendation import show_recommendation
 from src.ui.startup import load_app_classifier
 
 APP_TITLE = "יועץ לקניית רכב יד 2"
-DATA_NOTICE = "הדגמים והמודעות כאן אמיתיים. החיפוש, ניתוח התמונות וההמלצה עוד לא."
+DATA_NOTICE = "הדגמים, המודעות וסימון הנזק בתמונות כאן אמיתיים. החיפוש וההמלצה עוד לא."
 
 # ב-Streamlit אין הגדרה של כיוון הכתיבה, ולכן קובעים אותו ב-CSS.
 # stElementContainer: שם Streamlit מצמיד כל רכיב לשמאל.

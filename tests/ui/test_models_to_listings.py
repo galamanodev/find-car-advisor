@@ -61,7 +61,7 @@ def test_listings_screen_says_what_is_real_and_has_no_percentages(app):
 
     texts = [*app.header, *app.subheader, *app.caption, *app.text, *app.info]
     shown = " ".join(element.value for element in texts)
-    assert "הדגמים והמודעות כאן אמיתיים" in shown
+    assert "הדגמים, המודעות וסימון הנזק בתמונות כאן אמיתיים" in shown
     assert "%" not in shown
 
 

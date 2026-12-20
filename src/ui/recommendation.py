@@ -9,7 +9,11 @@ from src.ui.startup import load_app_data
 
 IMAGE_LABELS = {"damaged": "פגוע", "clean": "תקין"}
 IMAGES_IN_ROW = 3
-EXAMPLE_NOTICE = "דוגמה בלבד: הסימון של התמונות קבוע מראש, ולא אומר כלום על הרכב הזה."
+# החלק השני נמחק כשמסנן התמונות של פיצ'ר 8 נבנה.
+CLASSIFIER_NOTICE = (
+    "את הסימון עשה מודל שמזהה נזק בתמונות, והוא עלול לטעות. "
+    "הוא עוד בודק כל תמונה, גם תמונות של פנים הרכב."
+)
 HEATMAP_CAPTION = "באדום: איפה המודל ראה נזק"
 ANALYSIS_FAILED = (
     "ניתוח התמונות נכשל, ואף תמונה של הרכב לא נבדקה. "
@@ -41,8 +45,7 @@ def show_recommendation(journey: Journey) -> None:
 def _show_images(analysis: ImageAnalysis) -> None:
     """מציג את התמונות שנותחו, ומתחת לכל תמונה פגועה את מפת החום שלה."""
     images = [image for image in analysis.images if image.relevant]
-    # המשפט הזה נכתב לפני שמסווג הנזק היה אמיתי.
-    st.caption(EXAMPLE_NOTICE)
+    st.caption(CLASSIFIER_NOTICE)
     damaged = analysis.condition.damaged_images
     st.markdown(f"{damaged} מתוך {len(images)} תמונות סומנו כפגועות:")
     if analysis.unreadable_images:

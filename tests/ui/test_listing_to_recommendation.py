@@ -81,11 +81,11 @@ def test_recommendation_shows_one_score_explanation_images_and_the_fixed_sentenc
     assert len(app.metric) == 1
     assert "מתוך 10" in app.metric[0].value
     assert "למה לקנות" in shown
-    assert "דוגמה בלבד" in shown
+    assert "את הסימון עשה מודל שמזהה נזק בתמונות" in shown
     assert "1 מתוך 3 תמונות סומנו כפגועות" in shown
     assert len(app.image) == 4  # שלוש תמונות, ומפת חום לתמונה הפגועה
     assert "עלולה לטעות" in shown
-    assert "הדגמים והמודעות כאן אמיתיים" in shown
+    assert "הדגמים, המודעות וסימון הנזק בתמונות כאן אמיתיים" in shown
 
 
 def test_recommendation_shows_the_images_of_the_listing_with_their_labels(app):

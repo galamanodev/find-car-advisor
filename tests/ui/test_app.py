@@ -16,8 +16,8 @@ def test_app_says_what_is_real_and_what_is_not_yet():
     app = AppTest.from_file(APP_FILE).run()
 
     notices = " ".join(notice.value for notice in app.info)
-    assert "הדגמים והמודעות כאן אמיתיים" in notices
-    assert "החיפוש, ניתוח התמונות וההמלצה עוד לא" in notices
+    assert "הדגמים, המודעות וסימון הנזק בתמונות כאן אמיתיים" in notices
+    assert "החיפוש וההמלצה עוד לא" in notices
 
 
 def test_damage_model_is_loaded_when_the_app_opens(monkeypatch):

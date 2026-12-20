@@ -92,7 +92,7 @@ def test_models_screen_says_what_is_real_and_has_no_percentages(app):
     app.checkbox(key="tag_family").check()
     click_continue(app)
 
-    assert "הדגמים והמודעות כאן אמיתיים" in shown_text(app)
+    assert "הדגמים, המודעות וסימון הנזק בתמונות כאן אמיתיים" in shown_text(app)
     assert "%" not in shown_text(app)
 
 
