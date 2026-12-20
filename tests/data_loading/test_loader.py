@@ -49,15 +49,49 @@ def test_listing_of_an_unknown_model_is_rejected(tmp_path):
 
 @pytest.mark.parametrize(
     "phone",
-    ["050-1234567", "0501234567", "052 123 4567", "+972-52-1234567", "03-1234567", "054-123-4567"],
+    [
+        "050-1234567",
+        "0501234567",
+        "052 123 4567",
+        "+972-52-1234567",
+        "03-1234567",
+        "054-123-4567",
+        "050.1234567",
+        "050 - 1234567",
+        "050–1234567",
+        "(050)1234567",
+        "050-12-34-567",
+        "050-123-45-67",
+        "050-1234-567",
+        "972501234567",
+        "972-50-1234567",
+        "1-700-123-456",
+        "1-800-123-456",
+        "*1234",
+    ],
 )
 def test_phone_in_seller_text_is_removed(phone):
     assert remove_phones(f"להתקשר {phone} בערב") == "להתקשר [הוסר] בערב"
 
 
-def test_numbers_that_are_not_phones_stay():
-    text = "150,000 ק״מ, מחיר 45,900, קוד פניה: TRL76765902"
+def test_phone_that_touches_a_word_or_a_link_is_removed():
+    assert remove_phones("טל050-1234567") == "טל[הוסר]"
+    assert remove_phones("0501234567שמעון") == "[הוסר]שמעון"
+    assert remove_phones("wa.me/972501234567") == "wa.me/[הוסר]"
 
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "150,000 ק״מ, מחיר 45,900, קוד פניה: TRL76765902",
+        "טסט עד 04/2027 120 אלף ק״מ",
+        "טסט עד 04.2027 120 אלף ק״מ",
+        "מנוע 1800 135 000 ק״מ",
+        "*2022 *יד 2",
+        "יד 02 135 אלף",
+    ],
+)
+def test_numbers_that_are_not_phones_stay(text):
     assert remove_phones(text) == text
 
 

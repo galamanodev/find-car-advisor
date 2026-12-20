@@ -62,6 +62,15 @@ def test_each_of_the_10_most_common_models_has_5_listings_from_3_years():
         assert len(set(years[model])) >= 3, model
 
 
+def test_every_listing_has_the_year_of_its_model_record_and_a_full_price():
+    data = load_data(REAL_DATA_DIR)
+    year_of = {model.id: model.year for model in data.models}
+
+    assert [item.id for item in data.listings if item.year != year_of[item.model_id]] == []
+    # מחיר נמוך מזה הוא תשלום חודשי של סוחר, ולא מחיר מלא.
+    assert [item.id for item in data.listings if item.price < 5000] == []
+
+
 def test_no_listing_appears_twice():
     rows = _real_listing_rows()
 

@@ -157,7 +157,7 @@ Spec: [spec.md](spec.md)
 - [x] /sdlc:spec: approved 2026-12-16
 - [x] /sdlc:plan: 5 tasks
 - [x] /sdlc:build: all 6 tasks
-- [ ] /sdlc:test
+- [x] /sdlc:test: 12 criteria (5 moved to another feature), 4 gaps closed, 1 skipped as low value
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
 
@@ -199,3 +199,6 @@ Spec: [spec.md](spec.md)
 - 2026-12-20 · task 6 · manual: 30 photos from Wikimedia Commons checked by eye, models screen fine on desktop and phone size
 - 2026-12-20 14:24 · task 5 · README followed in an empty folder: install, `pytest -q` → 128 passed, `ruff check .` clean, `python -m src.data_loading.build_models` → `models.json` identical to the saved one
 - 2026-12-20 · task 5 · manual: app started from the clean folder, journeys 1 to 5 done on real data, no errors. The public link is checked after the merge (criterion 10)
+- 2026-12-20 14:32 · /sdlc:test RED · `.venv/bin/python -m pytest -q` → 13 failed: phone formats the loader did not know (expected)
+- 2026-12-20 14:32 · /sdlc:test GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 147 passed, lint clean. No real listing text changed
+- 2026-12-20 14:32 · /sdlc:test · wrong year in one listing, and a credit without its link, each break the suite (checked, then restored)

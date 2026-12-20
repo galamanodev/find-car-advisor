@@ -35,7 +35,11 @@ def test_buyer_gets_a_recommendation_for_a_real_listing_of_each_model(app):
 
     # לכל דגם יש תמונה, ומתחתיה מי צילם ומה הרישיון.
     assert len(app.image) == 3
-    assert len([caption for caption in app.caption if caption.value.startswith("צילום: ")]) == 3
+    credits = [caption.value for caption in app.caption if caption.value.startswith("צילום: ")]
+    assert len(credits) == 3
+    for credit in credits:
+        assert "](https://commons.wikimedia.org/wiki/File:" in credit
+        assert "](https://creativecommons.org/licenses/" in credit
 
     for box in app.checkbox:
         box.check()
