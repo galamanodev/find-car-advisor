@@ -99,6 +99,12 @@ def test_value_without_a_translation_stops_with_the_value_in_the_message():
         technical_data({**CATALOG_ROW, "delek_nm": 'גפמ"'})
 
 
+@pytest.mark.parametrize("seats", [None, 0])
+def test_version_without_seats_stops_with_a_clear_message(seats):
+    with pytest.raises(ValueError, match="אין מספר מושבים"):
+        technical_data({**CATALOG_ROW, "mispar_moshavim": seats})
+
+
 def test_one_record_for_each_model_and_year_with_the_versions_merged():
     models = _build(
         [
