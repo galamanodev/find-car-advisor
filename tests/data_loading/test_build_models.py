@@ -32,6 +32,7 @@ def test_estimated_price_loses_12_percent_a_year_from_the_average():
 def test_estimated_price_averages_the_versions_and_rounds_to_100():
     assert estimated_price([90_000, 110_000], 2026) == 100_000
     assert estimated_price([100_049], 2026) == 100_000
+    assert estimated_price([100_060], 2026) == 100_100
 
 
 def test_version_without_a_price_is_left_out_of_the_average():
