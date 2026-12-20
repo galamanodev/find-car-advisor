@@ -19,6 +19,11 @@ Tag = Literal[
 ]
 TAGS: tuple[Tag, ...] = get_args(Tag)
 
+# הערכים שמותרים בנתונים הטכניים של דגם. כמו ב-experiments/midterm-llm/data/schema.json.
+Fuel = Literal["petrol", "diesel", "hybrid", "plugin_hybrid", "electric"]
+Gearbox = Literal["automatic", "manual"]
+BodyType = Literal["suv", "sedan", "hatchback", "station", "mpv", "kombi", "coupe", "convertible"]
+
 # התקציב הכי נמוך שיכול להיות, בשקלים. כמו בנתונים של הניסוי: experiments/midterm-llm/data/schema.json.
 MIN_BUDGET = 1000
 
@@ -65,9 +70,9 @@ class CarModel(BaseModel):
     trim: str
     estimated_price: int
     seats: int
-    fuel: str
-    gearbox: str
-    body_type: str
+    fuel: Fuel
+    gearbox: Gearbox
+    body_type: BodyType
     drive_4x4: bool
     image: ModelImage | None = None
 
