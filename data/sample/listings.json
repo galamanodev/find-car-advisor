@@ -9,9 +9,9 @@
     "area": "מרכז",
     "text": "רכב שמור, טופל בזמן, מתאים לנסיעות ארוכות.",
     "images": [
-      "images/side-dented.svg",
-      "images/side.svg",
-      "images/back.svg"
+      "images/front-broken.jpg",
+      "images/rear-clean-1.jpg",
+      "images/front-clean.jpg"
     ]
   },
   {
@@ -24,9 +24,8 @@
     "area": "שרון",
     "text": "חסכונית מאוד. יש שריטה קטנה בדלת.",
     "images": [
-      "images/side-dented.svg",
-      "images/side.svg",
-      "images/back.svg"
+      "images/front-clean.jpg",
+      "images/rear-clean-2.jpg"
     ]
   },
   {
@@ -39,9 +38,8 @@
     "area": "צפון",
     "text": "רכב עירוני קטן, קל לחנות איתו.",
     "images": [
-      "images/side-dented.svg",
-      "images/side.svg",
-      "images/back.svg"
+      "images/rear-clean-3.jpg",
+      "images/front-clean.jpg"
     ]
   },
   {
@@ -54,9 +52,9 @@
     "area": "דרום",
     "text": "נוסעת מצוין, טסט לחצי שנה.",
     "images": [
-      "images/side-dented.svg",
-      "images/side.svg",
-      "images/back.svg"
+      "images/front-crushed.jpg",
+      "images/rear-clean-1.jpg",
+      "images/rear-clean-4.jpg"
     ]
   },
   {
@@ -69,9 +67,9 @@
     "area": "ירושלים",
     "text": "רכב משפחתי מרווח, תא מטען גדול.",
     "images": [
-      "images/side-dented.svg",
-      "images/side.svg",
-      "images/back.svg"
+      "images/rear-crushed.jpg",
+      "images/front-clean.jpg",
+      "images/rear-clean-2.jpg"
     ]
   },
   {
@@ -84,9 +82,8 @@
     "area": "מרכז",
     "text": "במצב טוב, אחרי טיפול גדול.",
     "images": [
-      "images/side-dented.svg",
-      "images/side.svg",
-      "images/back.svg"
+      "images/rear-clean-3.jpg",
+      "images/rear-clean-2.jpg"
     ]
   }
 ]

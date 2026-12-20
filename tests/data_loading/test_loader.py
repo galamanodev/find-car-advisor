@@ -29,11 +29,16 @@ def test_every_sample_listing_has_at_least_two_existing_images():
         assert all(image.is_file() for image in listing.images)
 
 
-def test_first_image_of_every_sample_listing_is_the_dented_car():
-    # ניתוח התמונות של השלד הדק מסמן תמיד את התמונה הראשונה כפגועה.
+def test_sample_listings_have_damaged_cars_and_clean_cars():
+    # שם הקובץ אומר מה יש בתמונה באמת. ראו data/sample/images/SOURCES.md.
     data = load_data(SAMPLE_DATA_DIR)
 
-    assert {listing.images[0].name for listing in data.listings} == {"side-dented.svg"}
+    def damaged(listing):
+        return any("clean" not in image.name for image in listing.images)
+
+    assert any(damaged(listing) for listing in data.listings)
+    assert not all(damaged(listing) for listing in data.listings)
+    assert {image.suffix for listing in data.listings for image in listing.images} == {".jpg"}
 
 
 def test_listing_of_an_unknown_model_is_rejected(tmp_path):

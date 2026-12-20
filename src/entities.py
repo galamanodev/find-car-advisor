@@ -144,12 +144,18 @@ class ListingProfile(BuyerToListingProfile):
 
 
 class ImageResult(BaseModel):
-    """תוצאת תמונה. לתמונה לא רלוונטית אין תווית ואין הסתברות."""
+    """תוצאת תמונה. לתמונה לא רלוונטית אין תווית ואין הסתברות.
+
+    מפת חום יש רק לתמונה פגועה: האזור שבו המודל ראה את הפגיעה.
+    skip_reason: למה תמונה לא נותחה. מסנן התמונות של פיצ'ר 8 יוסיף סיבה משלו.
+    """
 
     image: Path
     relevant: bool
     label: Literal["damaged", "clean"] | None = None
     damage_probability: float | None = None
+    heatmap: Path | None = None
+    skip_reason: Literal["unreadable", "classifier_failed"] | None = None
 
 
 class CarCondition(BaseModel):
@@ -160,10 +166,24 @@ class CarCondition(BaseModel):
 
 
 class ImageAnalysis(BaseModel):
-    """מה שניתוח התמונות מחזיר על מודעה אחת."""
+    """מה שניתוח התמונות מחזיר על מודעה אחת.
+
+    classifier_failed: המסווג לא נטען, ולכן אף תמונה לא סווגה.
+    unreadable_images: תמונות שאי אפשר היה לקרוא, למשל קובץ פגום או SVG.
+    """
 
     images: list[ImageResult]
     condition: CarCondition
+    classifier_failed: bool = False
+
+    @property
+    def unreadable_images(self) -> int:
+        return sum(result.skip_reason == "unreadable" for result in self.images)
+
+    @property
+    def nothing_analyzed(self) -> bool:
+        """אף תמונה לא קיבלה תווית. אז ההמלצה לא מבוססת על התמונות."""
+        return not any(result.label for result in self.images)
 
 
 class Recommendation(BaseModel):
