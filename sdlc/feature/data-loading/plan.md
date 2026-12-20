@@ -207,3 +207,4 @@ Spec: [spec.md](spec.md)
 - 2026-12-20 · /sdlc:review RED · finding 7 → 3 failed, finding 12 → 1 failed, finding 10 → 1 failed, finding 9 → 5 failed (expected). Findings 6, 8 and 13 are missing tests: each new test fails when the code is broken on purpose
 - 2026-12-20 · /sdlc:review GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 162 passed, lint clean. No real listing text changed by the new phone pattern
 - 2026-12-20 · /sdlc:code-simplify · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 162 passed, lint clean, no test edited. Old and new code gave the same results on random cases: 300,076 texts, 20,000 indexes, 4,000 model builds
+- 2026-12-20 15:08 · /sdlc:pr gate run · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 162 passed, lint clean. Same tests pass in a clean copy of the branch
