@@ -268,7 +268,7 @@ def build_models(
     for row in counts:
         model = (row["tozar"], model_name(row["tozar"], row["kinuy_mishari"]))
         versions[(*model, row["shnat_yitzur"])].append(row)
-        cars_per_model[model] += row["mispar_rechavim_pailim"] or 0
+        cars_per_model[model] += _cars_on_the_road(row)
 
     top_models = sorted(cars_per_model, key=cars_per_model.get, reverse=True)[:top]
     records = []
@@ -285,12 +285,12 @@ def build_models(
 
 
 def _build_record(manufacturer, name, year, versions, catalog_by_key, price_by_key) -> CarModel | None:
-    if sum(row["mispar_rechavim_pailim"] or 0 for row in versions) == 0:
+    if not any(_cars_on_the_road(row) for row in versions):
         return None
     price = estimated_price([price_by_key.get(_key(row)) for row in versions], year)
     if price is None:
         return None
-    most_common = max(versions, key=lambda row: row["mispar_rechavim_pailim"] or 0)
+    most_common = max(versions, key=_cars_on_the_road)
     catalog_row = catalog_by_key.get(_key(most_common))
     if catalog_row is None:
         raise ValueError(f"אין נתונים טכניים לדגם {manufacturer} {name} {year}, קוד דגם {most_common['degem_cd']}.")
@@ -303,6 +303,11 @@ def _build_record(manufacturer, name, year, versions, catalog_by_key, price_by_k
         estimated_price=price,
         **technical_data(catalog_row),
     )
+
+
+def _cars_on_the_road(count_row: dict) -> int:
+    """כמה רכבים יש מהגרסה. שורה בלי מספר נחשבת 0."""
+    return count_row["mispar_rechavim_pailim"] or 0
 
 
 def _key(row: dict) -> tuple:

@@ -159,7 +159,7 @@ Spec: [spec.md](spec.md)
 - [x] /sdlc:build: all 6 tasks
 - [x] /sdlc:test: 12 criteria (5 moved to another feature), 4 gaps closed, 1 skipped as low value
 - [x] /sdlc:review: 13 findings: 12 fixed, 1 won't fix
-- [ ] /sdlc:code-simplify
+- [x] /sdlc:code-simplify: 3 simplifications, no behavior change
 
 ## Test evidence
 
@@ -206,3 +206,4 @@ Spec: [spec.md](spec.md)
 - 2026-12-20 · /sdlc:review GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 147 passed, lint clean. Dropping the photo author, dropping the license, or rounding to 1,000 each break the suite (checked in a copy)
 - 2026-12-20 · /sdlc:review RED · finding 7 → 3 failed, finding 12 → 1 failed, finding 10 → 1 failed, finding 9 → 5 failed (expected). Findings 6, 8 and 13 are missing tests: each new test fails when the code is broken on purpose
 - 2026-12-20 · /sdlc:review GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 162 passed, lint clean. No real listing text changed by the new phone pattern
+- 2026-12-20 · /sdlc:code-simplify · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 162 passed, lint clean, no test edited. Old and new code gave the same results on random cases: 300,076 texts, 20,000 indexes, 4,000 model builds
