@@ -80,6 +80,7 @@ def test_recommendation_shows_one_score_explanation_images_and_the_fixed_sentenc
     assert len(app.metric) == 1
     assert "מתוך 10" in app.metric[0].value
     assert "למה לקנות" in shown
+    assert "דוגמה בלבד" in shown
     assert "1 מתוך 3 תמונות סומנו כפגועות" in shown
     assert len(app.image) == 3
     assert "עלולה לטעות" in shown

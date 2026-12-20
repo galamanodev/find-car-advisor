@@ -9,6 +9,7 @@ from src.ui.startup import load_app_data
 
 IMAGE_LABELS = {"damaged": "פגוע", "clean": "תקין"}
 IMAGES_IN_ROW = 3
+EXAMPLE_NOTICE = "דוגמה בלבד: הסימון של התמונות קבוע מראש, ולא אומר כלום על הרכב הזה."
 
 
 def show_recommendation(journey: Journey) -> None:
@@ -34,6 +35,8 @@ def _show_images(analysis: ImageAnalysis) -> None:
     if not images:
         st.markdown("אין במודעה תמונות של חוץ הרכב, ולכן אי אפשר לבדוק בהן נזק.")
         return
+    # בלי זה נראה שמצאנו נזק ברכב אמיתי. יורד בפיצ'ר 8, ניתוח תמונות.
+    st.caption(EXAMPLE_NOTICE)
     damaged = analysis.condition.damaged_images
     st.markdown(f"{damaged} מתוך {len(images)} תמונות סומנו כפגועות:")
     # מודעה אמיתית יכולה להכיל יותר מ-10 תמונות. בשורה אחת הן קטנות מדי.
