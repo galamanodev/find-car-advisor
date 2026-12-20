@@ -15,6 +15,7 @@ Spec: [spec.md](spec.md)
 
 התוצרים נשמרים בתיקייה `data/real/`:
 - `models.json`: מאגר הדגמים, עם השמות שהקונה מכיר.
+- `model_images.json` ותיקייה `model_images/`: תמונה כללית לכל דגם, והקרדיט שלה.
 - `listings.json` ותיקייה `images/`: המודעות והתמונות המטושטשות. בכל מודעה יש גם את הקישור המקורי ואת סימון הנזק,
   לבדיקה של מסווג הנזק בפיצ'ר 7. האפליקציה מתעלמת מהשדות האלה.
 
@@ -112,6 +113,18 @@ Spec: [spec.md](spec.md)
   `tests/conftest.py`, `tests/model_search/`, `tests/prebuild/`, `tests/integration/`, `tests/ui/`
 - Depends on: 2, 3
 
+### Task 6: תמונה לכל דגם
+
+נוספה אחרי משימה 4, לבקשת עומר, ולכן היא לפני משימה 5.
+
+- Acceptance criteria: (13)
+  - ברשימת הדגמים מוצגת תמונה לכל דגם, ומתחתיה שם הצלם והרישיון, עם קישורים למקור ולרישיון.
+  - לכל 30 הדגמים יש תמונה. דגם בלי תמונה לא שובר את המסך.
+- Test that proves it: בדיקת יחידה לטעינה, בדיקה על `data/real/`, והמסע השלם על הנתונים האמיתיים.
+- Files: `data/real/model_images.json`, `data/real/model_images/`, `src/entities.py`, `src/data_loading/`,
+  `src/ui/models.py`, `tests/`
+- Depends on: 2, 4
+
 ### Task 5: מסמכים, בנייה מחדש, והקישור הציבורי
 
 - Acceptance criteria: (10, 12)
@@ -143,7 +156,7 @@ Spec: [spec.md](spec.md)
 
 - [x] /sdlc:spec: approved 2026-12-16
 - [x] /sdlc:plan: 5 tasks
-- [x] /sdlc:build: tasks 1, 2, 3, 4
+- [x] /sdlc:build: tasks 1, 2, 3, 4, 6
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -181,3 +194,6 @@ Spec: [spec.md](spec.md)
 - 2026-12-20 14:00 · task 4 RED · `.venv/bin/python -m pytest -q` → error, `startup.DATA_DIR` missing (expected)
 - 2026-12-20 14:02 · task 4 GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 126 passed, lint clean
 - 2026-12-20 · task 4 · manual: ran the app locally, preferences to recommendation on a real Corolla listing, all screens fine
+- 2026-12-20 14:21 · task 6 RED · `.venv/bin/python -m pytest -q` → 3 failed: models have no image (expected)
+- 2026-12-20 14:22 · task 6 GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 128 passed, lint clean
+- 2026-12-20 · task 6 · manual: 30 photos from Wikimedia Commons checked by eye, models screen fine on desktop and phone size

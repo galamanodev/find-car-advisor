@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-from src.entities import CarData
+from src.entities import CarData, ModelImage
 
 DATA_DIR = Path(__file__).parents[2] / "data"
 REAL_DATA_DIR = DATA_DIR / "real"
@@ -27,6 +27,9 @@ def load_data(data_dir: Path) -> CarData:
         models=_read_json(data_dir / "models.json"),
         listings=_read_json(data_dir / "listings.json"),
     )
+    images = _read_model_images(data_dir)
+    for model in data.models:
+        model.image = images.get((model.manufacturer, model.name))
     model_ids = {model.id for model in data.models}
     for listing in data.listings:
         if listing.model_id not in model_ids:
@@ -34,6 +37,18 @@ def load_data(data_dir: Path) -> CarData:
         listing.images = [data_dir / image for image in listing.images]
         listing.text = remove_phones(listing.text)
     return data
+
+
+def _read_model_images(data_dir: Path) -> dict[tuple[str, str], ModelImage]:
+    """התמונה של כל דגם, אחת לכל השנים שלו. לנתוני הדוגמה אין תמונות של דגמים."""
+    path = data_dir / "model_images.json"
+    if not path.exists():
+        return {}
+    rows = _read_json(path)
+    return {
+        (row["manufacturer"], row["name"]): ModelImage(**{**row, "file": data_dir / row["file"]})
+        for row in rows
+    }
 
 
 def _read_json(path: Path) -> list[dict]:

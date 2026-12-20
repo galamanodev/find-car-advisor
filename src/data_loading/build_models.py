@@ -356,7 +356,7 @@ def main() -> None:
     REAL_DATA_DIR.mkdir(parents=True, exist_ok=True)
     path = REAL_DATA_DIR / "models.json"
     path.write_text(
-        json.dumps([model.model_dump() for model in models], ensure_ascii=False, indent=1) + "\n",
+        json.dumps([model.model_dump(exclude={"image"}) for model in models], ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
     print(f"נשמרו {len(models)} רשומות של {len({model.full_name for model in models})} דגמים ב-{path}")

@@ -75,3 +75,16 @@ def test_at_least_5_real_listings_show_damage():
 
 def test_no_phone_in_real_listing_texts():
     assert [row["id"] for row in _real_listing_rows() if PHONE.search(row["text"])] == []
+
+
+def test_every_real_model_has_an_image_with_a_credit():
+    # אפיון: קריטריון 13. הרישיון של התמונות דורש לכתוב מי צילם, ולקשר למקור ולרישיון.
+    models = load_data(REAL_DATA_DIR).models
+
+    assert [model.id for model in models if model.image is None] == []
+    assert all(model.image.file.is_file() for model in models)
+    assert all(model.image.author and model.image.license for model in models)
+    for model in models:
+        assert model.image.source.startswith("https://commons.wikimedia.org/wiki/File:")
+        assert model.image.license_url.startswith("http")
+    assert len({model.image.file for model in models}) == 30

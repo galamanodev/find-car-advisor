@@ -71,3 +71,25 @@ def test_phone_in_seller_text_is_removed_when_the_data_is_loaded(tmp_path):
     data = load_data(tmp_path)
 
     assert data.listings[0].text == "מחיר סופי [הוסר]"
+
+
+def test_model_gets_its_image_and_credit_and_a_model_without_one_has_no_image(tmp_path):
+    for name in ("models.json", "listings.json"):
+        text = (SAMPLE_DATA_DIR / name).read_text(encoding="utf-8")
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    corolla_image = {
+        "manufacturer": "טויוטה",
+        "name": "קורולה",
+        "file": "model_images/toyota-corolla.jpg",
+        "author": "Dana",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Corolla.jpg",
+    }
+    (tmp_path / "model_images.json").write_text(json.dumps([corolla_image]), encoding="utf-8")
+
+    corolla, picanto, _ = load_data(tmp_path).models
+
+    assert corolla.image.file == tmp_path / "model_images/toyota-corolla.jpg"
+    assert corolla.image.author == "Dana"
+    assert picanto.image is None

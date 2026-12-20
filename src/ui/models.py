@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from src.entities import CarModel
+from src.entities import CarModel, ModelImage
 from src.listing_search.search import search_listings
 from src.ui.journey import Journey, ModelResult, go_to
 from src.ui.startup import load_app_data
@@ -44,10 +44,22 @@ def _show_model(model: CarModel, result: ModelResult, chosen_model_ids: list[str
     key = f"model_{model.id}"
     st.session_state.setdefault(key, model.id in chosen_model_ids)
     with st.container(border=True):
-        st.subheader(model.full_name)
-        st.caption(model_caption(model))
-        st.markdown(result.explanation)
-        return st.checkbox(f"להציג מודעות של {model.full_name}", key=key)
+        details, picture = st.columns([3, 2])
+        with details:
+            st.subheader(model.full_name)
+            st.caption(model_caption(model))
+            st.markdown(result.explanation)
+            is_chosen = st.checkbox(f"להציג מודעות של {model.full_name}", key=key)
+        if model.image:
+            with picture:
+                _show_image(model.image)
+    return is_chosen
+
+
+def _show_image(image: ModelImage) -> None:
+    """התמונה, ומתחתיה מי צילם, עם קישור למקור ולרישיון."""
+    st.image(str(image.file))
+    st.caption(f"צילום: [{image.author}]({image.source}), [{image.license}]({image.license_url})")
 
 
 def model_caption(model: CarModel) -> str:

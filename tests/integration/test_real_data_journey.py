@@ -33,6 +33,10 @@ def test_buyer_gets_a_recommendation_for_a_real_listing_of_each_model(app):
 
     assert [title.value for title in app.subheader] == ["טויוטה קורולה", "קיה פיקנטו", "קיה ספורטז'"]
 
+    # לכל דגם יש תמונה, ומתחתיה מי צילם ומה הרישיון.
+    assert len(app.image) == 3
+    assert len([caption for caption in app.caption if caption.value.startswith("צילום: ")]) == 3
+
     for box in app.checkbox:
         box.check()
     click(app, "continue_from_models")

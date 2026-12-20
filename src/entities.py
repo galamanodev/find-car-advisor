@@ -45,6 +45,16 @@ class BuyerRequest(BaseModel):
         return None
 
 
+class ModelImage(BaseModel):
+    """תמונה כללית של דגם, והקרדיט שהרישיון שלה דורש להציג."""
+
+    file: Path
+    author: str
+    license: str
+    license_url: str
+    source: str
+
+
 class CarModel(BaseModel):
     """דגם: רשומה ממאגר הדגמים."""
 
@@ -59,6 +69,7 @@ class CarModel(BaseModel):
     gearbox: str
     body_type: str
     drive_4x4: bool
+    image: ModelImage | None = None
 
     @property
     def full_name(self) -> str:
