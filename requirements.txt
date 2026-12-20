@@ -3,6 +3,9 @@ streamlit==1.68.0
 pydantic==2.14.4
 # מסווג הנזק. torch בגרסה למעבד רגיל (CPU): קטנה בהרבה, ושירות האירוח ממילא בלי כרטיס גרפי.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.16.0+cpu
-torchvision==0.29.2+cpu
+torch==2.16.0+cpu; sys_platform != "darwin"
+torchvision==0.29.2+cpu; sys_platform != "darwin"
+# למק אין גרסה עם הסיומת +cpu, ולכן מתקינים בו את הגרסה הרגילה.
+torch==2.16.0; sys_platform == "darwin"
+torchvision==0.29.2; sys_platform == "darwin"
 huggingface_hub==2.8.0
