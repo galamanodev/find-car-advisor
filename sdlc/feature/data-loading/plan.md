@@ -208,3 +208,4 @@ Spec: [spec.md](spec.md)
 - 2026-12-20 · /sdlc:review GREEN · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 162 passed, lint clean. No real listing text changed by the new phone pattern
 - 2026-12-20 · /sdlc:code-simplify · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 162 passed, lint clean, no test edited. Old and new code gave the same results on random cases: 300,076 texts, 20,000 indexes, 4,000 model builds
 - 2026-12-20 15:08 · /sdlc:pr gate run · `.venv/bin/python -m pytest -q && .venv/bin/python -m ruff check .` → 162 passed, lint clean. Same tests pass in a clean copy of the branch
+- 2026-12-20 15:27 · /sdlc:pr gate run, after merging `main` with feature 7 · `.venv/bin/python -m pytest -q` → 204 passed. `.venv/bin/python -m pytest -q experiments/damage-classifier/tests` → 19 passed. `.venv/bin/python -m ruff check .` → clean
